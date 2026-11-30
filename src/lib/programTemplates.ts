@@ -13,9 +13,10 @@
  *   2. add its key here.
  * tests/programTemplates.test.ts fails if the two lists drift apart.
  */
+export const HVI_STEM_TEMPLATE = 'hvi_stem';
 export const STANDARD_TEMPLATE = 'standard';
 
-export const SUPPORTED_PAGE_TEMPLATES: readonly string[] = [STANDARD_TEMPLATE, 'girlhood'];
+export const SUPPORTED_PAGE_TEMPLATES: readonly string[] = [STANDARD_TEMPLATE, 'girlhood', HVI_STEM_TEMPLATE];
 
 export function isSupportedTemplate(template: unknown): boolean {
   return typeof template === 'string' && SUPPORTED_PAGE_TEMPLATES.includes(template);

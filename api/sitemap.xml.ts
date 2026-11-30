@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getSupabaseClient } from './_lib/supabase.js';
 import { organization } from '../src/config/organization.js';
-import { SUPPORTED_PAGE_TEMPLATES } from '../src/lib/programTemplates.js';
+import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES } from '../src/lib/programTemplates.js';
 
 interface StaticPage {
   path: string;
@@ -68,13 +68,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const { data: programs, error: programsError } = await supabase
       .from('programs')
-      .select('slug')
+      .select('id, slug, page_template')
       .eq('published', true)
       .in('page_template', [...SUPPORTED_PAGE_TEMPLATES]);
 
     if (!programsError && programs) {
       for (const program of programs) {
         entries.push(urlEntry(`${siteUrl}/programs/${program.slug}`, 'monthly', '0.7'));
+        if (program.page_template === HVI_STEM_TEMPLATE) {
+          const { data: cohorts } = await supabase.from('program_cohorts').select('slug').eq('program_id', program.id).eq('published', true);
+          for (const cohort of cohorts ?? []) {
+            entries.push(urlEntry(`${siteUrl}/programs/${program.slug}/cohorts/${cohort.slug}`, 'monthly', '0.6'));
+          }
+        }
       }
     }
   } catch {
