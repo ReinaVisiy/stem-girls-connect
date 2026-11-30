@@ -8,6 +8,9 @@ import PostCard, { Post } from '../components/PostCard';
 import PhotoGallery from '../components/PhotoGallery';
 import CountUp from '../components/CountUp';
 import { useApiData } from '../hooks/useApiData';
+import HviStemFeature from '../components/programs/HviStemFeature';
+import { HVI_STEM_SLUG } from '../features/hviStem/content';
+import type { ProgramSummary } from '../lib/programs';
 import { useSiteImage } from '../hooks/useSiteImage';
 
 interface Stat {
@@ -22,6 +25,8 @@ interface Stat {
 const Home: React.FC = () => {
   const { data: latestPosts, loading: postsLoading } = useApiData<Post[]>('/api/posts?limit=1');
   const { data: stats, loading: statsLoading } = useApiData<Stat[]>('/api/stats');
+  const { data: featuredPrograms } = useApiData<ProgramSummary[]>('/api/programs?featured=true');
+  const flagship = featuredPrograms?.find(({ slug }) => slug === HVI_STEM_SLUG);
   const latestPost = latestPosts?.[0];
   const supportPhoto = useSiteImage('home_support', '/STEMgirl.jpg', 'STEM Girls Connect Member');
   const heroPhoto = useSiteImage(
@@ -76,6 +81,8 @@ const Home: React.FC = () => {
           </ScrollReveal>
         </div>
       </section>
+
+      {flagship && <HviStemFeature program={flagship} />}
 
       {!statsLoading && stats && stats.length > 0 && (
         <section id="impact-stats" className="py-24 bg-white dark:bg-slate-800">

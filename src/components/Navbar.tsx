@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, Sun, Moon } from 'lucide-react';
 import { navigation, isNavGroup, NavGroupItem } from '../config/navigation';
+import { HVI_STEM_PATH, HVI_STEM_SLUG } from '../../shared/hviStem';
+import { useApiData } from '../hooks/useApiData';
+import type { ProgramSummary } from '../lib/programs';
 import { useTheme } from '../context/ThemeContext';
 
 /** Desktop dropdown for a nav group. Click to toggle, closes on outside click or route change. */
@@ -56,6 +59,11 @@ const NavDropdown: React.FC<{ item: NavGroupItem; isActive: (path: string) => bo
 };
 
 const Navbar: React.FC = () => {
+  const { data: publishedPrograms } = useApiData<ProgramSummary[]>('/api/programs');
+  const flagship = publishedPrograms?.find(program => program.slug === HVI_STEM_SLUG);
+  const menu = flagship ? navigation.map(item => isNavGroup(item) && item.label === 'What We Do'
+    ? { ...item, children: [...item.children.slice(0,1), { label: flagship.title, path: HVI_STEM_PATH }, ...item.children.slice(1)] }
+    : item) : navigation;
   const [isOpen, setIsOpen] = useState(false);
   const [mobileOpenGroups, setMobileOpenGroups] = useState<Record<string, boolean>>({});
   const location = useLocation();
@@ -85,7 +93,7 @@ const Navbar: React.FC = () => {
 
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center space-x-8">
-          {navigation.map((item) =>
+          {menu.map((item) =>
             isNavGroup(item) ? (
               <NavDropdown key={item.label} item={item} isActive={isActive} />
             ) : (
@@ -137,7 +145,7 @@ const Navbar: React.FC = () => {
         {isOpen && (
           <div className="absolute top-14 right-0 w-64 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 lg:hidden transform fade-in-up z-[100] overflow-hidden transition-all duration-1000">
             <div className="flex flex-col p-4">
-              {navigation.map((item) =>
+              {menu.map((item) =>
                 isNavGroup(item) ? (
                   <div key={item.label}>
                     <button

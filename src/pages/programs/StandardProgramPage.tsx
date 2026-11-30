@@ -1,11 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ChevronDown, Target } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ChevronDown, Target, Video, UsersRound, Compass } from 'lucide-react';
 import Seo from '../../components/Seo';
 import ScrollReveal from '../../components/ScrollReveal';
 import ReportActions from '../../components/ReportActions';
 import ProgramStatusBadge from '../../components/programs/ProgramStatusBadge';
 import { categoryLabel, formatProgramDate, safeUrl, type ProgramDetail } from '../../lib/programs';
+
+const activityIcons = [Video, UsersRound, Compass];
 
 const buttonClass =
   'inline-flex items-center justify-center gap-2 bg-brandPink text-white px-8 py-4 min-h-11 rounded-xl font-extrabold text-sm uppercase tracking-widest hover:scale-[1.02] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
@@ -16,12 +18,16 @@ const SectionHeading: React.FC<{ id: string; children: React.ReactNode }> = ({ i
   </h2>
 );
 
-const ProgramCta: React.FC<{ program: ProgramDetail; onDark?: boolean }> = ({ program, onDark }) => {
+const ProgramCta: React.FC<{ program: ProgramDetail; onDark?: boolean; hviStem?: boolean }> = ({ program, onDark, hviStem }) => {
   const applyUrl = safeUrl(program.application_url);
   const openDate = formatProgramDate(program.application_open_date);
   const noteClass = `inline-block px-6 py-3 rounded-xl font-extrabold text-sm uppercase tracking-widest ${
     onDark ? 'bg-white/15 text-white' : 'bg-brandSlate/10 text-brandSlate dark:text-slate-300'
   }`;
+
+  if (hviStem && (program.status !== 'applications_open' || !applyUrl)) {
+    return <p className={noteClass}>Applications are not open</p>;
+  }
 
   switch (program.status) {
     case 'applications_open':
@@ -52,7 +58,7 @@ const ProgramCta: React.FC<{ program: ProgramDetail; onDark?: boolean }> = ({ pr
   }
 };
 
-const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean }> = ({ program, preview = false }) => {
+const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean; archive?: React.ReactNode; hviStem?: boolean }> = ({ program, preview = false, archive, hviStem = false }) => {
   const c = program.content ?? {};
 
   const dateRange = [formatProgramDate(program.start_date), formatProgramDate(program.end_date)].filter(Boolean).join(' – ');
@@ -116,12 +122,12 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
             <span className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-white/20">
               {categoryLabel(program.category)}
             </span>
-            <ProgramStatusBadge status={program.status} className="!bg-white !text-brandPink" />
+            <ProgramStatusBadge status={hviStem && !hasApplyCta ? 'applications_closed' : program.status} className="!bg-white !text-brandPink" />
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold uppercase tracking-tighter mb-4">{program.title}</h1>
           {c.tagline && <p className="text-xl md:text-2xl font-bold mb-4">{c.tagline}</p>}
           {program.short_description && <p className="text-base md:text-lg font-semibold opacity-95 mb-8">{program.short_description}</p>}
-          <ProgramCta program={program} onDark />
+          {!hviStem && <ProgramCta program={program} onDark />}
         </div>
       </section>
 
@@ -173,22 +179,25 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
         {phases.length > 0 && (
           <ScrollReveal className="pt-20">
             <section id="how-it-works" aria-labelledby="phases-heading">
-              <SectionHeading id="phases-heading">How the Program Works</SectionHeading>
+              <SectionHeading id="phases-heading">{hviStem ? 'How the programme works' : 'How the Program Works'}</SectionHeading>
               <ol className="space-y-4">
-                {phases.map((phase, i) => (
+                {phases.map((phase, i) => {
+                  const ActivityIcon = activityIcons[i] ?? Target;
+                  return (
                   <li key={i} className="flex gap-5 bg-white dark:bg-slate-800 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-sm p-6">
                     <span className="flex-shrink-0 w-10 h-10 rounded-full bg-brandPink text-white font-extrabold flex items-center justify-center" aria-hidden="true">
-                      {i + 1}
+                      {hviStem ? <ActivityIcon size={19} /> : i + 1}
                     </span>
                     <div>
                       <h3 className="text-lg font-extrabold text-[#1d7448] dark:text-emerald-400 uppercase tracking-tight mb-1">
-                        <span className="sr-only">Step {i + 1}: </span>
+                        {!hviStem && <span className="sr-only">Step {i + 1}: </span>}
                         {phase.title}
                       </h3>
                       {phase.description && <p className="text-sm font-semibold text-brandSlate dark:text-slate-300 leading-relaxed">{phase.description}</p>}
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ol>
             </section>
           </ScrollReveal>
@@ -198,7 +207,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
         {eligibility.length > 0 && (
           <ScrollReveal className="pt-20">
             <section id="eligibility" aria-labelledby="eligibility-heading">
-              <SectionHeading id="eligibility-heading">Who Can Participate?</SectionHeading>
+              <SectionHeading id="eligibility-heading">{hviStem ? 'Who can apply' : 'Who Can Participate?'}</SectionHeading>
               <ul className="space-y-3">
                 {eligibility.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
@@ -215,7 +224,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
         {benefits.length > 0 && (
           <ScrollReveal className="pt-20">
             <section id="benefits" aria-labelledby="benefits-heading">
-              <SectionHeading id="benefits-heading">What Participants Gain</SectionHeading>
+              <SectionHeading id="benefits-heading">{hviStem ? 'Benefits' : 'What Participants Gain'}</SectionHeading>
               <ul className="space-y-3">
                 {benefits.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
@@ -255,7 +264,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
                   <p key={i} className="text-lg font-semibold text-brandSlate dark:text-slate-300 leading-relaxed">{para}</p>
                 ))}
               </div>
-              {hasApplyCta && <ProgramCta program={program} />}
+              {(hasApplyCta || hviStem) && <ProgramCta hviStem={hviStem} program={program} />}
             </section>
           </ScrollReveal>
         )}
@@ -281,7 +290,8 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
         )}
 
         {/* 9. Previous editions */}
-        {program.reports.length > 0 && (
+        {archive}
+        {!hviStem && program.reports.length > 0 && (
           <ScrollReveal className="pt-20">
             <section id="previous-editions" aria-labelledby="editions-heading" className="scroll-mt-28">
               <SectionHeading id="editions-heading">Previous Editions</SectionHeading>
@@ -308,7 +318,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
             {showFinalApply && (
               <>
                 <h2 className="text-2xl md:text-3xl font-extrabold uppercase tracking-tighter mb-6">Ready to take part?</h2>
-                <ProgramCta program={program} onDark />
+                <ProgramCta hviStem={hviStem} program={program} onDark />
               </>
             )}
             {c.contactNote?.trim() && (
