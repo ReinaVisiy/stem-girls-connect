@@ -7,12 +7,30 @@ import { useApiData } from '../hooks/useApiData';
 import type { ProgramSummary } from '../lib/programs';
 import { useTheme } from '../context/ThemeContext';
 
+function ProgramsSubmenu({ isActive, close, mobile = false }: { isActive: (path: string) => boolean; close: () => void; mobile?: boolean }) {
+  const itemClass = mobile ? 'px-4 py-3 text-base' : 'px-5 py-3 text-sm';
+  const links = [{ path: '/programs', label: 'Our Programs' }, { path: HVI_STEM_PATH, label: 'HVI-STEM' }];
+  return (
+    <details className="group/programs">
+      <summary className={`flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-brandSlate hover:text-brandPink dark:text-slate-200 ${itemClass}`}>
+        Programs <ChevronDown size={14} aria-hidden="true" className="group-open/programs:rotate-180" />
+      </summary>
+      <ul className={mobile ? 'ml-4 border-l border-slate-200 dark:border-slate-700' : 'ml-5 border-l border-slate-200 dark:border-slate-700'}>
+        {links.map(link => <li key={link.path}><Link to={link.path} onClick={close} aria-current={isActive(link.path) ? 'page' : undefined}
+          className={`block font-semibold hover:bg-gray-50 hover:text-brandPink dark:hover:bg-slate-700 ${itemClass} ${isActive(link.path) ? 'text-brandPink dark:text-pink-300' : 'text-brandSlate dark:text-slate-200'}`}>
+          {link.label}
+        </Link></li>)}
+      </ul>
+    </details>
+  );
+}
+
 /** Desktop dropdown for a nav group. Click to toggle, closes on outside click or route change. */
-const NavDropdown: React.FC<{ item: NavGroupItem; isActive: (path: string) => boolean }> = ({ item, isActive }) => {
+const NavDropdown: React.FC<{ item: NavGroupItem; isActive: (path: string) => boolean; showHvi: boolean }> = ({ item, isActive, showHvi }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const location = useLocation();
-  const groupActive = item.children.some((c) => isActive(c.path));
+  const groupActive = item.children.some((c) => isActive(c.path) || (showHvi && c.path === '/programs' && isActive(HVI_STEM_PATH)));
 
   useEffect(() => {
     setOpen(false);
@@ -30,6 +48,7 @@ const NavDropdown: React.FC<{ item: NavGroupItem; isActive: (path: string) => bo
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
         className={`flex items-center gap-1 text-sm font-semibold transition-colors duration-200 hover:text-brandPink ${
           groupActive ? 'text-brandPink' : 'text-brandSlate'
         }`}
@@ -40,7 +59,9 @@ const NavDropdown: React.FC<{ item: NavGroupItem; isActive: (path: string) => bo
 
       {open && (
         <div className="absolute top-full left-0 mt-3 w-52 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 overflow-hidden py-2 z-50">
-          {item.children.map((child) => (
+          {item.children.map((child) => showHvi && child.path === '/programs' ? (
+            <ProgramsSubmenu key={child.path} isActive={isActive} close={() => setOpen(false)} />
+          ) : (
             <Link
               key={child.path}
               to={child.path}
@@ -60,16 +81,14 @@ const NavDropdown: React.FC<{ item: NavGroupItem; isActive: (path: string) => bo
 
 const Navbar: React.FC = () => {
   const { data: publishedPrograms } = useApiData<ProgramSummary[]>('/api/programs');
-  const flagship = publishedPrograms?.find(program => program.slug === HVI_STEM_SLUG);
-  const menu = flagship ? navigation.map(item => isNavGroup(item) && item.label === 'What We Do'
-    ? { ...item, children: [...item.children.slice(0,1), { label: flagship.title, path: HVI_STEM_PATH }, ...item.children.slice(1)] }
-    : item) : navigation;
+  const showHvi = publishedPrograms?.some(program => program.slug === HVI_STEM_SLUG) ?? false;
   const [isOpen, setIsOpen] = useState(false);
   const [mobileOpenGroups, setMobileOpenGroups] = useState<Record<string, boolean>>({});
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path ||
+    path === HVI_STEM_PATH && location.pathname.startsWith(`${HVI_STEM_PATH}/`);
 
   useEffect(() => {
     setIsOpen(false);
@@ -93,9 +112,9 @@ const Navbar: React.FC = () => {
 
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center space-x-8">
-          {menu.map((item) =>
+          {navigation.map((item) =>
             isNavGroup(item) ? (
-              <NavDropdown key={item.label} item={item} isActive={isActive} />
+              <NavDropdown key={item.label} item={item} isActive={isActive} showHvi={showHvi} />
             ) : (
               <Link
                 key={item.path}
@@ -145,15 +164,16 @@ const Navbar: React.FC = () => {
         {isOpen && (
           <div className="absolute top-14 right-0 w-64 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 lg:hidden transform fade-in-up z-[100] overflow-hidden transition-all duration-1000">
             <div className="flex flex-col p-4">
-              {menu.map((item) =>
+              {navigation.map((item) =>
                 isNavGroup(item) ? (
                   <div key={item.label}>
                     <button
+                      aria-expanded={!!mobileOpenGroups[item.label]}
                       onClick={() =>
                         setMobileOpenGroups((g) => ({ ...g, [item.label]: !g[item.label] }))
                       }
                       className={`w-full flex items-center justify-between py-3 px-4 rounded-xl text-lg font-medium ${
-                        item.children.some((c) => isActive(c.path)) ? 'text-brandPink' : 'text-brandSlate'
+                        item.children.some((c) => isActive(c.path) || (showHvi && c.path === '/programs' && isActive(HVI_STEM_PATH))) ? 'text-brandPink' : 'text-brandSlate'
                       }`}
                     >
                       {item.label}
@@ -166,7 +186,9 @@ const Navbar: React.FC = () => {
                     </button>
                     {mobileOpenGroups[item.label] && (
                       <div className="pl-4">
-                        {item.children.map((child) => (
+                        {item.children.map((child) => showHvi && child.path === '/programs' ? (
+                          <ProgramsSubmenu key={child.path} isActive={isActive} close={() => setIsOpen(false)} mobile />
+                        ) : (
                           <Link
                             key={child.path}
                             to={child.path}
