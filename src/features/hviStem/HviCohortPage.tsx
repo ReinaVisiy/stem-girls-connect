@@ -109,7 +109,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
       {video && <ReflectionVideo key={video} id={video} heading={c.videoTitle || 'Watch cohort reflections'} poster={c.videoPoster} transcript={c.transcript} />}
     </Band>}
     <Band id="learning" className={hviWarm}>
-      <SectionTitle label="Phase 1" heading={c.phaseOneTitle} description={c.phaseOneIntro} />
+      <SectionTitle brand label="Phase 1" heading={c.phaseOneTitle} description={c.phaseOneIntro} />
       {(c.academyIntro || c.projectBrief || c.projectRequirements.length > 0) && <div className="mt-8 grid items-start gap-6 md:grid-cols-2 md:gap-8">
         <div className={card}><BookOpen size={24} className={`mb-4 ${accent}`} aria-hidden="true" /><h3 className={`mb-3 text-xl ${title}`}>{c.academyTitle}</h3><p className={hviBody}>{c.academyIntro}</p></div>
         <div className={card}><Network size={24} className={`mb-4 ${accent}`} aria-hidden="true" /><h3 className={`mb-3 text-xl ${title}`}>{c.projectBriefTitle}</h3><p className={hviBody}>{c.projectBrief}</p><Checklist items={c.projectRequirements} /></div>
@@ -142,7 +142,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
       {(c.facilitatorArt || preview) && <div className="mt-4 max-w-3xl"><Picture image={c.facilitatorArt} label="Facilitator artwork" preview={preview} /></div>}
     </Roster>
     <Band id="mentorship">
-      <SectionTitle label="Phase 2" heading={c.phaseTwoTitle} description={c.phaseTwo} />
+      <SectionTitle brand label="Phase 2" heading={c.phaseTwoTitle} description={c.phaseTwo} />
       {c.mentorTasksIntro && <p className={`mt-5 font-semibold ${hviBody}`}>{c.mentorTasksIntro}</p>}
       <ul className="mt-5 grid gap-x-9 md:grid-cols-2">
         {c.mentorTasks.map((task, i) => <li key={i} className={`flex min-w-0 gap-3 border-t py-5 ${border} ${i === storyIndex && story ? 'md:col-span-2' : ''}`}>
