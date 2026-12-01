@@ -8,7 +8,9 @@ import PostCard, { Post } from '../components/PostCard';
 import PhotoGallery from '../components/PhotoGallery';
 import CountUp from '../components/CountUp';
 import { useApiData } from '../hooks/useApiData';
+import HviStemFeature from '../components/programs/HviStemFeature';
 import { HVI_STEM_SLUG } from '../features/hviStem/content';
+import type { ProgramSummary } from '../lib/programs';
 import { useSiteImage } from '../hooks/useSiteImage';
 
 interface Stat {
@@ -23,6 +25,8 @@ interface Stat {
 const Home: React.FC = () => {
   const { data: latestPosts, loading: postsLoading } = useApiData<Post[]>('/api/posts?limit=1');
   const { data: stats, loading: statsLoading } = useApiData<Stat[]>('/api/stats');
+  const { data: featuredPrograms } = useApiData<ProgramSummary[]>('/api/programs?featured=true');
+  const flagship = featuredPrograms?.find(({ slug }) => slug === HVI_STEM_SLUG);
   const latestPost = latestPosts?.[0];
   const supportPhoto = useSiteImage('home_support', '/STEMgirl.jpg', 'STEM Girls Connect Member');
   const heroPhoto = useSiteImage(
@@ -59,21 +63,13 @@ const Home: React.FC = () => {
                 Build practical skills, connect with mentors, discover scholarships and opportunities, and grow alongside a community of girls and young women building their futures in STEM.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-4">
-                <div className="flex flex-col gap-4">
-                  <Link
-                    to="/programs"
-                    className="w-full sm:w-auto bg-brandPink text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm"
-                  >
-                    Explore Our Programs
-                  </Link>
-                  <Link
-                    to={`/programs/${HVI_STEM_SLUG}`}
-                    className="w-full sm:w-auto bg-brandPink border-2 border-white/70 text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm"
-                  >
-                    Our Flagship Programme: HVI-STEM
-                  </Link>
-                </div>
+              <div className="flex flex-col sm:flex-row items-start gap-4">
+                <Link
+                  to="/programs"
+                  className="w-full sm:w-auto bg-brandPink text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm"
+                >
+                  Explore Our Programs
+                </Link>
                 <Link
                   to="/join"
                   className="w-full sm:w-auto bg-brandPink border-2 border-white/70 text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm"
@@ -85,6 +81,8 @@ const Home: React.FC = () => {
           </ScrollReveal>
         </div>
       </section>
+
+      {flagship && <HviStemFeature program={flagship} />}
 
       {!statsLoading && stats && stats.length > 0 && (
         <section id="impact-stats" className="py-24 bg-white dark:bg-slate-800">
