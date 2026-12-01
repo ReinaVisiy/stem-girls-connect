@@ -22,6 +22,11 @@ export function isNavGroup(item: NavItem): item is NavGroupItem {
   return 'children' in item;
 }
 
+export const programsNavigation: NavLinkItem[] = [
+  { label: 'Our Programs', path: '/programs' },
+  { label: 'Browse Programs', path: '/programs#programs-list' },
+];
+
 export const navigation: NavItem[] = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },

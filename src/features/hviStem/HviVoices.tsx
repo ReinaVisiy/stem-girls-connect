@@ -1,70 +1,94 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { ChevronDown, Pause, Play, Quote } from 'lucide-react';
 import type { HviQuote } from '../../../shared/hviStem';
+import { hviAccent, hviBorder, hviCard } from './HviLayout';
 
-const accent = 'text-brandPink dark:text-pink-300';
-const control = `min-h-11 rounded-md border border-[#b1c5b9] bg-white px-3 text-sm font-bold focus-visible:outline-brandGreen ${accent} dark:border-slate-600 dark:bg-slate-800`;
 const reduceMotion = '(prefers-reduced-motion: reduce)';
+const sentenceSegmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
+const attribution = (quote: HviQuote) => quote.permission === 'anonymous' ? 'Anonymous participant' : quote.attribution;
 
-export default function HviVoices({ quotes }: { quotes: HviQuote[] }) {
+function shortExcerpt({ text, excerpt }: HviQuote) {
+  if (excerpt && text.includes(excerpt) && excerpt.length <= 165) return excerpt;
+  return Array.from(sentenceSegmenter.segment(text), ({ segment }) => segment.trim())
+    .find(sentence => sentence.length >= 30 && sentence.length <= 165)
+    ?? (text.length <= 165 ? text : undefined);
+}
+
+function Slideshow({ slides }: { slides: { quote: HviQuote; excerpt: string }[] }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(() => typeof window !== 'undefined' && !matchMedia(reduceMotion).matches);
   const [hovered, setHovered] = useState(false);
-  const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const root = useRef<HTMLDivElement>(null);
-  const count = quotes.length;
-  const current = count ? index % count : 0;
-  const quote = quotes[current];
-  const rotating = playing && !hovered && inView && pageVisible && count > 1;
-  const readingTime = Math.max(9000, Math.ceil((quote?.text.trim().split(/\s+/).length ?? 0) / 3) * 1000 + 2500);
+  const count = slides.length;
+  const current = index % count;
+  const rotating = playing && !hovered && pageVisible && count > 1;
 
   useEffect(() => {
-    if (!root.current) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
-    observer.observe(root.current);
     const visibility = () => setPageVisible(!document.hidden);
     const motion = matchMedia(reduceMotion);
     const motionChanged = () => { if (motion.matches) setPlaying(false); };
     visibility();
-    document.addEventListener('visibilitychange',visibility);
-    motion.addEventListener('change',motionChanged);
+    document.addEventListener('visibilitychange', visibility);
+    motion.addEventListener('change', motionChanged);
     return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange',visibility);
-      motion.removeEventListener('change',motionChanged);
+      document.removeEventListener('visibilitychange', visibility);
+      motion.removeEventListener('change', motionChanged);
     };
-  }, [count]);
+  }, []);
 
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setTimeout(() => setIndex((current + 1) % count), readingTime);
+    const timer = window.setTimeout(() => setIndex((current + 1) % count), 10000);
     return () => window.clearTimeout(timer);
-  }, [current,count,readingTime,rotating]);
+  }, [current, count, rotating]);
 
-  if (!quote) return null;
-  const move = (step:number) => {
-    setPlaying(false);
-    setIndex((current + step + count) % count);
-  };
-
-  return (
-    <div ref={root} role="region" aria-label="Participant reflections" aria-roledescription="carousel" className="mt-5 max-w-4xl"
+  return <div role="region" aria-label="Featured participant voices" aria-roledescription="slideshow"
+    className={`relative rounded-[1.75rem] border bg-[#82246d]/[0.06] px-5 pt-6 pb-4 sm:px-12 sm:pt-7 dark:bg-[#382339] ${hviBorder}`}>
+    {count > 1 && <button type="button" onClick={() => setPlaying(value => !value)}
+      onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setPlaying(false); }}
+      className="absolute right-2 bottom-2 grid size-11 place-items-center rounded-full text-brandPink hover:bg-brandPink/10 focus-visible:outline-2 focus-visible:outline-brandPink dark:text-pink-300"
+      aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} title={playing ? 'Pause slideshow' : 'Play slideshow'}>
+      {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+    </button>}
+    <Quote size={24} className={`mx-auto ${hviAccent}`} aria-hidden="true" />
+    <div aria-live={playing ? 'off' : 'polite'} aria-atomic="true"
       onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
       onPointerLeave={event => { if (event.pointerType === 'mouse') setHovered(false); }}
-      onFocusCapture={event => { if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) setPlaying(false); }}>
-      {count > 1 && <div className="mb-3 flex flex-wrap items-center gap-2">
-        <button type="button" className={control} onClick={() => setPlaying(value => !value)}>{playing ? 'Pause slideshow' : 'Play slideshow'}</button>
-        <button type="button" className={control} onClick={() => move(-1)}>← Previous</button>
-        <button type="button" className={control} onClick={() => move(1)}>Next →</button>
-        <span className="px-1 text-sm tabular-nums text-brandSlate dark:text-slate-200">{current + 1} of {count}</span>
-      </div>}
-      <div aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
-        <figure role="group" aria-roledescription="slide" aria-label={`${current + 1} of ${count}`}
-          className="min-h-36 rounded-r-xl border-l-4 border-brandPink bg-white px-5 py-5 dark:bg-slate-800 md:px-8 md:py-7">
-          <blockquote className="max-w-[66ch] break-words whitespace-pre-line text-xl leading-relaxed font-semibold text-slate-900 dark:text-slate-100 md:text-2xl">“{quote.text}”</blockquote>
-          <figcaption className={`mt-4 font-bold ${accent}`}>{quote.permission === 'anonymous' ? 'Anonymous participant' : quote.attribution}</figcaption>
-        </figure>
-      </div>
+      className="mx-auto grid min-h-40 max-w-[45ch] pb-9 text-center">
+      {slides.map(({ quote, excerpt }, i) => <figure key={i} aria-hidden={i !== current}
+        className={`col-start-1 row-start-1 self-center break-words transition-opacity duration-500 motion-reduce:transition-none ${i === current ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+        <blockquote className="text-[1.0625rem] leading-relaxed text-brandSlate italic dark:text-slate-100 sm:text-lg">“{excerpt}”</blockquote>
+        <figcaption className="mt-3 text-sm font-semibold text-brandSlate dark:text-slate-200 sm:text-base">{attribution(quote)}</figcaption>
+      </figure>)}
     </div>
-  );
+  </div>;
+}
+
+export default function HviVoices({ quotes }: { quotes: HviQuote[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  if (!quotes.length) return null;
+
+  const slides = quotes.flatMap(quote => {
+    const excerpt = shortExcerpt(quote);
+    return excerpt ? [{ quote, excerpt }] : [];
+  });
+
+  return <div className="mt-7">
+    {slides.length > 0 && <div className="mx-auto max-w-3xl"><Slideshow slides={slides} /></div>}
+    <button type="button" aria-controls={listId} aria-expanded={expanded} onClick={() => setExpanded(value => !value)}
+      className="mx-auto mt-4 flex min-h-11 items-center gap-2 rounded-md px-3 font-bold text-brandPink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brandPink dark:text-pink-300">
+      {expanded ? 'Hide voices' : 'See all voices'} <ChevronDown size={17} aria-hidden="true" className={expanded ? 'rotate-180' : ''} />
+    </button>
+    <div id={listId} hidden={!expanded}>
+      <ul className="mt-5 grid items-start gap-4 md:grid-cols-2 md:gap-6">
+        {quotes.map((quote, i) => <li key={i} className={`min-w-0 ${hviCard}`}>
+          <figure>
+            <blockquote className="break-words whitespace-pre-wrap text-base leading-relaxed text-brandSlate dark:text-slate-100">{quote.text}</blockquote>
+            <figcaption className="mt-4 text-sm font-bold text-brandSlate dark:text-slate-200">{attribution(quote)}</figcaption>
+          </figure>
+        </li>)}
+      </ul>
+    </div>
+  </div>;
 }
