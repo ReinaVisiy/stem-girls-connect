@@ -8,7 +8,7 @@ import type { GirlhoodLanguage } from "../types";
  * "before turning 18"). Do not shorten these without re-reading the source.
  *
  * Figures and links come from the campaign plan dated 9 October 2026 and must
- * be re-checked by a person before launch (see docs/girlhood/redesign.md).
+ * be re-checked against their original sources before publication.
  */
 export interface RightsFact {
   before?: string;

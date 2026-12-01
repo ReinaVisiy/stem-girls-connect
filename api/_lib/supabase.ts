@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 /**
  * Server-side only. Never imported from src/ — these env vars are
  * intentionally NOT prefixed with VITE_ so they never reach the
- * client bundle. See SGC-website-build-spec.md Section 2.
+ * client bundle.
  */
 export function getSupabaseClient() {
   const url = process.env.SUPABASE_URL;
