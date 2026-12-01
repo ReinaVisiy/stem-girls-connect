@@ -29,7 +29,7 @@ function logoUrl(value: string): string | null {
 export function PartnerLogos({ partners }: { partners: PartnerLogo[] }) {
   if (!partners.length) return null;
   return (
-    <ul className="flex w-fit max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:gap-4">
+    <ul className="flex w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:gap-4">
       {partners.map(partner => {
         const src = logoUrl(partner.logo) ?? partner.fallbackLogo;
         const href = secureWebUrl(partner.website);
@@ -43,8 +43,10 @@ export function PartnerLogos({ partners }: { partners: PartnerLogo[] }) {
           </span>}
           <span>{partner.name}</span>
         </>;
-        return <li key={partner.id ?? partner.name} className="w-20 shrink-0 text-center text-xs leading-snug font-semibold text-brandSlate sm:w-28 sm:text-sm">
-          {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="block rounded-lg underline decoration-brandPink/40 underline-offset-2 hover:text-brandPink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brandPink">{content}</a> : content}
+        return <li key={partner.id ?? partner.name} className="min-w-20 flex-1 text-center text-xs leading-snug font-semibold text-brandSlate sm:min-w-28 sm:text-sm">
+          <div className="mx-auto w-20 sm:w-28">
+            {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="block rounded-lg underline decoration-brandPink/40 underline-offset-2 hover:text-brandPink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brandPink">{content}</a> : content}
+          </div>
         </li>;
       })}
     </ul>
@@ -54,5 +56,5 @@ export function PartnerLogos({ partners }: { partners: PartnerLogo[] }) {
 export default function Partners() {
   const partners = usePartners().flatMap(({ id, name, logo_url, website_url }) =>
     logo_url ? [{ id, name, logo: logo_url, website: website_url }] : []);
-  return partners.length ? <div className="grid justify-items-center"><PartnerLogos partners={partners} /></div> : null;
+  return <PartnerLogos partners={partners} />;
 }
