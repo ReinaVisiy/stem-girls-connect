@@ -85,7 +85,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
         p(
           'Build practical skills, connect with mentors, discover scholarships and opportunities, and grow alongside a community of girls and young women building their futures in STEM.'
         ) +
-        `<p class="mb-4"><a class="text-brandPink font-extrabold" href="/programs">Explore Our Programs</a> &nbsp;&middot;&nbsp; <a class="text-brandPink font-extrabold" href="/join">Join STEM Girls Connect</a></p>`
+        `<p class="mb-4"><a class="text-brandPink font-extrabold" href="/programs">Explore Our Programmes</a> &nbsp;&middot;&nbsp; <a class="text-brandPink font-extrabold" href="/join">Join STEM Girls Connect</a></p>`
     ),
   },
   '/about': {
@@ -111,18 +111,18 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     ),
   },
   '/programs': {
-    title: 'Our Programs | STEM Girls Connect',
+    title: 'Our Programmes | STEM Girls Connect',
     description:
-      "Explore STEM Girls Connect's programs, mentorship, and outreach activities supporting girls and young women in STEM.",
+      "Explore STEM Girls Connect's programmes, mentorship, and outreach activities supporting girls and young women in STEM.",
     body: page(
-      h1('Our Programs') +
+      h1('Our Programmes') +
         p(
           'We create opportunities for girls and young women to learn, grow, connect, and build their futures in STEM through training, mentorship, career support, outreach, and access to opportunities.'
         ) +
         ul([
           '<strong>Skills &amp; Training</strong> &mdash; Practical STEM, digital, leadership, and professional skills training designed to help girls and young women build confidence and prepare for future opportunities.',
           '<strong>Mentorship</strong> &mdash; Connecting girls and young women with STEM professionals and experienced peers who can provide guidance, encouragement, and career support.',
-          '<strong>Opportunities</strong> &mdash; Helping members discover scholarships, fellowships, training programs, grants, competitions, and other educational or professional opportunities in STEM.',
+          '<strong>Opportunities</strong> &mdash; Helping members discover scholarships, fellowships, training programmes, grants, competitions, and other educational or professional opportunities in STEM.',
           '<strong>Career Development</strong> &mdash; Supporting girls and young women with school applications, scholarship applications, grant writing, career preparation, and professional development.',
           '<strong>Leadership &amp; Networking</strong> &mdash; Creating spaces for girls and young women to connect with peers and professionals, strengthen their leadership skills, and build valuable personal and professional networks.',
           '<strong>Outreach &amp; Advocacy</strong> &mdash; Reaching schools and communities to encourage girls to explore STEM, while raising awareness around issues that affect the participation and advancement of girls and women in STEM.',
@@ -137,7 +137,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
   },
   '/blog': {
     title: 'Blog & News | STEM Girls Connect',
-    description: "Updates, stories, and news from STEM Girls Connect's programs.",
+    description: "Updates, stories, and news from STEM Girls Connect's programmes.",
     body: page(h1('Blog & News'))
     // Recent posts list appended dynamically below.
   },
@@ -150,7 +150,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
           '<strong>Become a Member</strong> &mdash; Join STEM Girls Connect as an official member and become part of a community supporting girls and women in STEM.',
           '<strong>Get Mentorship</strong> &mdash; Connect with mentors and professionals who can support your academic, personal, and career growth.',
           '<strong>Become a Mentor</strong> &mdash; Share your knowledge and experience with girls and young women who are exploring or building careers in STEM.',
-          '<strong>Volunteer</strong> &mdash; Contribute your time and skills to support programs, outreach, events, communications, or other SGC activities.',
+          '<strong>Volunteer</strong> &mdash; Contribute your time and skills to support programmes, outreach, events, communications, or other SGC activities.',
           '<strong>Partner With Us</strong> &mdash; Work with STEM Girls Connect to expand access to STEM education, mentorship, opportunities, and community impact.',
         ])
     ),
@@ -336,7 +336,7 @@ export default async function middleware(request: Request): Promise<Response> {
           body:
             meta.body +
             page(
-              h2('Our Programs') +
+              h2('Our Programmes') +
                 ul(
                   programs.map(
                     (pr) =>
@@ -384,7 +384,7 @@ export default async function middleware(request: Request): Promise<Response> {
             ? GIRLHOOD_DESCRIPTION.en
             : program.short_description
             ? String(program.short_description)
-            : `Learn about ${title}, a STEM Girls Connect program.`;
+            : `Learn about ${title}, a STEM Girls Connect programme.`;
           meta = {
             title: `${title} | STEM Girls Connect`,
             description,

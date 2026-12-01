@@ -107,8 +107,8 @@ const AdminPrograms: React.FC = () => {
   return (
     <div>
       <AdminPageHeader
-        title="Programs"
-        description="Published programs appear on the Programs page. Unpublished programs stay private."
+        title="Programmes"
+        description="Published programmes appear on the Programmes page. Unpublished programmes stay private."
       />
       {error && <AdminBanner type="error">{error}</AdminBanner>}
 
@@ -117,10 +117,10 @@ const AdminPrograms: React.FC = () => {
           to="/admin/programs/new"
           className="inline-flex items-center gap-2 bg-brandPink text-white px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest shadow-md shadow-brandPink/20 hover:scale-[1.02] transition-all"
         >
-          <Plus size={14} aria-hidden="true" /> Add Program
+          <Plus size={14} aria-hidden="true" /> Add Programme
         </Link>
         <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest bg-gray-50 text-brandSlate hover:bg-gray-100 cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brandPink">
-          <FileJson size={14} aria-hidden="true" /> Import Program JSON
+          <FileJson size={14} aria-hidden="true" /> Import Programme JSON
           <input type="file" accept=".json,application/json" onChange={handleImportFile} className="sr-only" />
         </label>
       </div>
@@ -128,7 +128,7 @@ const AdminPrograms: React.FC = () => {
       {loading ? (
         <p className="text-brandSlate font-medium">Loading...</p>
       ) : programs.length === 0 ? (
-        <p className="text-brandSlate font-medium">No programs yet.</p>
+        <p className="text-brandSlate font-medium">No programmes yet.</p>
       ) : (
         <ul className="space-y-4">
           {programs.map((p, i) => (
