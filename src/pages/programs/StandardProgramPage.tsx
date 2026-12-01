@@ -38,14 +38,14 @@ const ProgramCta: React.FC<{ program: ProgramDetail; onDark?: boolean }> = ({ pr
     case 'applications_closed':
       return <p className={noteClass}>Applications Closed</p>;
     case 'ongoing':
-      return <p className={noteClass}>Programme Ongoing</p>;
+      return <p className={noteClass}>Program Ongoing</p>;
     case 'completed':
       return program.reports.length > 0 ? (
         <a href="#previous-editions" className={buttonClass}>
           View Reports
         </a>
       ) : (
-        <p className={noteClass}>This programme has concluded</p>
+        <p className={noteClass}>This program has concluded</p>
       );
     default:
       return null;
@@ -62,7 +62,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
   const quickFacts: { label: string; value: string }[] = [
     openDate && { label: 'Application Opens', value: openDate },
     closeDate && { label: 'Application Deadline', value: closeDate },
-    dateRange && { label: 'Programme Dates', value: dateRange },
+    dateRange && { label: 'Program Dates', value: dateRange },
     program.location && { label: 'Location', value: program.location },
     program.format && { label: 'Format', value: program.format },
     program.cost && { label: 'Cost', value: program.cost },
@@ -80,8 +80,8 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
   const importantDates = [
     openDate && { label: 'Applications open', value: openDate },
     closeDate && { label: 'Applications close', value: closeDate },
-    formatProgramDate(program.start_date) && { label: 'Programme starts', value: formatProgramDate(program.start_date)! },
-    formatProgramDate(program.end_date) && { label: 'Programme ends', value: formatProgramDate(program.end_date)! },
+    formatProgramDate(program.start_date) && { label: 'Program starts', value: formatProgramDate(program.start_date)! },
+    formatProgramDate(program.end_date) && { label: 'Program ends', value: formatProgramDate(program.end_date)! },
   ].filter(Boolean) as { label: string; value: string }[];
 
   const hasApplyCta = program.status === 'applications_open' && !!safeUrl(program.application_url);
@@ -97,7 +97,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
       {!preview && (
       <Seo
         title={`${program.title} | STEM Girls Connect`}
-        description={program.short_description || c.tagline || `Learn about ${program.title}, a STEM Girls Connect programme.`}
+        description={program.short_description || c.tagline || `Learn about ${program.title}, a STEM Girls Connect program.`}
         path={`/programs/${program.slug}`}
       />
       )}
@@ -110,7 +110,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
         <div className="absolute inset-0 bg-gradient-to-br from-[#82246d]/90 to-[#486e7c]/85" aria-hidden="true" />
         <div className="relative container mx-auto px-6 py-20 md:py-28 max-w-4xl">
           <Link to="/programs" className="inline-flex items-center gap-2 min-h-11 mb-4 text-sm font-extrabold uppercase tracking-widest opacity-90 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            <ArrowLeft size={16} aria-hidden="true" /> All Programmes
+            <ArrowLeft size={16} aria-hidden="true" /> All Programs
           </Link>
           <div className="flex flex-wrap gap-2 mb-6">
             <span className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-white/20">
@@ -144,7 +144,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
         {(overviewParagraphs.length > 0 || objectives.length > 0) && (
           <ScrollReveal className="pt-20">
             <section id="about-program" aria-labelledby="about-heading">
-              <SectionHeading id="about-heading">About the Programme</SectionHeading>
+              <SectionHeading id="about-heading">About the Program</SectionHeading>
               {overviewParagraphs.length > 0 && <div className="space-y-4">
                 {overviewParagraphs.map((para, i) => (
                   <p key={i} className="text-lg font-semibold text-brandSlate dark:text-slate-300 leading-relaxed">
@@ -154,7 +154,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               </div>}
               {objectives.length > 0 && (
                 <div className={overviewParagraphs.length > 0 ? 'mt-8' : ''}>
-                  <h3 className="text-lg font-extrabold text-brandPink dark:text-pink-300 uppercase tracking-tight mb-4">Programme Objectives</h3>
+                  <h3 className="text-lg font-extrabold text-brandPink dark:text-pink-300 uppercase tracking-tight mb-4">Program Objectives</h3>
                   <ul className="space-y-3">
                     {objectives.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
@@ -173,7 +173,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
         {phases.length > 0 && (
           <ScrollReveal className="pt-20">
             <section id="how-it-works" aria-labelledby="phases-heading">
-              <SectionHeading id="phases-heading">How the Programme Works</SectionHeading>
+              <SectionHeading id="phases-heading">How the Program Works</SectionHeading>
               <ol className="space-y-4">
                 {phases.map((phase, i) => (
                   <li key={i} className="flex gap-5 bg-white dark:bg-slate-800 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-sm p-6">

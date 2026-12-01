@@ -25,8 +25,8 @@ describe('StandardProgramPage', () => {
   it('minimal program: hero and back link only, no empty sections', () => {
     const html = render({});
     expect(html).toContain('Test Program');
-    expect(html).toContain('All Programmes');
-    for (const h of ['About the Programme', 'How the Programme Works', 'Who Can Participate?', 'What Participants Gain',
+    expect(html).toContain('All Programs');
+    for (const h of ['About the Program', 'How the Program Works', 'Who Can Participate?', 'What Participants Gain',
       'Important Dates', 'How to Apply', 'How to Participate', 'Frequently Asked Questions', 'Previous Editions']) {
       expect(html).not.toContain(h);
     }
@@ -44,7 +44,7 @@ describe('StandardProgramPage', () => {
       },
       reports: [{ id: 1, title: 'R1', edition_label: '2026', view_url: '/v', download_url: '/d' } as never],
     });
-    const order = ['About the Programme', 'Programme Objectives', 'How the Programme Works', 'Who Can Participate?',
+    const order = ['About the Program', 'Program Objectives', 'How the Program Works', 'Who Can Participate?',
       'What Participants Gain', 'Important Dates', 'How to Apply', 'Frequently Asked Questions', 'Previous Editions'];
     const idx = order.map((h) => html.indexOf(h));
     expect(idx.every((i) => i >= 0)).toBe(true);
@@ -53,7 +53,7 @@ describe('StandardProgramPage', () => {
 
   it('objectives alone still render the About section', () => {
     const html = render({ content: { objectives: ['Only objective'] } });
-    expect(html).toContain('About the Programme');
+    expect(html).toContain('About the Program');
     expect(html).toContain('Only objective');
   });
 

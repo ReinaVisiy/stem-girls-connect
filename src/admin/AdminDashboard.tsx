@@ -28,7 +28,7 @@ const AdminDashboard: React.FC = () => {
   const cards = [
     { to: '/admin/partners', label: 'Partners', icon: Users, count: partners?.length },
     { to: '/admin/photos', label: 'Photos', icon: ImageIcon, count: undefined },
-    { to: '/admin/programs', label: 'Programmes', icon: Layers, count: programCount ?? undefined },
+    { to: '/admin/programs', label: 'Programs', icon: Layers, count: programCount ?? undefined },
     { to: '/admin/reports', label: 'Reports', icon: FileText, count: reports?.length },
     { to: '/admin/posts', label: 'Posts', icon: Newspaper, count: posts?.length },
     { to: '/admin/bureau', label: 'Bureau', icon: UsersRound, count: bureau?.length },
