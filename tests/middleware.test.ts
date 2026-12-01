@@ -14,6 +14,7 @@ const SHELL = `<!doctype html><html><head><title>T</title>
 <meta name="twitter:image:alt" content="x" />
 </head><body><div id="root"></div></body></html>`;
 
+let cohorts: Record<string, unknown>[] = [];
 let programs: Record<string, unknown>[] = [];
 const restCalls: string[] = [];
 
@@ -22,12 +23,14 @@ beforeEach(() => {
   process.env.SUPABASE_ANON_KEY = 'anon';
   restCalls.length = 0;
   programs = [];
+  cohorts = [];
   vi.stubGlobal('fetch', async (input: string | URL) => {
     const u = new URL(String(input));
     if (u.pathname === '/index.html') return new Response(SHELL, { status: 200 });
     if (u.host === 'db.example.co') {
       restCalls.push(u.pathname.replace('/rest/v1/', '') + u.search);
       if (u.pathname.endsWith('/programs')) return new Response(JSON.stringify(programs), { status: 200 });
+      if (u.pathname.endsWith('/program_cohorts')) return new Response(JSON.stringify(cohorts), { status: 200 });
       return new Response('[]', { status: 200 });
     }
     return new Response('no', { status: 500 });
@@ -66,7 +69,7 @@ describe('middleware: /programs/:slug', () => {
     await get('/programs/girls-in-code');
     const q = restCalls.find((c) => c.startsWith('programs?'))!;
     expect(q).toContain('published=eq.true');
-    expect(q).toContain('page_template=in.(standard,girlhood)');
+    expect(q).toContain('page_template=in.(standard,girlhood,hvi_stem)');
   });
 
   it('unpublished / unsupported / nonexistent (no row returned) -> real 404, no private data', async () => {
@@ -77,6 +80,17 @@ describe('middleware: /programs/:slug', () => {
     expect(html).toContain('The page you were looking for could not be found.');
     // Only the generic not-found content is served: no program title/description.
     expect(html).not.toContain('Learn about');
+  });
+
+  it('serves a separate HVI-STEM cohort only when it is public', async () => {
+    programs = [{ ...live, id: 42, page_template: 'hvi_stem' }];
+    expect((await get('/programs/hvi-stem/cohorts/2026')).status).toBe(404);
+    cohorts = [{ title: 'HVI-STEM Cohort 1', summary: 'Programme recap.' }];
+    const result = await get('/programs/hvi-stem/cohorts/2026');
+    expect(result.status).toBe(200);
+    expect(result.html).toContain('<title>HVI-STEM Cohort 1 | STEM Girls Connect</title>');
+    expect(restCalls.find((query) => query.startsWith('program_cohorts?'))).toContain('program_id=eq.42&slug=eq.2026&published=eq.true');
+    expect((await get('/programs/hvi-stem/cohorts/2026/extra')).status).toBe(404);
   });
 
   it('deeper path under a standard program -> 404', async () => {
@@ -122,7 +136,7 @@ describe('middleware: /programs list', () => {
     expect(html).toContain('/programs/a');
     const q = restCalls.find((c) => c.startsWith('programs?'))!;
     expect(q).toContain('published=eq.true');
-    expect(q).toContain('page_template=in.(standard,girlhood)');
+    expect(q).toContain('page_template=in.(standard,girlhood,hvi_stem)');
   });
 });
 

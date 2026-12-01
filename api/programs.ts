@@ -1,7 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getSupabaseClient } from './_lib/supabase.js';
 import { toPublicReport, type PublicReport } from '../src/lib/reportUrls.js';
-import { SUPPORTED_PAGE_TEMPLATES } from '../src/lib/programTemplates.js';
+import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES } from '../src/lib/programTemplates.js';
+import { normalizeHviContent } from '../shared/hviStem.js';
 
 const STATUSES = ['upcoming', 'applications_open', 'applications_closed', 'ongoing', 'completed'];
 
@@ -9,7 +10,7 @@ const STATUSES = ['upcoming', 'applications_open', 'applications_closed', 'ongoi
 const LIST_FIELDS =
   'id, title, slug, short_description, cover_image_url, status, category, page_template, ' +
   'start_date, end_date, application_open_date, application_close_date, location, format, cost, ' +
-  'featured, display_order';
+  'featured, display_order, homepage_image';
 const DETAIL_FIELDS = `${LIST_FIELDS}, application_url, application_button_text, content`;
 
 function first(value: string | string[] | undefined): string | undefined {
@@ -67,6 +68,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           return report ? { edition_label: link.edition_label as string | null, ...report } : null;
         })
         .filter((r): r is PublicReport & { edition_label: string | null } => r !== null);
+
+      if (program.page_template === HVI_STEM_TEMPLATE) {
+        const { data: cohorts, error: cohortError } = await supabase
+          .from('program_cohorts')
+          .select('slug, title, year, summary, published, display_order, content')
+          .eq('program_id', program.id)
+          .eq('published', true)
+          .order('display_order')
+          .order('year', { ascending: false });
+        if (cohortError) return res.status(500).json({ error: cohortError.message });
+        res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
+        return res.status(200).json({ ...program, reports, cohorts: (cohorts ?? []).map((cohort) => ({
+          ...cohort, content: normalizeHviContent(cohort.content),
+        })) });
+      }
 
       res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
       return res.status(200).json({ ...program, reports });

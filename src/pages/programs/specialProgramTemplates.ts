@@ -1,3 +1,4 @@
+import { HVI_STEM_TEMPLATE } from '../../lib/programTemplates';
 import { lazy } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
 import type { ProgramDetail } from '../../lib/programs';
@@ -24,5 +25,6 @@ type SpecialProgramPage = LazyExoticComponent<ComponentType<SpecialProgramPagePr
  * handled gracefully by ProgramPageResolver.
  */
 export const specialProgramTemplates: Record<string, SpecialProgramPage> = {
+  [HVI_STEM_TEMPLATE]: lazy(() => import('../../features/hviStem/HviStemProgram')),
   girlhood: lazy(() => import('../../features/girlhood/GirlhoodProgram')),
 };

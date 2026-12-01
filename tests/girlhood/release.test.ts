@@ -123,7 +123,18 @@ test('documented fresh-install order applies every migration without production 
     await db.exec('set role service_role');
     assert.equal((await db.query<{ready:boolean}>('select public.newsletter_backend_ready() as ready')).rows[0].ready,true);
     assert.equal((await db.query<{allowed:boolean}>("select public.newsletter_signup('fresh@example.org',repeat('a',64)) as allowed")).rows[0].allowed,true);
+    await db.exec(`
+      insert into public.programs (title, slug, page_template, published)
+      values ('HVI-STEM', 'hvi-stem', 'hvi_stem', true), ('Draft', 'draft-test', 'standard', false);
+      insert into public.program_cohorts (program_id, slug, title, year, summary, published, content)
+      select id, 'visible', 'Visible', 2026, 'Summary', true, '{}'::jsonb from public.programs where slug = 'hvi-stem'
+      union all select id, 'draft', 'Draft', 2026, 'Private', false, '{}'::jsonb from public.programs where slug = 'hvi-stem'
+      union all select id, 'hidden-parent', 'Hidden parent', 2026, 'Private', true, '{}'::jsonb from public.programs where slug = 'draft-test';
+    `);
     await db.exec('reset role;set role anon');
+    assert.deepEqual((await db.query('select slug from public.program_cohorts')).rows, [{ slug: 'visible' }]);
+    await assert.rejects(db.exec("update public.program_cohorts set published=false where slug='visible'"));
+
     await assert.rejects(db.exec('select * from public.girlhood_submissions'));
     await assert.rejects(db.exec("insert into public.subscribers(email) values('bypass@example.org')"));
   }finally{await db.close();}
