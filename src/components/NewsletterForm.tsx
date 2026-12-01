@@ -40,7 +40,7 @@ const NewsletterForm: React.FC = () => {
       </div>
       <h3 className="text-2xl font-extrabold text-brandGreen mb-3 uppercase tracking-tight">Stay in the Loop</h3>
       <p className="text-brandSlate text-sm font-medium mb-8 max-w-md mx-auto">
-        Get occasional updates on our programs, events, and impact. No spam, and you can unsubscribe anytime.
+        Get occasional updates on our programmes, events, and impact. No spam, and you can unsubscribe anytime.
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">

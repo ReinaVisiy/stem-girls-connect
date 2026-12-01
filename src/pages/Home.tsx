@@ -71,7 +71,7 @@ const Home: React.FC = () => {
                   to="/programs"
                   className={heroButton}
                 >
-                  Explore Our Programs
+                  Explore Our Programmes
                 </Link>
                 {flagship && <Link to={`/programs/${flagship.slug}`} className={`${heroButton} sm:col-start-1 sm:row-start-2`}>
                   Our flagship programme <span className="whitespace-nowrap">· HVI-STEM</span>
@@ -89,7 +89,7 @@ const Home: React.FC = () => {
       </section>
 
       {latestProgram && <section id="latest-program" className="container mx-auto scroll-mt-24 px-6 py-12 md:py-16" aria-labelledby="latest-program-heading">
-        <h2 id="latest-program-heading" className="mb-8 text-center text-3xl font-bold tracking-tight text-brandGreen">Latest Program</h2>
+        <h2 id="latest-program-heading" className="mb-8 text-center text-3xl font-bold tracking-tight text-brandGreen">Latest Programme</h2>
         <div className="mx-auto max-w-[380px]"><ProgramCard program={latestProgram} /></div>
       </section>}
 

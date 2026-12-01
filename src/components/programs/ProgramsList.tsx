@@ -4,7 +4,7 @@ import { useApiData } from '../../hooks/useApiData';
 import { CURRENT_STATUSES, newestProgramsFirst, type ProgramSummary } from '../../lib/programs';
 
 const filters = [
-  { id: 'programs-list', label: 'All programs', includes: () => true },
+  { id: 'programs-list', label: 'All programmes', includes: () => true },
   { id: 'current-programs', label: 'Current', includes: (program: ProgramSummary) => CURRENT_STATUSES.includes(program.status) },
   { id: 'upcoming-programs', label: 'Upcoming', includes: (program: ProgramSummary) => program.status === 'upcoming' },
   { id: 'past-programs', label: 'Past', includes: (program: ProgramSummary) => program.status === 'completed' },
@@ -18,8 +18,8 @@ export default function ProgramsList() {
 
   return (
     <section id="programs-list" aria-labelledby="browse-programs-heading" className="container mx-auto scroll-mt-24 px-6 pb-12">
-      <h2 id="browse-programs-heading" className="text-center text-3xl font-bold tracking-tight text-brandGreen">Browse Programs</h2>
-      <nav aria-label="Filter programs by status" className="mt-6 mb-9 flex flex-wrap justify-center gap-2">
+      <h2 id="browse-programs-heading" className="text-center text-3xl font-bold tracking-tight text-brandGreen">Browse Programmes</h2>
+      <nav aria-label="Filter programmes by status" className="mt-6 mb-9 flex flex-wrap justify-center gap-2">
         {filters.map(filter => (
           <Link key={filter.id} to={'#' + filter.id} id={filter === filters[0] ? undefined : filter.id}
             aria-current={selected === filter ? 'true' : undefined}
@@ -36,7 +36,7 @@ export default function ProgramsList() {
         </ul>
       ) : (
         <p role="status" className="text-center text-brandSlate">
-          {loading ? 'Loading programs…' : error ? 'Programs could not load.' : 'No programs to show.'}
+          {loading ? 'Loading programmes…' : error ? 'Programmes could not load.' : 'No programmes to show.'}
         </p>
       )}
     </section>
