@@ -10,7 +10,7 @@ import CountUp from '../components/CountUp';
 import { useApiData } from '../hooks/useApiData';
 import ProgramCard from '../components/programs/ProgramCard';
 import { HVI_STEM_PATH, HVI_STEM_SLUG } from '../../shared/hviStem';
-import type { ProgramSummary } from '../lib/programs';
+import { newestFirst, type ProgramSummary } from '../lib/programs';
 import { useSiteImage } from '../hooks/useSiteImage';
 
 interface Stat {
@@ -30,9 +30,7 @@ const Home: React.FC = () => {
   const { data: stats, loading: statsLoading } = useApiData<Stat[]>('/api/stats');
   const { data: programs } = useApiData<ProgramSummary[]>('/api/programs');
   const flagship = programs?.find(({ slug }) => slug === HVI_STEM_SLUG);
-  // Program IDs are assigned by the database when a record is added.
-  const latestProgram = programs?.reduce<ProgramSummary | undefined>((latest, program) =>
-    !latest || program.id > latest.id ? program : latest, undefined);
+  const latestProgram = programs && newestFirst(programs)[0];
   const latestPost = latestPosts?.[0];
   const supportPhoto = useSiteImage('home_support', '/STEMgirl.jpg', 'STEM Girls Connect Member');
   const heroPhoto = useSiteImage(
