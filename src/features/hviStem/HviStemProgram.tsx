@@ -33,7 +33,7 @@ function ProgrammePartners() {
     return { name: partner.name, logo: entry?.logo_url ?? partner.logo, fallbackLogo: partner.logo, website: entry?.website_url };
   });
   return <HviBand id="programme-partners">
-    <HviSectionTitle tone="slate" heading="Programme partners" />
+    <HviSectionTitle tone="slate" heading="Program partners" />
     <div className="mt-5"><PartnerLogos partners={logos} /></div>
   </HviBand>;
 }
@@ -51,14 +51,14 @@ export default function HviStemProgram({ program, subPath, preview = false }: Sp
   const requirements = content.eligibility?.filter(item => item?.trim()) ?? [];
   const programmeBenefits = content.benefits?.filter(item => item?.trim()) ?? [];
   const applyUrl = program.status === 'applications_open' ? secureWebUrl(program.application_url) : null;
-  const subtitle = content.tagline?.trim() || 'A mentorship programme for girls and young women in Cameroon.';
+  const subtitle = content.tagline?.trim() || 'A mentorship program for girls and young women in Cameroon.';
   const cover = secureWebUrl(program.cover_image_url);
 
   return <article className="bg-white dark:bg-slate-900">
     {!preview && <Seo title={`${program.title} | STEM Girls Connect`} description={program.short_description || subtitle} path={`/programs/${program.slug}`} />}
     <HviHero title={program.title} subtitle={subtitle} kicker="HVI-STEM" cover={cover} />
     <HviBand id="how-it-works">
-      <HviSectionTitle heading="How the programme works" />
+      <HviSectionTitle heading="How the program works" />
       <p className={`mt-4 max-w-[68ch] whitespace-pre-line ${hviBody}`}>{summary}</p>
       <ul className="mt-7 grid gap-4 md:grid-cols-3">
         {(programmeActivities.length ? programmeActivities : activities).map((activity, i) => {

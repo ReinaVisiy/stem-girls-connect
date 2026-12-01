@@ -47,7 +47,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .maybeSingle();
 
       if (error) return res.status(500).json({ error: error.message });
-      if (!program) return res.status(404).json({ error: 'Programme not found' });
+      if (!program) return res.status(404).json({ error: 'Program not found' });
 
       const { data: links, error: linksError } = await supabase
         .from('program_reports')

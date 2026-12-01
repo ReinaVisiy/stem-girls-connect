@@ -23,8 +23,8 @@ export function isNavGroup(item: NavItem): item is NavGroupItem {
 }
 
 export const programsNavigation: NavLinkItem[] = [
-  { label: 'Our Programmes', path: '/programs' },
-  { label: 'Browse Programmes', path: '/programs#programs-list' },
+  { label: 'Our Programs', path: '/programs' },
+  { label: 'Browse Programs', path: '/programs#programs-list' },
 ];
 
 export const navigation: NavItem[] = [
@@ -33,7 +33,7 @@ export const navigation: NavItem[] = [
   {
     label: 'What We Do',
     children: [
-      { label: 'Programmes', path: '/programs' },
+      { label: 'Programs', path: '/programs' },
       { label: 'Impact', path: '/impact' },
       { label: 'Blog / News', path: '/blog' },
     ],

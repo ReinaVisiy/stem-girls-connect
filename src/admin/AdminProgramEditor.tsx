@@ -199,7 +199,7 @@ const StringListEditor: React.FC<{
 );
 
 function linkWarning(message: string): string {
-  return `The programme details were saved, but its linked reports could not be updated: ${message}. Your report changes are NOT saved — fix the problem and press Save again.`;
+  return `The program details were saved, but its linked reports could not be updated: ${message}. Your report changes are NOT saved — fix the problem and press Save again.`;
 }
 
 const AdminProgramEditor: React.FC = () => {
@@ -253,7 +253,7 @@ const AdminProgramEditor: React.FC = () => {
       const { data, error: err } = await supabase.from('programs').select('*').eq('id', id).maybeSingle();
       if (cancelled) return;
       if (err || !data) {
-        setError(err?.message ?? 'Programme not found.');
+        setError(err?.message ?? 'Program not found.');
         setLoading(false);
         return;
       }
@@ -410,7 +410,7 @@ const AdminProgramEditor: React.FC = () => {
     const canonicalError = validateGirlhoodProgram(form.pageTemplate, form.slug);
     if (canonicalError) return canonicalError;
     if (isHviStem !== (form.slug === HVI_STEM_SLUG)) return 'The HVI-STEM template uses the permanent slug “hvi-stem”.';
-    if (!form.title.trim()) return 'Programme name is required.';
+    if (!form.title.trim()) return 'Program name is required.';
     if (!form.slug.trim()) return 'A slug is required.';
     if (!SLUG_RE.test(form.slug)) return 'The slug can only contain lowercase letters, numbers and single hyphens (e.g. hvi-stem-2026).';
     if (form.startDate && form.endDate && form.endDate < form.startDate) return 'The end date cannot be before the start date.';
@@ -441,14 +441,14 @@ const AdminProgramEditor: React.FC = () => {
         if (!isNew) canonicalQuery = canonicalQuery.neq('id', id);
         const { data: existingCampaign, error: canonicalError } = await canonicalQuery.limit(1);
         if (canonicalError) throw canonicalError;
-        if (existingCampaign?.length) throw new Error('The Girlhood campaign already exists. Edit that programme instead of creating another.');
+        if (existingCampaign?.length) throw new Error('The Girlhood campaign already exists. Edit that program instead of creating another.');
       }
 
       // Friendly pre-check; the UNIQUE constraint below is the real guarantee.
       let dupQuery = supabase.from('programs').select('id').eq('slug', slug);
       if (!isNew) dupQuery = dupQuery.neq('id', id);
       const { data: dup } = await dupQuery.limit(1);
-      if (dup && dup.length > 0) throw new Error('Another programme already uses this slug. Please choose a different one.');
+      if (dup && dup.length > 0) throw new Error('Another program already uses this slug. Please choose a different one.');
 
       let coverUrl = form.coverImageUrl || null;
       if (coverFile) coverUrl = await uploadToBucket('site-assets', coverFile, 'programs');
@@ -515,11 +515,11 @@ const AdminProgramEditor: React.FC = () => {
       } else if (linkFailure) {
         setError(linkWarning(linkFailure));
       } else {
-        setSuccess('Programme saved.');
+        setSuccess('Program saved.');
       }
     } catch (err) {
       const code = (err as { code?: string } | null)?.code;
-      setError(code === '23505' ? 'Another programme already uses this slug. Please choose a different one.' : describeUploadError(err));
+      setError(code === '23505' ? 'Another program already uses this slug. Please choose a different one.' : describeUploadError(err));
     } finally {
       setSaving(false);
     }
@@ -543,7 +543,7 @@ const AdminProgramEditor: React.FC = () => {
 
     return {
       id: Number(id) || 0,
-      title: form.title || 'Untitled programme',
+      title: form.title || 'Untitled program',
       slug: form.slug || 'untitled',
       short_description: form.shortDescription || null,
       cover_image_url: coverPreview ?? (form.coverImageUrl || null),
@@ -573,7 +573,7 @@ const AdminProgramEditor: React.FC = () => {
   const header = (
     <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
       <Link to="/admin/programs" className="inline-flex items-center gap-2 text-xs font-extrabold text-brandSlate uppercase tracking-widest hover:text-brandPink">
-        <ArrowLeft size={14} aria-hidden="true" /> All programmes
+        <ArrowLeft size={14} aria-hidden="true" /> All programs
       </Link>
       <AdminButton type="button" variant="ghost" onClick={() => setPreview((p) => !p)}>
         <span className="inline-flex items-center gap-2">
@@ -588,8 +588,8 @@ const AdminProgramEditor: React.FC = () => {
     return (
       <div>
         {header}
-        <AdminPageHeader title={`Preview: ${form.title || 'Untitled programme'}`} description="This is how the page will look to visitors once published. Unsaved changes are included." />
-        {!form.published && <AdminBanner type="success">This programme is a draft, so visitors cannot see it yet.</AdminBanner>}
+        <AdminPageHeader title={`Preview: ${form.title || 'Untitled program'}`} description="This is how the page will look to visitors once published. Unsaved changes are included." />
+        {!form.published && <AdminBanner type="success">This program is a draft, so visitors cannot see it yet.</AdminBanner>}
         {isStandard ? (
           <div className="rounded-[32px] overflow-hidden border border-gray-100 bg-white">
             <StandardProgramPage program={previewProgram} preview />
@@ -601,7 +601,7 @@ const AdminProgramEditor: React.FC = () => {
         ) : form.pageTemplate === 'girlhood' ? <GirlhoodPreview program={previewProgram} /> : (
           <AdminCard>
             <p className="text-sm font-medium text-brandSlate">
-              This programme uses the custom page template “{form.pageTemplate}”, which can't be previewed here.
+              This program uses the custom page template “{form.pageTemplate}”, which can't be previewed here.
             </p>
           </AdminCard>
         )}
@@ -613,7 +613,7 @@ const AdminProgramEditor: React.FC = () => {
     <div>
       {header}
       <AdminPageHeader
-        title={isNew ? 'Add Programme' : 'Edit Programme'}
+        title={isNew ? 'Add Program' : 'Edit Program'}
         description="Fill in the details, preview the page, then publish when you're ready."
       />
       {error && <AdminBanner type="error">{error}</AdminBanner>}
@@ -629,7 +629,7 @@ const AdminProgramEditor: React.FC = () => {
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <label className="inline-flex items-center gap-2 px-5 py-2.5 min-h-11 rounded-xl text-xs font-extrabold uppercase tracking-widest bg-brandPink text-white shadow-md shadow-brandPink/20 hover:scale-[1.02] transition-all cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brandPink">
-                <FileJson size={14} aria-hidden="true" /> Import Programme JSON
+                <FileJson size={14} aria-hidden="true" /> Import Program JSON
                 <input type="file" accept=".json,application/json" onChange={handleImportFile} className="sr-only" />
               </label>
               <AdminButton type="button" variant="ghost" onClick={downloadExampleProgramJson}>
@@ -648,7 +648,7 @@ const AdminProgramEditor: React.FC = () => {
               >
                 {!importResult.fatal && importResult.applied > 0 && (
                   <AdminBanner type="success">
-                    Imported {importResult.applied} field{importResult.applied === 1 ? '' : 's'} from “{importResult.fileName}”. Review everything below, then press {isNew ? 'Create Programme' : 'Save Changes'}. Nothing has been saved or published yet.
+                    Imported {importResult.applied} field{importResult.applied === 1 ? '' : 's'} from “{importResult.fileName}”. Review everything below, then press {isNew ? 'Create Program' : 'Save Changes'}. Nothing has been saved or published yet.
                   </AdminBanner>
                 )}
                 {!importResult.fatal && importResult.applied === 0 && importResult.errors.length === 0 && (
@@ -679,10 +679,10 @@ const AdminProgramEditor: React.FC = () => {
 
         {/* ---- Basics ---- */}
         <AdminCard>
-          <SectionTitle>Programme details</SectionTitle>
+          <SectionTitle>Program details</SectionTitle>
           <div className="grid md:grid-cols-2 gap-6">
-            <Field label="Programme name" className="md:col-span-2">
-              {(fid) => <AdminInput id={fid} required value={form.title} onChange={(e) => onTitleChange(e.target.value)} placeholder="e.g. HVI-STEM Mentorship Programme" />}
+            <Field label="Program name" className="md:col-span-2">
+              {(fid) => <AdminInput id={fid} required value={form.title} onChange={(e) => onTitleChange(e.target.value)} placeholder="e.g. HVI-STEM Mentorship Program" />}
             </Field>
             <Field
               label="Slug"
@@ -703,7 +703,7 @@ const AdminProgramEditor: React.FC = () => {
                 />
               )}
             </Field>
-            <Field label="Short description" className="md:col-span-2" hint="Shown on the programme card and in search results.">
+            <Field label="Short description" className="md:col-span-2" hint="Shown on the program card and in search results.">
               {(fid) => <AdminTextarea id={fid} rows={3} value={form.shortDescription} onChange={(e) => set('shortDescription', e.target.value)} />}
             </Field>
 
@@ -747,7 +747,7 @@ const AdminProgramEditor: React.FC = () => {
                 </AdminSelect>
               )}
             </Field>
-            <Field label="Page template" className="md:col-span-2" hint="Standard programmes get an information page built from the fields below.">
+            <Field label="Page template" className="md:col-span-2" hint="Standard programs get an information page built from the fields below.">
               {(fid) => (
                 <AdminSelect id={fid} value={form.pageTemplate} onChange={(e) => {
                   const pageTemplate = e.target.value;
@@ -763,7 +763,7 @@ const AdminProgramEditor: React.FC = () => {
             </Field>
             {!isStandard && !isHviStem && (
               <p className="md:col-span-2 text-sm font-bold text-brandSlate bg-brandSlate/10 rounded-xl p-4">
-                This programme uses a custom page template. Only its general details are edited here; its page content is managed separately.
+                This program uses a custom page template. Only its general details are edited here; its page content is managed separately.
               </p>
             )}
           </div>
@@ -835,7 +835,7 @@ const AdminProgramEditor: React.FC = () => {
             </AdminCard>
 
             <AdminCard>
-              <SectionTitle>Programme phases</SectionTitle>
+              <SectionTitle>Program phases</SectionTitle>
               <div className="space-y-4 mb-4">
                 {form.phases.map((phase, i) => (
                   <div key={i} className="flex gap-2 items-start">
@@ -855,7 +855,7 @@ const AdminProgramEditor: React.FC = () => {
             </AdminCard>
 
             <AdminCard>
-              <StringListEditor title="Programme objectives (optional)" itemLabel="Objective" addLabel="Add Objective" items={form.objectives} onChange={(v) => set('objectives', v)} />
+              <StringListEditor title="Program objectives (optional)" itemLabel="Objective" addLabel="Add Objective" items={form.objectives} onChange={(v) => set('objectives', v)} />
             </AdminCard>
 
             <AdminCard>
@@ -948,14 +948,14 @@ const AdminProgramEditor: React.FC = () => {
         <AdminCard>
           <SectionTitle>Visibility</SectionTitle>
           <div className="space-y-3">
-            <Checkbox label="Published" hint="Visible on the public Programmes page." checked={form.published} onChange={(v) => set('published', v)} />
+            <Checkbox label="Published" hint="Visible on the public Programs page." checked={form.published} onChange={(v) => set('published', v)} />
             <Checkbox label="Featured" checked={form.featured} onChange={(v) => set('featured', v)} />
           </div>
         </AdminCard>
 
         <div className="flex flex-wrap gap-3 sticky bottom-0 bg-[#f6f8f9] py-4 -mx-2 px-2">
           <AdminButton type="submit" disabled={saving || homepageUploading}>
-            {saving ? 'Saving...' : isNew ? 'Create Programme' : 'Save Changes'}
+            {saving ? 'Saving...' : isNew ? 'Create Program' : 'Save Changes'}
           </AdminButton>
           <AdminButton type="button" variant="ghost" onClick={() => setPreview(true)}>
             Preview

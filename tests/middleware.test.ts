@@ -85,7 +85,7 @@ describe('middleware: /programs/:slug', () => {
   it('serves a separate HVI-STEM cohort only when it is public', async () => {
     programs = [{ ...live, id: 42, page_template: 'hvi_stem' }];
     expect((await get('/programs/hvi-stem/cohorts/2026')).status).toBe(404);
-    cohorts = [{ title: 'HVI-STEM Cohort 1', summary: 'Programme recap.' }];
+    cohorts = [{ title: 'HVI-STEM Cohort 1', summary: 'Program recap.' }];
     const result = await get('/programs/hvi-stem/cohorts/2026');
     expect(result.status).toBe(200);
     expect(result.html).toContain('<title>HVI-STEM Cohort 1 | STEM Girls Connect</title>');

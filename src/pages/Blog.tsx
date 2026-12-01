@@ -12,12 +12,12 @@ const Blog: React.FC = () => {
     <div className="pb-24">
       <Seo
         title="Blog & News | STEM Girls Connect"
-        description="Updates, stories, and news from STEM Girls Connect's programmes."
+        description="Updates, stories, and news from STEM Girls Connect's programs."
         path="/blog"
       />
       <PageHeader
         title="Blog & News"
-        subtitle="Updates and stories from our programmes."
+        subtitle="Updates and stories from our programs."
       />
 
       <section id="blog-posts" className="container mx-auto px-6 py-20">
