@@ -65,12 +65,16 @@ export const ui = {
     analysis:
       "My de-identified response may be included in campaign analysis and aggregate findings.",
     review:
-      "I understand that submissions are reviewed and that submitting does not guarantee publication.",
+      "I understand that notes shared publicly appear right away if they pass automatic safety checks, and that others wait for a team review.",
     privateInfo:
       "My response does not intentionally include another person’s private contact details, address or sensitive information.",
     under13:
       "Your response will not be displayed publicly because you are under 13.",
     ageRequired: "Enter your age as a whole number between 0 and 120.",
+    perspectiveQuestion: "I am writing as",
+    perspectiveOwn: "A girl or woman",
+    perspectiveAlly: "An ally or supporter",
+    perspectiveRequired: "Choose whether you are writing as a girl or woman, or as an ally or supporter.",
     answerError:
       "Add a few words to the first thought. Each answer can be up to 2,000 characters.",
     choiceError: "Check your details and choices.",
@@ -84,7 +88,8 @@ export const ui = {
     thanks:
       "Thank you for imagining a world where every girl has space to learn, explore, question and choose.",
     pending:
-      "Your response can appear only after review by STEM Girls Connect.",
+      "Your note is saved. It stays private until the STEM Girls Connect team has reviewed it.",
+    published: "Your note is now on the wall. You can withdraw it at any time.",
     privateReceipt: "Your response will remain private.",
     save: "Save both values to withdraw later. This tab can recover your receipt while its private recovery key is available.",
     reference: "Submission reference",
@@ -191,12 +196,16 @@ export const ui = {
     analysis:
       "Ma réponse désidentifiée peut être incluse dans l’analyse et les résultats globaux de la campagne.",
     review:
-      "Je comprends que les réponses sont examinées et que leur envoi ne garantit pas leur publication.",
+      "Je comprends que les notes partagées publiquement apparaissent tout de suite si elles passent des contrôles de sécurité automatiques, et que les autres attendent une relecture de l’équipe.",
     privateInfo:
       "Ma réponse ne contient pas intentionnellement les coordonnées privées, l’adresse ou d’autres informations sensibles d’une autre personne.",
     under13:
       "Ta réponse ne sera pas affichée publiquement car tu as moins de 13 ans.",
     ageRequired: "Saisis ton âge en nombre entier entre 0 et 120.",
+    perspectiveQuestion: "J’écris en tant que",
+    perspectiveOwn: "Une fille ou une femme",
+    perspectiveAlly: "Un·e allié·e ou un·e soutien",
+    perspectiveRequired: "Indique si tu écris en tant que fille ou femme, ou en tant qu’allié·e ou soutien.",
     answerError:
       "Écris quelques mots pour la première pensée. Chaque réponse peut contenir jusqu’à 2 000 caractères.",
     choiceError: "Vérifie tes informations et tes choix.",
@@ -210,7 +219,8 @@ export const ui = {
     thanks:
       "Merci d’imaginer un monde où chaque fille peut apprendre, explorer, questionner et choisir.",
     pending:
-      "Ta réponse ne pourra apparaître qu’après examen par STEM Girls Connect.",
+      "Ta note est enregistrée. Elle reste privée tant que l’équipe de STEM Girls Connect ne l’a pas relue.",
+    published: "Ta note est maintenant sur le mur. Tu peux la retirer à tout moment.",
     privateReceipt: "Ta réponse restera privée.",
     save: "Conserve ces deux valeurs pour un retrait ultérieur. Cet onglet peut récupérer ton reçu tant que sa clé privée reste disponible.",
     reference: "Référence de la contribution",
