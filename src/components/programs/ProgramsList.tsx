@@ -18,7 +18,7 @@ export default function ProgramsList() {
 
   return (
     <section id="programs-list" aria-labelledby="browse-programs-heading" className="container mx-auto scroll-mt-24 px-6 pb-12">
-      <h2 id="browse-programs-heading" className="text-center text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100">Browse Programs</h2>
+      <h2 id="browse-programs-heading" className="text-center text-3xl font-bold tracking-tight text-brandGreen">Browse Programs</h2>
       <nav aria-label="Filter programs by status" className="mt-6 mb-9 flex flex-wrap justify-center gap-2">
         {filters.map(filter => (
           <Link key={filter.id} to={'#' + filter.id} id={filter === filters[0] ? undefined : filter.id}

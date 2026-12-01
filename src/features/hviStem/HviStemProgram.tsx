@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import type { SpecialProgramPageProps } from '../../pages/programs/specialProgramTemplates';
 import NotFound from '../../pages/NotFound';
 import Seo from '../../components/Seo';
-import { useApiData } from '../../hooks/useApiData';
+import { PartnerLogos, usePartners } from '../../components/Partners';
 import { cohortSlugFromPath, secureWebUrl } from '../../../shared/hviStem';
 import { activities, applicationInstructions, benefits, eligibility, programmeOverview } from './content';
 import HviCohortPage from './HviCohortPage';
@@ -27,24 +27,14 @@ const programmePartners = [
 const activityIcons = [BookOpen, Network, UsersRound];
 
 function ProgrammePartners() {
-  const { data } = useApiData<{name:string;logo_url:string|null;website_url:string|null}[]>('/api/partners');
+  const entries = usePartners();
+  const logos = programmePartners.map(partner => {
+    const entry = entries.find(item => item.name.trim().toLowerCase() === partner.name.toLowerCase());
+    return { name: partner.name, logo: entry?.logo_url ?? partner.logo, fallbackLogo: partner.logo, website: entry?.website_url };
+  });
   return <HviBand id="programme-partners">
     <HviSectionTitle heading="Programme partners" />
-    <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-      {programmePartners.map(partner => {
-        const entry = data?.find(item => item.name.trim().toLowerCase() === partner.name.toLowerCase());
-        const href = secureWebUrl(entry?.website_url);
-        const logo = secureWebUrl(entry?.logo_url) ?? partner.logo;
-        return <li key={partner.name} className={`text-center ${hviCard}`}>
-          <div className="flex h-24 items-center justify-center rounded-lg bg-white p-2">
-            <img src={logo} alt="" width={160} height={80} loading="lazy" className="max-h-full max-w-full object-contain" />
-          </div>
-          {href
-            ? <a href={href} className="mt-3 inline-flex min-h-11 items-center font-bold text-brandPink underline underline-offset-4 dark:text-pink-300">{partner.name}</a>
-            : <p className={`mt-3 ${hviTitle}`}>{partner.name}</p>}
-        </li>;
-      })}
-    </ul>
+    <div className="mt-5"><PartnerLogos partners={logos} /></div>
   </HviBand>;
 }
 
@@ -68,7 +58,7 @@ export default function HviStemProgram({ program, subPath, preview = false }: Sp
     {!preview && <Seo title={`${program.title} | STEM Girls Connect`} description={program.short_description || subtitle} path={`/programs/${program.slug}`} />}
     <HviHero title={program.title} subtitle={subtitle} kicker="HVI-STEM" cover={cover} />
     <HviBand id="how-it-works">
-      <HviSectionTitle heading="How the programme works" />
+      <HviSectionTitle brand heading="How the programme works" />
       <p className={`mt-4 max-w-[68ch] whitespace-pre-line ${hviBody}`}>{summary}</p>
       <ul className="mt-7 grid gap-4 md:grid-cols-3">
         {(programmeActivities.length ? programmeActivities : activities).map((activity, i) => {

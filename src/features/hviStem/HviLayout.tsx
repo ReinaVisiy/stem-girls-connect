@@ -36,10 +36,10 @@ export function HviBand({ id, className = '', children }: { id?: string; classNa
   </section>;
 }
 
-export function HviSectionTitle({ label, heading, description }: { label?: string; heading: string; description?: string }) {
+export function HviSectionTitle({ label, heading, description, brand = false }: { label?: string; heading: string; description?: string; brand?: boolean }) {
   return <>
-    {label && <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brandGreen dark:text-emerald-400">{label}</p>}
-    <h2 className={`text-[1.75rem] leading-tight md:text-[2.125rem] ${hviTitle}`}>{heading}</h2>
+    {label && <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brandSlate">{label}</p>}
+    <h2 className={`text-[1.75rem] leading-tight md:text-[2.125rem] ${brand ? 'font-bold tracking-tight text-brandGreen' : hviTitle}`}>{heading}</h2>
     {description && <p className={`mt-3 max-w-[68ch] ${hviBody}`}>{description}</p>}
   </>;
 }

@@ -1,71 +1,58 @@
-import React from 'react';
-import { ExternalLink } from 'lucide-react';
 import { useApiData } from '../hooks/useApiData';
+import { secureWebUrl } from '../../shared/hviStem';
 
-interface PartnerItem {
+interface PartnerEntry {
   id: number;
   name: string;
   logo_url: string | null;
   website_url: string | null;
-  display_order: number;
 }
 
-/**
- * Partner card grid. Each partner gets a consistent card with a neutral
- * light logo panel (so logos designed for white backgrounds stay legible
- * in dark mode without any filter/invert tricks) plus the partner's name.
- * Partners with a `website_url` are wrapped in a link that opens in a new
- * tab and get a small external-link glyph next to their name; partners
- * without one render as a plain, non-interactive card. Renders just the
- * grid (no section/container wrapper) -- the parent page supplies the
- * section framing and heading.
- */
-const Partners: React.FC = () => {
-  const { data } = useApiData<PartnerItem[]>('/api/partners');
+interface PartnerLogo {
+  id?: number;
+  name: string;
+  logo: string;
+  website?: string | null;
+  fallbackLogo?: string;
+}
 
-  const partners = (data ?? []).filter((p) => p.logo_url);
-  if (partners.length === 0) return null;
+export function usePartners() {
+  return useApiData<PartnerEntry[]>('/api/partners').data ?? [];
+}
 
+function logoUrl(value: string): string | null {
+  const url = value.trim();
+  if (url.startsWith('/') && !url.startsWith('//') && !/[\\\u0000-\u001f\u007f]/.test(url)) return url;
+  return secureWebUrl(url);
+}
+
+export function PartnerLogos({ partners }: { partners: PartnerLogo[] }) {
+  if (!partners.length) return null;
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-      {partners.map((partner) => {
-        const card = (
-          <div className="h-full flex flex-col items-center bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl shadow-sm hover:shadow-lg transition-shadow p-6">
-            {/* Neutral light logo panel: stays light in both themes so
-                logos designed for white backgrounds remain legible. */}
-            <div className="w-full h-24 bg-white rounded-2xl border border-gray-100 flex items-center justify-center p-4 mb-4">
-              <img
-                src={partner.logo_url!}
-                alt=""
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
-            <div className="flex items-center justify-center gap-1.5 text-center">
-              <span className="text-brandSlate dark:text-white font-bold text-sm">{partner.name}</span>
-              {partner.website_url && (
-                <ExternalLink size={14} className="text-brandPink flex-shrink-0" aria-hidden="true" />
-              )}
-            </div>
-          </div>
-        );
-
-        return partner.website_url ? (
-          <a
-            key={partner.id}
-            href={partner.website_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${partner.name} (opens in a new tab)`}
-            className="rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brandPink"
-          >
-            {card}
-          </a>
-        ) : (
-          <div key={partner.id}>{card}</div>
-        );
+    <ul className="flex w-fit max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:gap-4">
+      {partners.map(partner => {
+        const src = logoUrl(partner.logo) ?? partner.fallbackLogo;
+        const href = secureWebUrl(partner.website);
+        const content = <>
+          {src && <span className="mb-2 grid h-14 w-full place-items-center rounded-lg border border-slate-200 bg-white p-1.5 sm:h-16 sm:p-2">
+            <img src={src} alt="" loading="lazy" className="block h-full max-h-10 w-full object-contain sm:max-h-12" onError={event => {
+              if (partner.fallbackLogo && event.currentTarget.getAttribute('src') !== partner.fallbackLogo) {
+                event.currentTarget.src = partner.fallbackLogo;
+              }
+            }} />
+          </span>}
+          <span>{partner.name}</span>
+        </>;
+        return <li key={partner.id ?? partner.name} className="w-20 shrink-0 text-center text-xs leading-snug font-semibold text-brandSlate sm:w-28 sm:text-sm">
+          {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="block rounded-lg underline decoration-brandPink/40 underline-offset-2 hover:text-brandPink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brandPink">{content}</a> : content}
+        </li>;
       })}
-    </div>
+    </ul>
   );
-};
+}
 
-export default Partners;
+export default function Partners() {
+  const partners = usePartners().flatMap(({ id, name, logo_url, website_url }) =>
+    logo_url ? [{ id, name, logo: logo_url, website: website_url }] : []);
+  return partners.length ? <div className="grid justify-items-center"><PartnerLogos partners={partners} /></div> : null;
+}
