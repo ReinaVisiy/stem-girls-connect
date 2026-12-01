@@ -80,11 +80,11 @@ const Programs: React.FC = () => {
           {pillars.map((pillar, i) => {
             const Icon = pillar.icon;
             return (
-              <ScrollReveal key={pillar.title} delay={i * 100} className="flex flex-col bg-white dark:bg-slate-800 p-10 rounded-[50px] border border-gray-100 dark:border-slate-700 shadow-xl hover:shadow-2xl transition-all">
+              <ScrollReveal key={pillar.title} delay={i * 100} className="flex flex-col bg-[#486e7c]/5 dark:bg-white/5 p-10 rounded-[50px] border border-gray-100 dark:border-slate-700 shadow-xl hover:shadow-2xl transition-all">
                 <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
                   <Icon color="#82246d" size={32} />
                 </div>
-                <h3 className="text-2xl font-extrabold text-brandGreen mb-6 uppercase tracking-tight">{pillar.title}</h3>
+                <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mb-6 uppercase tracking-tight">{pillar.title}</h3>
                 <div className="space-y-4">
                   {pillar.points.map((point) => (
                     <div key={point} className="flex items-start space-x-3">
