@@ -29,7 +29,7 @@ const ProgramsList: React.FC = () => {
     <section id="programs-list" className="container mx-auto px-6 pb-12">
       <div id="browse-programs">
         <ScrollReveal className="text-center mb-12">
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-tighter">Browse Programs</h2>
+          <h2 className="text-3xl font-extrabold text-brandGreen uppercase tracking-tighter">Browse Programs</h2>
         </ScrollReveal>
         <div className="grid md:[grid-template-columns:repeat(auto-fit,minmax(300px,380px))] md:justify-center gap-8">
           {programs.map((program, i) => (

@@ -11,7 +11,7 @@ const buttonClass =
   'inline-flex items-center justify-center gap-2 bg-brandPink text-white px-8 py-4 min-h-11 rounded-xl font-extrabold text-sm uppercase tracking-widest hover:scale-[1.02] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 const SectionHeading: React.FC<{ id: string; children: React.ReactNode }> = ({ id, children }) => (
-  <h2 id={id} className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-tighter mb-8">
+  <h2 id={id} className="text-3xl font-extrabold text-brandGreen uppercase tracking-tighter mb-8">
     {children}
   </h2>
 );
@@ -158,7 +158,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
                   <ul className="space-y-3">
                     {objectives.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Target size={20} className="mt-0.5 flex-shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
+                        <Target size={20} className="mt-0.5 flex-shrink-0 text-brandGreen" aria-hidden="true" />
                         <span className="text-base font-semibold text-brandSlate dark:text-slate-300">{item}</span>
                       </li>
                     ))}
@@ -181,7 +181,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
                       {i + 1}
                     </span>
                     <div>
-                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-tight mb-1">
+                      <h3 className="text-lg font-extrabold text-brandGreen uppercase tracking-tight mb-1">
                         <span className="sr-only">Step {i + 1}: </span>
                         {phase.title}
                       </h3>
@@ -202,7 +202,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               <ul className="space-y-3">
                 {eligibility.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
+                    <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-brandGreen" aria-hidden="true" />
                     <span className="text-base font-semibold text-brandSlate dark:text-slate-300">{item}</span>
                   </li>
                 ))}
@@ -219,7 +219,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               <ul className="space-y-3">
                 {benefits.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
+                    <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-brandGreen" aria-hidden="true" />
                     <span className="text-base font-semibold text-brandSlate dark:text-slate-300">{item}</span>
                   </li>
                 ))}

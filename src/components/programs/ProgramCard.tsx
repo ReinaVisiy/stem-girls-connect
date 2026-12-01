@@ -62,7 +62,7 @@ const ProgramCard: React.FC<{ program: ProgramSummary }> = ({ program }) => {
           </span>
           <ProgramStatusBadge status={program.status} />
         </div>
-        <h3 className="text-xl font-extrabold text-slate-900 dark:text-slate-100 mb-3 uppercase tracking-tight">{program.title}</h3>
+        <h3 className="text-xl font-extrabold text-brandGreen mb-3 uppercase tracking-tight">{program.title}</h3>
         {(girlhood?.description ?? program.short_description) && (
           <p className="text-sm font-semibold text-brandSlate dark:text-slate-300 leading-relaxed mb-4">{girlhood?.description ?? program.short_description}</p>
         )}
