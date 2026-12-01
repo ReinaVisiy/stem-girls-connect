@@ -33,7 +33,7 @@ function ProgrammePartners() {
     return { name: partner.name, logo: entry?.logo_url ?? partner.logo, fallbackLogo: partner.logo, website: entry?.website_url };
   });
   return <HviBand id="programme-partners">
-    <HviSectionTitle heading="Programme partners" />
+    <HviSectionTitle tone="slate" heading="Programme partners" />
     <div className="mt-5"><PartnerLogos partners={logos} /></div>
   </HviBand>;
 }
@@ -58,7 +58,7 @@ export default function HviStemProgram({ program, subPath, preview = false }: Sp
     {!preview && <Seo title={`${program.title} | STEM Girls Connect`} description={program.short_description || subtitle} path={`/programs/${program.slug}`} />}
     <HviHero title={program.title} subtitle={subtitle} kicker="HVI-STEM" cover={cover} />
     <HviBand id="how-it-works">
-      <HviSectionTitle brand heading="How the programme works" />
+      <HviSectionTitle heading="How the programme works" />
       <p className={`mt-4 max-w-[68ch] whitespace-pre-line ${hviBody}`}>{summary}</p>
       <ul className="mt-7 grid gap-4 md:grid-cols-3">
         {(programmeActivities.length ? programmeActivities : activities).map((activity, i) => {

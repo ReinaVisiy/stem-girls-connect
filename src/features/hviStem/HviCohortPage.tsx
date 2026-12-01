@@ -4,7 +4,7 @@ import { ArrowUpRight, BookOpen, Check, ChevronDown, Image as ImageIcon, Network
 import Seo from '../../components/Seo';
 import { hviLink, normalizeHviContent, secureWebUrl, type HviCohort, type HviImage, type HviPerson, type HviPoint } from '../../../shared/hviStem';
 import type { ProgramDetail } from '../../lib/programs';
-import { HviBand as Band, HviHero, HviSectionTitle as SectionTitle, hviAccent as accent, hviBody, hviBorder as border, hviCard as card, hviTint, hviTitle as title, hviWarm } from './HviLayout';
+import { HviBand as Band, HviHero, HviSectionTitle as SectionTitle, hviAccent as accent, hviBody, hviBorder as border, hviBrandTitle, hviCard as card, hviTint, hviTitle as title, hviWarm } from './HviLayout';
 import HviVoices from './HviVoices';
 
 const ink = 'text-brandSlate dark:text-slate-300';
@@ -104,18 +104,18 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
       back={preview ? undefined : {path:`/programs/${program.slug}`,label:'HVI-STEM programme'}} />
     <Band id="cohort-overview"><SectionTitle heading={c.introTitle} description={cohort.summary} /></Band>
     {hasVoices && <Band id="voices" className={hviWarm}>
-      <div className="text-center"><SectionTitle heading={c.voicesTitle} /></div>
+      <div className="text-center"><SectionTitle tone="slate" heading={c.voicesTitle} /></div>
       <HviVoices key={cohort.slug} quotes={c.quotes} />
       {video && <ReflectionVideo key={video} id={video} heading={c.videoTitle || 'Watch cohort reflections'} poster={c.videoPoster} transcript={c.transcript} />}
     </Band>}
     <Band id="learning" className={hviWarm}>
-      <SectionTitle brand label="Phase 1" heading={c.phaseOneTitle} description={c.phaseOneIntro} />
+      <SectionTitle label="Phase 1" heading={c.phaseOneTitle} description={c.phaseOneIntro} />
       {(c.academyIntro || c.projectBrief || c.projectRequirements.length > 0) && <div className="mt-8 grid items-start gap-6 md:grid-cols-2 md:gap-8">
         <div className={card}><BookOpen size={24} className={`mb-4 ${accent}`} aria-hidden="true" /><h3 className={`mb-3 text-xl ${title}`}>{c.academyTitle}</h3><p className={hviBody}>{c.academyIntro}</p></div>
         <div className={card}><Network size={24} className={`mb-4 ${accent}`} aria-hidden="true" /><h3 className={`mb-3 text-xl ${title}`}>{c.projectBriefTitle}</h3><p className={hviBody}>{c.projectBrief}</p><Checklist items={c.projectRequirements} /></div>
       </div>}
       {c.academyScheduleTitle && <div id="online-learning" className="mt-10 scroll-mt-24 md:mt-12">
-        <h3 className={`text-2xl ${title}`}>{c.academyScheduleTitle}</h3>
+        <h3 className={`text-2xl ${hviBrandTitle}`}>{c.academyScheduleTitle}</h3>
         <p className={`mt-3 ${hviBody}`}>{c.academySchedule}</p>
       </div>}
       {(c.firstSummary || c.laterSummary || c.firstLink || c.laterLink) && <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-8">
@@ -131,7 +131,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
         {c.projectTeamIntro && <p className={`mt-3 max-w-[68ch] ${hviBody}`}>{c.projectTeamIntro}</p>}
         <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {c.projects.map((project, i) => <div key={i} className={card}>
-            <h4 className={`mb-3 text-lg ${title}`}>{project.title}</h4>
+            <h4 className={`mb-3 text-lg font-bold tracking-tight ${accent}`}>{project.title}</h4>
             {project.problem && <p className={`mb-2 ${hviBody}`}><strong>Problem.</strong> {project.problem}</p>}
             <p className={hviBody}><strong>Proposal.</strong> {project.response}</p>
           </div>)}
@@ -142,7 +142,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
       {(c.facilitatorArt || preview) && <div className="mt-4 max-w-3xl"><Picture image={c.facilitatorArt} label="Facilitator artwork" preview={preview} /></div>}
     </Roster>
     <Band id="mentorship">
-      <SectionTitle brand label="Phase 2" heading={c.phaseTwoTitle} description={c.phaseTwo} />
+      <SectionTitle label="Phase 2" heading={c.phaseTwoTitle} description={c.phaseTwo} />
       {c.mentorTasksIntro && <p className={`mt-5 font-semibold ${hviBody}`}>{c.mentorTasksIntro}</p>}
       <ul className="mt-5 grid gap-x-9 md:grid-cols-2">
         {c.mentorTasks.map((task, i) => <li key={i} className={`flex min-w-0 gap-3 border-t py-5 ${border} ${i === storyIndex && story ? 'md:col-span-2' : ''}`}>

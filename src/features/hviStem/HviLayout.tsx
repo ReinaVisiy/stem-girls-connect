@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 
 export const hviBody = 'text-[1.0625rem] leading-relaxed text-brandSlate dark:text-slate-200 md:text-lg';
 export const hviTitle = 'font-bold tracking-tight text-slate-800 dark:text-slate-100';
+export const hviBrandTitle = 'font-bold tracking-tight text-brandGreen';
 export const hviBorder = 'border-slate-200 dark:border-slate-700';
 export const hviWarm = 'bg-[#fbfaf7] dark:bg-slate-900';
 export const hviTint = 'bg-[#486e7c]/[0.07] dark:bg-slate-800';
@@ -36,10 +37,10 @@ export function HviBand({ id, className = '', children }: { id?: string; classNa
   </section>;
 }
 
-export function HviSectionTitle({ label, heading, description, brand = false }: { label?: string; heading: string; description?: string; brand?: boolean }) {
+export function HviSectionTitle({ label, heading, description, tone = 'green' }: { label?: string; heading: string; description?: string; tone?: 'green' | 'slate' }) {
   return <>
     {label && <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brandSlate">{label}</p>}
-    <h2 className={`text-[1.75rem] leading-tight md:text-[2.125rem] ${brand ? 'font-bold tracking-tight text-brandGreen' : hviTitle}`}>{heading}</h2>
+    <h2 className={`text-[1.75rem] leading-tight md:text-[2.125rem] ${tone === 'green' ? hviBrandTitle : hviTitle}`}>{heading}</h2>
     {description && <p className={`mt-3 max-w-[68ch] ${hviBody}`}>{description}</p>}
   </>;
 }
