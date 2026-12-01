@@ -9,7 +9,7 @@ import { CURRENT_STATUSES, type ProgramSummary } from '../../lib/programs';
 const Group: React.FC<{ id: string; heading: string; programs: ProgramSummary[]; pinned?: ProgramSummary }> = ({ id, heading, programs, pinned }) => (
   <div id={id} className="mb-20 last:mb-0">
     <ScrollReveal className="text-center mb-12">
-      <h2 className="text-3xl font-extrabold text-[#1d7448] dark:text-emerald-400 uppercase tracking-tighter">{heading}</h2>
+      <h2 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-tighter">{heading}</h2>
     </ScrollReveal>
     {pinned && <HviStemFeature program={pinned} listing />}
     {programs.length > 0 && <div className="grid md:[grid-template-columns:repeat(auto-fit,minmax(300px,380px))] md:justify-center gap-8">

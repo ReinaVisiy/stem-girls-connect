@@ -11,7 +11,7 @@ const buttonClass =
   'inline-flex items-center justify-center gap-2 bg-brandPink text-white px-8 py-4 min-h-11 rounded-xl font-extrabold text-sm uppercase tracking-widest hover:scale-[1.02] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 const SectionHeading: React.FC<{ id: string; children: React.ReactNode }> = ({ id, children }) => (
-  <h2 id={id} className="text-3xl font-extrabold text-[#1d7448] dark:text-emerald-400 uppercase tracking-tighter mb-8">
+  <h2 id={id} className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-tighter mb-8">
     {children}
   </h2>
 );
@@ -128,7 +128,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
       {/* 2. Quick facts */}
       {quickFacts.length > 0 && (
         <section id="quick-facts" aria-label="Quick facts" className="container mx-auto px-6 -mt-10 relative z-10">
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto bg-white dark:bg-slate-800 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-xl p-6 md:p-8">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto bg-[#486e7c]/5 dark:bg-white/5 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-xl p-6 md:p-8">
             {quickFacts.map((fact) => (
               <div key={fact.label}>
                 <dt className="text-[11px] font-extrabold text-brandPink dark:text-pink-300 uppercase tracking-widest mb-1">{fact.label}</dt>
@@ -158,7 +158,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
                   <ul className="space-y-3">
                     {objectives.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Target size={20} className="mt-0.5 flex-shrink-0 text-[#1d7448] dark:text-emerald-400" aria-hidden="true" />
+                        <Target size={20} className="mt-0.5 flex-shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
                         <span className="text-base font-semibold text-brandSlate dark:text-slate-300">{item}</span>
                       </li>
                     ))}
@@ -176,12 +176,12 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               <SectionHeading id="phases-heading">How the Program Works</SectionHeading>
               <ol className="space-y-4">
                 {phases.map((phase, i) => (
-                  <li key={i} className="flex gap-5 bg-white dark:bg-slate-800 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-sm p-6">
+                  <li key={i} className="flex gap-5 bg-[#486e7c]/5 dark:bg-white/5 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-sm p-6">
                     <span className="flex-shrink-0 w-10 h-10 rounded-full bg-brandPink text-white font-extrabold flex items-center justify-center" aria-hidden="true">
                       {i + 1}
                     </span>
                     <div>
-                      <h3 className="text-lg font-extrabold text-[#1d7448] dark:text-emerald-400 uppercase tracking-tight mb-1">
+                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-tight mb-1">
                         <span className="sr-only">Step {i + 1}: </span>
                         {phase.title}
                       </h3>
@@ -219,7 +219,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               <ul className="space-y-3">
                 {benefits.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-[#1d7448] dark:text-emerald-400" aria-hidden="true" />
+                    <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
                     <span className="text-base font-semibold text-brandSlate dark:text-slate-300">{item}</span>
                   </li>
                 ))}
@@ -267,8 +267,8 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               <SectionHeading id="faq-heading">Frequently Asked Questions</SectionHeading>
               <div className="space-y-3">
                 {faq.map((item, i) => (
-                  <details key={i} className="group bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm">
-                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-4 min-h-11 font-extrabold text-[#1d7448] dark:text-emerald-400 focus-visible:outline-2 focus-visible:outline-brandPink rounded-2xl">
+                  <details key={i} className="group bg-[#486e7c]/5 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm">
+                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-4 min-h-11 font-extrabold text-slate-900 dark:text-slate-100 focus-visible:outline-2 focus-visible:outline-brandPink rounded-2xl">
                       {item.question}
                       <ChevronDown size={18} className="flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                     </summary>
@@ -291,7 +291,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
                     {report.edition_label && (
                       <p className="text-brandPink dark:text-pink-300 text-xs font-extrabold uppercase tracking-widest mb-2">{report.edition_label}</p>
                     )}
-                    <h3 className="text-lg font-extrabold text-[#1d7448] dark:text-emerald-400 mb-4">{report.title}</h3>
+                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-100 mb-4">{report.title}</h3>
                     <ReportActions viewUrl={report.view_url} downloadUrl={report.download_url} title={report.title} />
                   </article>
                 ))}
