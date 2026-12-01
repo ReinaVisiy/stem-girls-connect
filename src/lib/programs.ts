@@ -65,7 +65,12 @@ export interface ProgramDetail extends ProgramSummary {
   reports: (PublicReport & { edition_label: string | null })[];
 }
 
-export const CURRENT_STATUSES: ProgramStatus[] = ['upcoming', 'applications_open', 'applications_closed', 'ongoing'];
+export const CURRENT_STATUSES: ProgramStatus[] = ['applications_open', 'applications_closed', 'ongoing'];
+
+export function newestProgramsFirst(programs: readonly ProgramSummary[]): ProgramSummary[] {
+  // Program IDs are assigned by the database when a record is added.
+  return [...programs].sort((a, b) => b.id - a.id);
+}
 
 export function statusLabel(status: string): string {
   return STATUS_LABELS[status as ProgramStatus] ?? status;

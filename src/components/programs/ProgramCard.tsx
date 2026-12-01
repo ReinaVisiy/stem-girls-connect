@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import ProgramStatusBadge from './ProgramStatusBadge';
-import { categoryLabel, formatTimeframe, type ProgramSummary } from '../../lib/programs';
+import { categoryLabel, formatTimeframe, safeWebUrl, type ProgramSummary } from '../../lib/programs';
 
 const GIRLHOOD_CARD = {
   en: {
@@ -29,15 +29,16 @@ function savedLanguage(): 'en' | 'fr' {
 const ProgramCard: React.FC<{ program: ProgramSummary }> = ({ program }) => {
   const girlhood = program.page_template === 'girlhood' ? GIRLHOOD_CARD[savedLanguage()] : null;
   const timeframe = formatTimeframe(program.start_date, program.end_date);
+  const cover = program.cover_image_url || safeWebUrl(program.homepage_image?.url);
 
   return (
     <Link
       to={`/programs/${program.slug}`}
-      className="group flex flex-col h-full bg-white dark:bg-slate-800 rounded-[40px] border border-gray-100 dark:border-slate-700 shadow-xl hover:shadow-2xl transition-all overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brandPink"
+      className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-[#f2f5f6] shadow-sm transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brandPink dark:border-slate-700 dark:bg-slate-800"
     >
-      {program.cover_image_url ? (
+      {cover ? (
         <img
-          src={program.cover_image_url}
+          src={cover}
           alt={`Cover image for ${program.title}`}
           loading="lazy"
           className="w-full h-48 object-cover"
@@ -62,9 +63,9 @@ const ProgramCard: React.FC<{ program: ProgramSummary }> = ({ program }) => {
           </span>
           <ProgramStatusBadge status={program.status} />
         </div>
-        <h3 className="text-xl font-extrabold text-[#1d7448] dark:text-emerald-400 mb-3 uppercase tracking-tight">{program.title}</h3>
+        <h3 className="mb-3 text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">{program.title}</h3>
         {(girlhood?.description ?? program.short_description) && (
-          <p className="text-sm font-semibold text-brandSlate dark:text-slate-300 leading-relaxed mb-4">{girlhood?.description ?? program.short_description}</p>
+          <p className="mb-4 text-base leading-relaxed text-brandSlate dark:text-slate-300">{girlhood?.description ?? program.short_description}</p>
         )}
         {timeframe && (
           <p className="flex items-center gap-2 text-xs font-bold text-brandSlate dark:text-slate-300 uppercase tracking-widest mb-4">

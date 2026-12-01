@@ -271,6 +271,7 @@ export default function HviCohortsEditor({ program }: { program: ProgramDetail }
         <details><summary className="cursor-pointer font-bold">Phase 2 and mentors</summary><div className="mt-3 space-y-3">
           {textFields(mentorFields)}{points('Mentorship checklist','mentorTasks')}
           {textFields([field('mentorsTitle','Mentors heading'),field('mentorsThanks','Mentor introduction',true)])}{people('Mentor roster','mentors')}
+          {imageField('Mentor artwork',data.mentorArt,image => setContent('mentorArt',image))}
         </div></details>
         <details><summary className="cursor-pointer font-bold">Graduation and awards</summary><div className="mt-3 space-y-3">
           {textFields([field('awardsTitle','Heading'),field('awardsIntro','Awards introduction',true),field('awardLink','Awards blog link')])}
@@ -286,10 +287,13 @@ export default function HviCohortsEditor({ program }: { program: ProgramDetail }
             render={(item,_,i) => imageField('Graduation photo',item,image => setContent('graduation',data.graduation.map((old,j) => i === j ? image ?? blankImage() : old)))} />
         </div></details>
         <details><summary className="cursor-pointer font-bold">Participant voices and video</summary><div className="mt-3 space-y-3">
-          <p className="text-sm text-brandSlate">Add only reflections approved for public sharing.</p>
+          <p className="text-sm text-brandSlate">Add only reflections approved for public sharing. The slideshow can use a short sentence from the response or an exact excerpt of up to 165 characters.</p>
           <ListEditor<HviQuote> label="Approved reflections" items={data.quotes} change={items => setContent('quotes',items)}
             make={() => ({text:'',attribution:'',permission:'anonymous'})} render={(item,update) => <>
               <TextField label="Approved reflection" value={item.text} onChange={text => update({text})} multiline />
+              <TextField label="Optional exact slideshow excerpt" value={item.excerpt ?? ''} onChange={excerpt => update({excerpt})} />
+              {item.excerpt?.trim() && !item.text.includes(item.excerpt.trim()) && <p className="text-sm text-brandSlate">Paste the excerpt exactly as it appears in the approved reflection.</p>}
+              {(item.excerpt?.trim().length ?? 0) > 165 && <p className="text-sm text-brandSlate">Use up to 165 characters for the slideshow excerpt.</p>}
               <label className="grid gap-1 font-bold">Approved attribution<AdminSelect value={item.permission} onChange={event => {
                 const permission = event.target.value === 'named' ? 'named' : 'anonymous';
                 update({permission,attribution:permission === 'named' ? item.attribution : ''});

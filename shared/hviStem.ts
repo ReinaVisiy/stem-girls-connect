@@ -14,7 +14,7 @@ export interface HviPoint { title: string; text: string }
 export interface HviPerson { name: string; role?: string; portrait?: HviImage }
 export interface HviProject { title: string; problem: string; response: string }
 export interface HviAward { title: string; recipient: string; reason: string; image?: HviImage; video?: string }
-export interface HviQuote { text: string; attribution: string; permission: 'named' | 'anonymous' }
+export interface HviQuote { text: string; attribution: string; permission: 'named' | 'anonymous'; excerpt?: string }
 
 export interface HviCohortContent {
   subtitle: string;
@@ -53,6 +53,7 @@ export interface HviCohortContent {
   mentorsTitle: string;
   mentorsThanks: string;
   mentors: HviPerson[];
+  mentorArt?: HviImage;
   awardsTitle: string;
   awardsIntro: string;
   awards: HviAward[];
@@ -123,6 +124,7 @@ function points(value: unknown): HviPoint[] {
 export function normalizeHviContent(value: unknown): HviCohortContent {
   const row = record(value);
   const get = (key: string, fallback = '') => typeof row[key] === 'string' ? text(row[key]) : fallback;
+  const voicesTitle = get('voicesTitle');
   return {
     subtitle: get('subtitle'),
     introTitle: get('introTitle', 'Cohort overview'),
@@ -156,6 +158,7 @@ export function normalizeHviContent(value: unknown): HviCohortContent {
     mentorsTitle: get('mentorsTitle', 'Our mentors'),
     mentorsThanks: get('mentorsThanks'),
     mentors: people(row.mentors),
+    mentorArt: image(row.mentorArt),
     awardsTitle: get('awardsTitle', 'Cohort awards'),
     awardsIntro: get('awardsIntro'),
     awards: list(row.awards).map(record).flatMap(item => text(item.title) && text(item.recipient)
@@ -163,13 +166,15 @@ export function normalizeHviContent(value: unknown): HviCohortContent {
         image: image(item.image), video: secureWebUrl(item.video) ?? '' }] : []),
     graduation: list(row.graduation ?? [row.cover]).flatMap(item => { const clean = image(item); return clean ? [clean] : []; }),
     awardArt: image(row.awardArt), awardLink: hviLink(row.awardLink ?? row.awardsStoryUrl) ?? '',
-    voicesTitle: get('voicesTitle', 'In their own words'),
+    voicesTitle: !voicesTitle || /^in their own words$/i.test(voicesTitle) ? 'Participant Voices' : voicesTitle,
     quotes: list(row.quotes).map(record).flatMap((item): HviQuote[] => {
       const quote = text(item.text);
       const attribution = text(item.attribution);
       if (!quote) return [];
-      if (item.permission === 'anonymous') return [{ text: quote, attribution: '', permission: 'anonymous' }];
-      return item.permission === 'named' && attribution ? [{ text: quote, attribution, permission: 'named' }] : [];
+      const excerpt = text(item.excerpt);
+      const optionalExcerpt = excerpt && quote.includes(excerpt) ? { excerpt } : {};
+      if (item.permission === 'anonymous') return [{ text: quote, attribution: '', permission: 'anonymous', ...optionalExcerpt }];
+      return item.permission === 'named' && attribution ? [{ text: quote, attribution, permission: 'named', ...optionalExcerpt }] : [];
     }),
     videoTitle: get('videoTitle', 'Watch cohort reflections'),
     video: secureWebUrl(row.video ?? row.videoUrl) ?? '', captions: row.captions === true,
