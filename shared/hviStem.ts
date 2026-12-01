@@ -1,6 +1,12 @@
 export const HVI_STEM_SLUG = 'hvi-stem';
 export const HVI_STEM_PATH = '/programs/hvi-stem';
 
+export const HVI_STEM_LINK_LABEL = 'HVI-STEM Mentorship Program';
+
+export function isHviStemPost(title: string, slug: string): boolean {
+  return /\bhvi[-\s–‑]+stem\b/i.test(title) || /(?:^|-)hvi-stem(?:-|$)/i.test(slug);
+}
+
 export interface HviImage {
   url: string;
   alt: string;

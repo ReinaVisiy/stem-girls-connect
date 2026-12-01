@@ -16,6 +16,7 @@ const SHELL = `<!doctype html><html><head><title>T</title>
 
 let cohorts: Record<string, unknown>[] = [];
 let programs: Record<string, unknown>[] = [];
+let posts: Record<string, unknown>[] = [];
 const restCalls: string[] = [];
 
 beforeEach(() => {
@@ -24,6 +25,7 @@ beforeEach(() => {
   restCalls.length = 0;
   programs = [];
   cohorts = [];
+  posts = [];
   vi.stubGlobal('fetch', async (input: string | URL) => {
     const u = new URL(String(input));
     if (u.pathname === '/index.html') return new Response(SHELL, { status: 200 });
@@ -31,6 +33,7 @@ beforeEach(() => {
       restCalls.push(u.pathname.replace('/rest/v1/', '') + u.search);
       if (u.pathname.endsWith('/programs')) return new Response(JSON.stringify(programs), { status: 200 });
       if (u.pathname.endsWith('/program_cohorts')) return new Response(JSON.stringify(cohorts), { status: 200 });
+      if (u.pathname.endsWith('/posts')) return new Response(JSON.stringify(posts), { status: 200 });
       return new Response('[]', { status: 200 });
     }
     return new Response('no', { status: 500 });
@@ -85,10 +88,16 @@ describe('middleware: /programs/:slug', () => {
   it('serves a separate HVI-STEM cohort only when it is public', async () => {
     programs = [{ ...live, id: 42, page_template: 'hvi_stem' }];
     expect((await get('/programs/hvi-stem/cohorts/2026')).status).toBe(404);
-    cohorts = [{ title: 'HVI-STEM Cohort 1', summary: 'Program recap.' }];
+    cohorts = [{
+      title: 'HVI-STEM Cohort 1',
+      summary: 'Program recap.',
+      content: { firstLink: '/blog/our-journey', firstLinkLabel: 'Our Journey So Far' },
+    }];
     const result = await get('/programs/hvi-stem/cohorts/2026');
     expect(result.status).toBe(200);
     expect(result.html).toContain('<title>HVI-STEM Cohort 1 | STEM Girls Connect</title>');
+    expect(result.html).toContain('href="/programs/hvi-stem"');
+    expect(result.html).toContain('href="/blog/our-journey">Our Journey So Far</a>');
     expect(restCalls.find((query) => query.startsWith('program_cohorts?'))).toContain('program_id=eq.42&slug=eq.2026&published=eq.true');
     expect((await get('/programs/hvi-stem/cohorts/2026/extra')).status).toBe(404);
   });
@@ -125,6 +134,32 @@ describe('middleware: /programs/:slug', () => {
 
   it('unknown top-level routes 404', async () => {
     expect((await get('/nope')).status).toBe(404);
+  });
+});
+
+describe('middleware: HVI-STEM discovery', () => {
+  it('links to the published flagship program from the homepage HTML', async () => {
+    expect((await get('/')).html).not.toContain('href="/programs/hvi-stem"');
+    programs = [{ id: 42 }];
+    const { html } = await get('/');
+    expect(html).toContain('href="/programs/hvi-stem">HVI-STEM Mentorship Program</a>');
+    expect(restCalls).toContainEqual(expect.stringContaining('slug=eq.hvi-stem&published=eq.true'));
+  });
+
+  it('serves the program overview and public cohort links in the initial HTML', async () => {
+    programs = [{ id: 42, page_template: 'hvi_stem', title: 'HVI-STEM', overview: 'Explore STEM careers.' }];
+    cohorts = [{ slug: '2026', title: 'Cohort 1' }];
+    const { html } = await get('/programs/hvi-stem');
+    expect(html).toContain('Explore STEM careers.');
+    expect(html).toContain('href="/programs/hvi-stem/cohorts/2026">Cohort 1</a>');
+    expect(restCalls).toContainEqual(expect.stringContaining('program_id=eq.42&published=eq.true'));
+  });
+
+  it('links HVI-STEM posts back to the program from their initial HTML', async () => {
+    posts = [{ title: 'HVI-STEM Cohort 1 Graduation', body: 'Congratulations, graduates.' }];
+    expect((await get('/blog/graduation')).html).toContain('href="/programs/hvi-stem"');
+    posts = [{ title: 'Other news', body: 'An update from STEM Girls Connect.' }];
+    expect((await get('/blog/other-news')).html).not.toContain('href="/programs/hvi-stem"');
   });
 });
 

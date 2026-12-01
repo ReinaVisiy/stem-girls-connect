@@ -1,7 +1,9 @@
 import { isGirlhoodSubPath } from './shared/girlhoodRoutes.js';
-import { cohortSlugFromPath } from './shared/hviStem.js';
+import { cohortSlugFromPath, HVI_STEM_LINK_LABEL, HVI_STEM_PATH, HVI_STEM_SLUG, isHviStemPost, normalizeHviContent } from './shared/hviStem.js';
+import { HOME_DESCRIPTION, HOME_INTRO, HOME_TITLE } from './shared/homeMeta.js';
 import { GIRLHOOD_DESCRIPTION } from './shared/girlhoodMeta.js';
-import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES, STANDARD_TEMPLATE } from './src/lib/programTemplates.js';
+import { programmeOverview } from './src/features/hviStem/content.js';
+import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES } from './src/lib/programTemplates.js';
 
 export const config = {
   // Only intercept actual page routes. Excludes /api/*, /admin/*, and
@@ -64,6 +66,9 @@ function h2(text: string): string {
 function p(text: string): string {
   return `<p class="text-brandSlate text-lg leading-relaxed mb-4">${escapeHtml(text)}</p>`;
 }
+function link(href: string, label: string): string {
+  return `<a class="text-brandPink font-extrabold" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+}
 function ul(items: string[]): string {
   return `<ul class="list-disc pl-6 space-y-3 mb-4">${items
     .map((item) => `<li class="text-brandSlate text-base leading-relaxed">${item}</li>`)
@@ -76,15 +81,11 @@ function ul(items: string[]): string {
 // <Seo> component and the React app itself take over once JS runs.
 const STATIC_ROUTES: Record<string, RouteMeta> = {
   '/': {
-    title: 'STEM Girls Connect | Nurturing Women in STEM',
-    description:
-      'STEM Girls Connect is a nonprofit training and mentoring girls and young women in science, technology, engineering, and mathematics through workshops, mentorship, and advocacy.',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     body: page(
       h1('Find Your Place in STEM') +
-        p('Learn. Connect. Grow.') +
-        p(
-          'Build practical skills, connect with mentors, discover scholarships and opportunities, and grow alongside a community of girls and young women building their futures in STEM.'
-        ) +
+        p(HOME_INTRO) +
         `<p class="mb-4"><a class="text-brandPink font-extrabold" href="/programs">Explore Our Programs</a> &nbsp;&middot;&nbsp; <a class="text-brandPink font-extrabold" href="/join">Join STEM Girls Connect</a></p>`
     ),
   },
@@ -253,11 +254,14 @@ export default async function middleware(request: Request): Promise<Response> {
     // Append live data to the static shell for routes backed by Supabase,
     // so crawlers/AI tools see real current content, not just page copy.
     if (meta && path === '/') {
-      const [stats, posts] = await Promise.all([
+      const [stats, posts, flagship] = await Promise.all([
         fetchSupabase('site_stats?select=value,label&order=display_order&limit=4', supabaseUrl, anonKey),
         fetchSupabase('posts?published=eq.true&select=title,slug&order=published_at.desc&limit=1', supabaseUrl, anonKey),
+        fetchSupabase(`programs?slug=eq.${HVI_STEM_SLUG}&published=eq.true&${SUPPORTED_TEMPLATES_FILTER}&select=id&limit=1`, supabaseUrl, anonKey),
       ]);
-      let extra = '';
+      let extra = flagship?.length
+        ? `<p class="mb-4">${link(HVI_STEM_PATH, HVI_STEM_LINK_LABEL)}</p>`
+        : '';
       if (stats && stats.length > 0) {
         extra += h2('Our Impact So Far') + ul(stats.map((s) => `<strong>${escapeHtml(String(s.value))}</strong> ${escapeHtml(String(s.label))}`));
       }
@@ -357,18 +361,20 @@ export default async function middleware(request: Request): Promise<Response> {
       if (slug) {
         // Only published programs whose template has a working public page.
         const rows = await fetchSupabase(
-          `programs?slug=eq.${encodeURIComponent(slug)}&published=eq.true&${SUPPORTED_TEMPLATES_FILTER}&select=id,title,short_description,cover_image_url,page_template&limit=1`,
+          `programs?slug=eq.${encodeURIComponent(slug)}&published=eq.true&${SUPPORTED_TEMPLATES_FILTER}&select=id,title,short_description,cover_image_url,page_template,overview:content->>overview&limit=1`,
           supabaseUrl,
           anonKey
         );
         const program = rows?.[0];
 
-        const cohortSlug = program?.page_template === HVI_STEM_TEMPLATE
+        const isHviProgram = program?.page_template === HVI_STEM_TEMPLATE;
+        const programPath = `/programs/${encodeURIComponent(slug)}`;
+        const cohortSlug = isHviProgram
           ? cohortSlugFromPath(rest.join('/'))
           : null;
         if (cohortSlug) {
           const cohorts = await fetchSupabase(
-            `program_cohorts?program_id=eq.${Number(program.id)}&slug=eq.${encodeURIComponent(cohortSlug)}&published=eq.true&select=title,summary&limit=1`,
+            `program_cohorts?program_id=eq.${Number(program.id)}&slug=eq.${encodeURIComponent(cohortSlug)}&published=eq.true&select=title,summary,content&limit=1`,
             supabaseUrl,
             anonKey
           );
@@ -376,7 +382,20 @@ export default async function middleware(request: Request): Promise<Response> {
           if (cohort) {
             const title = String(cohort.title);
             const description = String(cohort.summary);
-            meta = { title: `${title} | STEM Girls Connect`, description, body: page(h1(title) + p(description)) };
+            const content = normalizeHviContent(cohort.content);
+            const recaps = [
+              [content.firstLink, content.firstLinkLabel || content.firstTitle || 'Read the first recap'],
+              [content.laterLink, content.laterLinkLabel || content.laterTitle || 'Read the second recap'],
+            ].filter(([href]) => href);
+            meta = {
+              title: `${title} | STEM Girls Connect`,
+              description: content.subtitle || description,
+              body: page(
+                h1(title) + p(description) +
+                `<p class="mb-4">${link(programPath, HVI_STEM_LINK_LABEL)}</p>` +
+                (recaps.length ? h2('Cohort recaps') + ul(recaps.map(([href, label]) => link(href, label))) : '')
+              ),
+            };
           }
         } else if (program && (rest.length === 0 || (program.page_template === 'girlhood' && isGirlhoodSubPath(rest.join('/'))))) {
           const title = String(program.title);
@@ -385,6 +404,21 @@ export default async function middleware(request: Request): Promise<Response> {
             : program.short_description
             ? String(program.short_description)
             : `Learn about ${title}, a STEM Girls Connect program.`;
+          let body = h1(title) + p(description);
+          if (isHviProgram) {
+            const overview = typeof program.overview === 'string' ? program.overview.trim() : '';
+            const cohorts = await fetchSupabase(
+              `program_cohorts?program_id=eq.${Number(program.id)}&published=eq.true&select=slug,title&order=display_order.asc`,
+              supabaseUrl,
+              anonKey
+            );
+            body += h2('How the program works') + p(overview || programmeOverview);
+            if (cohorts?.length) {
+              body += h2('Past Cohorts') + ul(cohorts.map((cohort) =>
+                link(`${programPath}/cohorts/${encodeURIComponent(String(cohort.slug))}`, String(cohort.title))
+              ));
+            }
+          }
           meta = {
             title: `${title} | STEM Girls Connect`,
             description,
@@ -396,7 +430,7 @@ export default async function middleware(request: Request): Promise<Response> {
                   ? String(program.cover_image_url)
                   : undefined,
             imageAlt: program.page_template === 'girlhood' ? `${title}, 11 October, International Day of the Girl` : title,
-            body: page(h1(title) + p(description)),
+            body: page(body),
           };
         }
       }
@@ -424,7 +458,10 @@ export default async function middleware(request: Request): Promise<Response> {
                   .split(/\n{2,}/)
                   .map((para) => p(stripMarkdown(para)))
                   .filter((para) => para !== p(''))
-                  .join('')
+                  .join('') +
+                (isHviStemPost(title, slug)
+                  ? `<p class="mb-4">Learn more about the ${link(HVI_STEM_PATH, HVI_STEM_LINK_LABEL)}.</p>`
+                  : '')
             ),
           };
         }
