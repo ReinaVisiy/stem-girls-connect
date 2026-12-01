@@ -42,7 +42,7 @@ const Donate: React.FC = () => {
                 Help a Girl Go Further in STEM
               </h2>
               <p className="text-white/90 text-lg leading-relaxed font-semibold max-w-xl">
-                Your support helps STEM Girls Connect provide training, mentorship, outreach, and access to opportunities for girls and young women building their futures in STEM. Your donation helps fund our training workshops, mentorship programs, and outreach to schools. We're committed to transparency in how these funds are used: see our <Link to="/impact" className="text-white font-extrabold underline underline-offset-2">Reports &amp; Records</Link> for details.
+                Your support helps STEM Girls Connect provide training, mentorship, outreach, and access to opportunities for girls and young women building their futures in STEM. Your donation helps fund our training workshops, mentorship programmes, and outreach to schools. We're committed to transparency in how these funds are used: see our <Link to="/impact" className="text-white font-extrabold underline underline-offset-2">Reports &amp; Records</Link> for details.
               </p>
             </div>
           </ScrollReveal>

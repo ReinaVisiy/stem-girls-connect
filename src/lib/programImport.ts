@@ -72,7 +72,7 @@ const IGNORED_WITH_REASON: Record<string, string> = {
   featured: 'Featured is never set by an import. Use the Featured checkbox yourself.',
   cover_image_url: 'Images are not imported. Upload the cover image in the form.',
   reports: 'Reports are not imported. Link existing reports in the form.',
-  display_order: 'Display order is managed from the programs list.',
+  display_order: 'Display order is managed from the programmes list.',
   id: 'Ids are assigned automatically.',
 };
 const KNOWN_CONTENT = new Set(['tagline', 'overview', 'objectives', 'howToApply', 'quickFacts', 'phases', 'eligibility', 'benefits', 'faq', 'contactNote']);
