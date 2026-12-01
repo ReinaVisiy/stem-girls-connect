@@ -11,6 +11,7 @@ import YouTubeEmbed, { extractYouTubeId } from '../components/YouTubeEmbed';
 import MediaEmbed from '../components/MediaEmbed';
 import PostReactions from '../components/PostReactions';
 import { useApiData } from '../hooks/useApiData';
+import { HVI_STEM_LINK_LABEL, HVI_STEM_PATH, isHviStemPost } from '../../shared/hviStem';
 
 // Matches {{media:0}}, {{media:a1b2c3d4}}, {{ media : xyz }}, etc. on
 // their own — admins place this on its own line in the write-up to
@@ -185,6 +186,12 @@ const BlogPost: React.FC = () => {
             );
           }}
         </PhotoGallery>
+
+        {isHviStemPost(post.title, post.slug) && (
+          <p className="mt-10 text-brandSlate">
+            Learn more about the <Link to={HVI_STEM_PATH} className="font-bold text-brandPink underline">{HVI_STEM_LINK_LABEL}</Link>.
+          </p>
+        )}
 
         <div className="mt-16">
           <PostReactions postId={post.id} title={post.title} />

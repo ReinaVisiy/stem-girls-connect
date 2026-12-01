@@ -9,7 +9,8 @@ import PhotoGallery from '../components/PhotoGallery';
 import CountUp from '../components/CountUp';
 import { useApiData } from '../hooks/useApiData';
 import ProgramCard from '../components/programs/ProgramCard';
-import { HVI_STEM_SLUG } from '../features/hviStem/content';
+import { HVI_STEM_PATH, HVI_STEM_SLUG } from '../../shared/hviStem';
+import { HOME_DESCRIPTION, HOME_INTRO, HOME_TITLE } from '../../shared/homeMeta';
 import { newestProgramsFirst, type ProgramSummary } from '../lib/programs';
 import { useSiteImage } from '../hooks/useSiteImage';
 
@@ -41,8 +42,8 @@ const Home: React.FC = () => {
   return (
     <div className="overflow-hidden">
       <Seo
-        title="STEM Girls Connect | Nurturing Women in STEM"
-        description="STEM Girls Connect is a nonprofit training and mentoring girls and young women in science, technology, engineering, and mathematics through workshops, mentorship, and advocacy."
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         path="/"
       />
       <section id="hero" className="relative overflow-hidden min-h-[640px] sm:min-h-[600px] md:min-h-[720px] flex items-center">
@@ -63,7 +64,7 @@ const Home: React.FC = () => {
                 Find Your Place in STEM
               </h1>
               <p className="text-white/90 text-lg md:text-xl mb-10 leading-relaxed font-semibold max-w-xl">
-                Build practical skills, connect with mentors, discover scholarships and opportunities, and grow alongside a community of girls and young women building their futures in STEM.
+                {HOME_INTRO}
               </p>
 
               <div className="grid gap-4 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:items-start">
@@ -73,7 +74,7 @@ const Home: React.FC = () => {
                 >
                   Explore Our Programs
                 </Link>
-                {flagship && <Link to={`/programs/${flagship.slug}`} className={`${heroButton} sm:col-start-1 sm:row-start-2`}>
+                {flagship && <Link to={HVI_STEM_PATH} className={`${heroButton} sm:col-start-1 sm:row-start-2`}>
                   Our flagship program <span className="whitespace-nowrap">· HVI-STEM</span>
                 </Link>}
                 <Link
