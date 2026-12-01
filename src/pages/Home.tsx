@@ -8,9 +8,8 @@ import PostCard, { Post } from '../components/PostCard';
 import PhotoGallery from '../components/PhotoGallery';
 import CountUp from '../components/CountUp';
 import { useApiData } from '../hooks/useApiData';
-import HviStemFeature from '../components/programs/HviStemFeature';
 import ProgramCard from '../components/programs/ProgramCard';
-import { HVI_STEM_SLUG } from '../features/hviStem/content';
+import { HVI_STEM_PATH, HVI_STEM_SLUG } from '../../shared/hviStem';
 import type { ProgramSummary } from '../lib/programs';
 import { useSiteImage } from '../hooks/useSiteImage';
 
@@ -22,6 +21,9 @@ interface Stat {
   sub_stat: string | null;
   display_order: number;
 }
+
+const heroButton =
+  'w-full bg-brandPink text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm';
 
 const Home: React.FC = () => {
   const { data: latestPosts, loading: postsLoading } = useApiData<Post[]>('/api/posts?limit=1');
@@ -67,29 +69,24 @@ const Home: React.FC = () => {
                 Build practical skills, connect with mentors, discover scholarships and opportunities, and grow alongside a community of girls and young women building their futures in STEM.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-start gap-4">
-                <Link
-                  to="/programs"
-                  className="w-full sm:w-auto bg-brandPink text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm"
-                >
+              {/* DOM order keeps HVI-STEM directly under Explore on phones; the grid does the same on wider screens. */}
+              <div className="grid gap-4 sm:w-fit sm:grid-cols-[auto_auto]">
+                <Link to="/programs" className={heroButton}>
                   Explore Our Programs
                 </Link>
-                <Link
-                  to="/join"
-                  className="w-full sm:w-auto bg-brandPink border-2 border-white/70 text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm"
-                >
+                {flagship && (
+                  <Link to={HVI_STEM_PATH} className={`${heroButton} sm:col-start-1 sm:row-start-2`}>
+                    Our Flagship Programme: HVI-STEM
+                  </Link>
+                )}
+                <Link to="/join" className={`${heroButton} border-2 border-white/70 hover:border-white sm:col-start-2 sm:row-start-1`}>
                   Join STEM Girls Connect
                 </Link>
               </div>
-              {flagship && <Link to="#hvi-stem-feature" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                Our flagship programme · HVI-STEM <ArrowRight size={16} aria-hidden="true" />
-              </Link>}
             </div>
           </ScrollReveal>
         </div>
       </section>
-
-      {flagship && <HviStemFeature program={flagship} />}
 
       {latestProgram && <section id="latest-program" className="container mx-auto scroll-mt-24 px-6 py-12 md:py-16" aria-labelledby="latest-program-heading">
         <h2 id="latest-program-heading" className="mb-8 text-center text-3xl font-extrabold tracking-tight text-brandGreen dark:text-emerald-400">Latest Program</h2>
