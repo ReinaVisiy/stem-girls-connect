@@ -25,7 +25,7 @@ const pillars = [
     title: 'Opportunities',
     icon: Award,
     points: [
-      'Helping members discover scholarships, fellowships, training programmes, grants, competitions, and other educational or professional opportunities in STEM.',
+      'Helping members discover scholarships, fellowships, training programs, grants, competitions, and other educational or professional opportunities in STEM.',
     ],
   },
   {
@@ -55,12 +55,12 @@ const Programs: React.FC = () => {
   return (
     <div className="pb-24">
       <Seo
-        title="Our Programmes | STEM Girls Connect"
-        description="Explore STEM Girls Connect's programmes, mentorship, and outreach activities supporting girls and young women in STEM."
+        title="Our Programs | STEM Girls Connect"
+        description="Explore STEM Girls Connect's programs, mentorship, and outreach activities supporting girls and young women in STEM."
         path="/programs"
       />
       <PageHeader 
-        title="Our Programmes" 
+        title="Our Programs" 
         subtitle="Turning Passion Into Profession Through STEM Training and Mentorship" 
       />
 

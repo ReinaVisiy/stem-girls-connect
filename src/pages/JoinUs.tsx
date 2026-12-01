@@ -51,7 +51,7 @@ const JoinUs: React.FC = () => {
     },
     {
       title: "Volunteer",
-      desc: "Contribute your time and skills to support programmes, outreach, events, communications, or other SGC activities.",
+      desc: "Contribute your time and skills to support programs, outreach, events, communications, or other SGC activities.",
       icon: <HandHeart color="#82246d" size={48} />
     },
     {

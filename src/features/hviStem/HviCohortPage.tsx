@@ -101,7 +101,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
   return <article className="bg-white dark:bg-slate-900">
     {!preview && <Seo title={`${cohort.title} | STEM Girls Connect`} description={c.subtitle || cohort.summary} path={`/programs/${program.slug}/cohorts/${cohort.slug}`} />}
     <HviHero title={cohort.title} subtitle={c.subtitle} kicker={`Her Vision to Impact STEM · ${cohort.year}`}
-      back={preview ? undefined : {path:`/programs/${program.slug}`,label:'HVI-STEM programme'}} />
+      back={preview ? undefined : {path:`/programs/${program.slug}`,label:'HVI-STEM program'}} />
     <Band id="cohort-overview"><SectionTitle heading={c.introTitle} description={cohort.summary} /></Band>
     {hasVoices && <Band id="voices" className={hviWarm}>
       <div className="text-center"><SectionTitle tone="slate" heading={c.voicesTitle} /></div>

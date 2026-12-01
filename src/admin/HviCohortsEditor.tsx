@@ -311,7 +311,7 @@ export default function HviCohortsEditor({ program }: { program: ProgramDetail }
             <TextField label="URL" value={item.url} onChange={url => update({url})} />
           </>} />
         </div></details>
-        <label className="flex w-fit items-center gap-2"><input type="checkbox" checked={draft.published} onChange={event => setRow('published',event.target.checked)} /> Publish this cohort when the programme is public</label>
+        <label className="flex w-fit items-center gap-2"><input type="checkbox" checked={draft.published} onChange={event => setRow('published',event.target.checked)} /> Publish this cohort when the program is public</label>
         <AdminButton type="button" onClick={() => void save()}>Save cohort</AdminButton>
       </>}
     </fieldset>}

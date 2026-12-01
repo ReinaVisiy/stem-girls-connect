@@ -72,7 +72,7 @@ const IGNORED_WITH_REASON: Record<string, string> = {
   featured: 'Featured is never set by an import. Use the Featured checkbox yourself.',
   cover_image_url: 'Images are not imported. Upload the cover image in the form.',
   reports: 'Reports are not imported. Link existing reports in the form.',
-  display_order: 'Display order is managed from the programmes list.',
+  display_order: 'Display order is managed from the programs list.',
   id: 'Ids are assigned automatically.',
 };
 const KNOWN_CONTENT = new Set(['tagline', 'overview', 'objectives', 'howToApply', 'quickFacts', 'phases', 'eligibility', 'benefits', 'faq', 'contactNote']);
@@ -335,7 +335,7 @@ export async function readProgramJsonFile(file: File): Promise<string> {
 export const EXAMPLE_PROGRAM_JSON = {
   title: 'HVI-STEM',
   slug: 'hvi-stem',
-  short_description: 'A multi-stage STEM learning and mentorship programme.',
+  short_description: 'A multi-stage STEM learning and mentorship program.',
   category: 'Training',
   status: 'upcoming',
   page_template: 'standard',

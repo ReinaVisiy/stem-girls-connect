@@ -73,7 +73,7 @@ const ProgramCard: React.FC<{ program: ProgramSummary }> = ({ program }) => {
           </p>
         )}
         <span className="mt-auto inline-flex items-center gap-2 text-brandPink dark:text-pink-300 font-extrabold text-xs uppercase tracking-widest group-hover:gap-3 transition-all">
-          {girlhood ? girlhood.button : 'Explore Programme'} <ArrowRight size={16} aria-hidden="true" />
+          {girlhood ? girlhood.button : 'Explore Program'} <ArrowRight size={16} aria-hidden="true" />
         </span>
       </div>
     </Link>

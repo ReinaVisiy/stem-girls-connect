@@ -1,6 +1,6 @@
 export { HVI_STEM_SLUG } from '../../../shared/hviStem';
 
-export const programmeOverview = 'Her Vision to Impact STEM (HVI-STEM) is run by STEM Girls Connect, STEM Women Powerhouse and Meet the Girl Cameroon. The programme helps girls and young women in Cameroon explore careers in STEM, practise skills they can use in school and at work, and get guidance from people working in the field.';
+export const programmeOverview = 'Her Vision to Impact STEM (HVI-STEM) is run by STEM Girls Connect, STEM Women Powerhouse and Meet the Girl Cameroon. The program helps girls and young women in Cameroon explore careers in STEM, practise skills they can use in school and at work, and get guidance from people working in the field.';
 export const activities = [
   { title: 'Online learning sessions', description: 'Learn with STEM professionals and peers in live sessions on career pathways, leadership, communication and career skills.' },
   { title: 'Community Impact Projects', description: 'Work with a small team to investigate a challenge in your community and present a response grounded in STEM.' },
