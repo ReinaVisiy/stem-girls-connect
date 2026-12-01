@@ -50,7 +50,7 @@ const NewsletterForm: React.FC = () => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="flex-grow px-5 py-4 rounded-2xl border border-gray-200 dark:border-slate-700 text-sm font-medium text-brandSlate focus:outline-none focus:ring-2 focus:ring-brandPink/40"
+          className="flex-grow px-5 py-4 rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-brandSlate focus:outline-none focus:ring-2 focus:ring-brandPink/40"
         />
         <button
           type="submit"

@@ -23,7 +23,7 @@ interface Stat {
 }
 
 const heroButton =
-  'w-full bg-brandPink text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm';
+  'w-full border-2 bg-brandPink text-white px-10 py-5 rounded-2xl font-extrabold shadow-xl shadow-black/30 hover:scale-[1.02] hover:bg-brandPink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all text-center uppercase tracking-widest text-sm';
 
 const Home: React.FC = () => {
   const { data: latestPosts, loading: postsLoading } = useApiData<Post[]>('/api/posts?limit=1');
@@ -69,15 +69,15 @@ const Home: React.FC = () => {
 
               {/* DOM order keeps HVI-STEM directly under Explore on phones; the grid does the same on wider screens. */}
               <div className="grid gap-4 sm:w-fit sm:grid-cols-[auto_auto]">
-                <Link to="/programs" className={heroButton}>
+                <Link to="/programs" className={`${heroButton} border-transparent`}>
                   Explore Our Programs
                 </Link>
                 {flagship && (
-                  <Link to={HVI_STEM_PATH} className={`${heroButton} sm:col-start-1 sm:row-start-2`}>
-                    Our Flagship Programme: HVI-STEM
+                  <Link to={HVI_STEM_PATH} className={`${heroButton} border-transparent sm:col-start-1 sm:row-start-2`}>
+                    Our Flagship: HVI-STEM
                   </Link>
                 )}
-                <Link to="/join" className={`${heroButton} border-2 border-white/70 hover:border-white sm:col-start-2 sm:row-start-1`}>
+                <Link to="/join" className={`${heroButton} border-white/70 hover:border-white sm:col-start-2 sm:row-start-1`}>
                   Join STEM Girls Connect
                 </Link>
               </div>
