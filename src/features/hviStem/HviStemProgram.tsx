@@ -11,7 +11,7 @@ import { HviBand, HviHero, HviSectionTitle, hviBody, hviBorder, hviButton, hviSa
 function ProgrammeList({ items }: { items: string[] }) {
   return <ul className={`mt-5 max-w-[68ch] space-y-3 ${hviBody}`}>
     {items.map((item, i) => <li key={i} className="flex items-start gap-3">
-      <Check size={18} className="mt-1 shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
+      <Check size={18} className="mt-1 shrink-0 text-brandGreen" aria-hidden="true" />
       <span>{item}</span>
     </li>)}
   </ul>;
@@ -43,7 +43,7 @@ export default function HviStemProgram({ program, subPath, preview = false }: Sp
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {(programmeActivities.length ? programmeActivities : activities).map((activity,i) => <article key={i}
           className={`rounded-3xl border bg-[#486e7c]/5 dark:bg-white/5 p-5 md:p-6 ${hviBorder}`}>
-          <h3 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">{activity.title}</h3>
+          <h3 className="text-xl font-extrabold text-brandGreen">{activity.title}</h3>
           {activity.description && <p className={`mt-3 ${hviBody}`}>{activity.description}</p>}
         </article>)}
       </div>

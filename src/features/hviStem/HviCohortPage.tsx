@@ -43,7 +43,7 @@ function Picture({ image, label, preview, crop = false }: { image?: HviImage; la
 function Checklist({ items }: { items: HviPoint[] }) {
   return <ul className="mt-4 space-y-3">
     {items.map((item, i) => <li key={i} className="flex gap-2">
-      <Check size={16} className="mt-1 shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
+      <Check size={16} className="mt-1 shrink-0 text-brandGreen" aria-hidden="true" />
       <div><strong className={title}>{item.title}</strong><p className={`mt-1 ${hviBody}`}>{item.text}</p></div>
     </li>)}
   </ul>;
@@ -150,7 +150,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
       {c.mentorTasksIntro && <p className={`mt-5 font-semibold ${hviBody}`}>{c.mentorTasksIntro}</p>}
       <ul className="mt-5 grid gap-x-9 md:grid-cols-2">
         {c.mentorTasks.map((task, i) => <li key={i} className={`flex min-w-0 gap-3 border-t py-5 ${border} ${i === storyIndex && story ? 'md:col-span-2' : ''}`}>
-          <Check size={17} className="mt-1 shrink-0 text-brandPink dark:text-pink-300" aria-hidden="true" />
+          <Check size={17} className="mt-1 shrink-0 text-brandGreen" aria-hidden="true" />
           <div className={`min-w-0 flex-1 ${i === storyIndex && story ? 'grid items-start gap-3 md:grid-cols-2 md:gap-6' : ''}`}>
             <div><strong className={`text-lg ${title}`}>{task.title}</strong><p className={`mt-2 ${hviBody}`}>{task.text}</p></div>{i === storyIndex && story}
           </div>
