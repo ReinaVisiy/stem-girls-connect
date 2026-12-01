@@ -51,7 +51,7 @@ const Contact: React.FC = () => {
 
       <section id="contact-info" className="container mx-auto px-6 py-12">
         <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <ScrollReveal id="headquarters" className="bg-white dark:bg-slate-800 p-12 rounded-[40px] shadow-xl border border-gray-100 dark:border-slate-700 flex flex-col items-center text-center hover:shadow-2xl transition-all">
+          <ScrollReveal id="headquarters" className="sgc-card p-12 rounded-[40px] flex flex-col items-center text-center hover:shadow-xl transition-all">
             <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
               <MapPin color="#82246d" size={32} />
             </div>
@@ -61,7 +61,7 @@ const Contact: React.FC = () => {
             </p>
           </ScrollReveal>
 
-          <ScrollReveal id="contact-email" delay={100} className="bg-white dark:bg-slate-800 p-12 rounded-[40px] shadow-xl border border-gray-100 dark:border-slate-700 flex flex-col items-center text-center hover:shadow-2xl transition-all">
+          <ScrollReveal id="contact-email" delay={100} className="sgc-card p-12 rounded-[40px] flex flex-col items-center text-center hover:shadow-xl transition-all">
             <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
               <Mail color="#82246d" size={32} />
             </div>
@@ -69,7 +69,7 @@ const Contact: React.FC = () => {
             <p className="text-brandSlate font-extrabold">{organization.contact.email}</p>
           </ScrollReveal>
 
-          <ScrollReveal id="contact-socials" delay={200} className="bg-white dark:bg-slate-800 p-12 rounded-[40px] shadow-xl border border-gray-100 dark:border-slate-700 flex flex-col items-center text-center hover:shadow-2xl transition-all">
+          <ScrollReveal id="contact-socials" delay={200} className="sgc-card p-12 rounded-[40px] flex flex-col items-center text-center hover:shadow-xl transition-all">
             <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
               <MessageSquare color="#82246d" size={32} />
             </div>
@@ -98,7 +98,7 @@ const Contact: React.FC = () => {
       </section>
 
       <section id="contact-form" className="container mx-auto px-6 mb-20">
-        <ScrollReveal className="max-w-2xl mx-auto bg-white dark:bg-slate-800 p-10 md:p-14 rounded-[50px] shadow-2xl border border-gray-100 dark:border-slate-700">
+        <ScrollReveal className="sgc-card max-w-2xl mx-auto p-10 md:p-14 rounded-[50px]">
           <h2 className="text-2xl font-bold text-brandInk mb-8 tracking-tight text-center">Send Us a Message</h2>
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>

@@ -157,11 +157,11 @@ const About: React.FC = () => {
           )}
         </PhotoGallery>
 
-        <ScrollReveal id="objectives" className="bg-white dark:bg-slate-800 p-5 rounded-[60px] border-2 border-brandPink/10 shadow-xl max-w-5xl mx-auto">
+        <ScrollReveal id="objectives" className="sgc-card p-5 md:p-10 rounded-[50px] max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-brandInk mb-10 tracking-tight text-center">Our Objectives</h2>
           <div className="grid md:[grid-template-columns:repeat(auto-fit,minmax(360px,500px))] md:justify-center gap-6">
             {objectives.map((obj, i) => (
-              <div key={i} className="flex items-start space-x-4 bg-gray-50 dark:bg-slate-700 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
+              <div key={i} className="flex items-start space-x-4 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
                 <CheckCircle2 color="#82246d" size={24} className="mt-1 flex-shrink-0" />
                 <p className="text-brandSlate text-base leading-relaxed">{obj}</p>
               </div>

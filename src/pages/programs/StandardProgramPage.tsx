@@ -128,7 +128,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
       {/* 2. Quick facts */}
       {quickFacts.length > 0 && (
         <section id="quick-facts" aria-label="Quick facts" className="container mx-auto px-6 -mt-10 relative z-10">
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto bg-white dark:bg-slate-800 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-xl p-6 md:p-8">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto sgc-card rounded-[32px] p-6 md:p-8">
             {quickFacts.map((fact) => (
               <div key={fact.label}>
                 <dt className="text-[11px] font-extrabold text-brandPink dark:text-pink-300 uppercase tracking-widest mb-1">{fact.label}</dt>
@@ -176,7 +176,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               <SectionHeading id="phases-heading">How the Program Works</SectionHeading>
               <ol className="space-y-4">
                 {phases.map((phase, i) => (
-                  <li key={i} className="flex gap-5 bg-white dark:bg-slate-800 rounded-[32px] border border-gray-100 dark:border-slate-700 shadow-sm p-6">
+                  <li key={i} className="flex gap-5 sgc-card rounded-[32px] p-6">
                     <span className="flex-shrink-0 w-10 h-10 rounded-full bg-brandPink text-white font-extrabold flex items-center justify-center" aria-hidden="true">
                       {i + 1}
                     </span>
@@ -267,7 +267,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
               <SectionHeading id="faq-heading">Frequently Asked Questions</SectionHeading>
               <div className="space-y-3">
                 {faq.map((item, i) => (
-                  <details key={i} className="group bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm">
+                  <details key={i} className="group sgc-card rounded-2xl">
                     <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-4 min-h-11 font-bold text-brandInk focus-visible:outline-2 focus-visible:outline-brandPink rounded-2xl">
                       {item.question}
                       <ChevronDown size={18} className="flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />

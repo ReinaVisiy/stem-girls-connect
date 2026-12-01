@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Users2, Award, Briefcase, Network, Megaphone, CheckCircle2 } from 'lucide-react';
+import { Layers, Users2, Award, Briefcase, Network, Megaphone } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import PageHeader from '../components/PageHeader';
 import Seo from '../components/Seo';
@@ -10,44 +10,38 @@ const pillars = [
   {
     title: 'Skills & Training',
     icon: Layers,
-    points: [
+    description:
       'Practical STEM, digital, leadership, and professional skills training designed to help girls and young women build confidence and prepare for future opportunities.',
-    ],
   },
   {
     title: 'Mentorship',
     icon: Users2,
-    points: [
+    description:
       'Connecting girls and young women with STEM professionals and experienced peers who can provide guidance, encouragement, and career support.',
-    ],
   },
   {
     title: 'Opportunities',
     icon: Award,
-    points: [
+    description:
       'Helping members discover scholarships, fellowships, training programs, grants, competitions, and other educational or professional opportunities in STEM.',
-    ],
   },
   {
     title: 'Career Development',
     icon: Briefcase,
-    points: [
+    description:
       'Supporting girls and young women with school applications, scholarship applications, grant writing, career preparation, and professional development.',
-    ],
   },
   {
     title: 'Leadership & Networking',
     icon: Network,
-    points: [
+    description:
       'Creating spaces for girls and young women to connect with peers and professionals, strengthen their leadership skills, and build valuable personal and professional networks.',
-    ],
   },
   {
     title: 'Outreach & Advocacy',
     icon: Megaphone,
-    points: [
+    description:
       'Reaching schools and communities to encourage girls to explore STEM, while raising awareness around issues that affect the participation and advancement of girls and women in STEM.',
-    ],
   },
 ];
 
@@ -80,19 +74,10 @@ const Programs: React.FC = () => {
           {pillars.map((pillar, i) => {
             const Icon = pillar.icon;
             return (
-              <ScrollReveal key={pillar.title} delay={i * 100} className="flex flex-col bg-white dark:bg-slate-800 p-10 rounded-[50px] border border-gray-100 dark:border-slate-700 shadow-xl hover:shadow-2xl transition-all">
-                <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
-                  <Icon color="#82246d" size={32} />
-                </div>
-                <h3 className="text-2xl font-bold text-brandInk mb-6 tracking-tight">{pillar.title}</h3>
-                <div className="space-y-4">
-                  {pillar.points.map((point) => (
-                    <div key={point} className="flex items-start space-x-3">
-                      <CheckCircle2 color="#82246d" size={18} className="mt-1 flex-shrink-0" />
-                      <span className="text-sm font-semibold text-brandSlate">{point}</span>
-                    </div>
-                  ))}
-                </div>
+              <ScrollReveal key={pillar.title} delay={i * 100} className="sgc-card flex flex-col p-10 rounded-[50px] hover:shadow-xl transition-all">
+                <Icon color="#82246d" size={28} className="mb-6" aria-hidden="true" />
+                <h3 className="text-2xl font-bold text-brandInk mb-4 tracking-tight">{pillar.title}</h3>
+                <p className="text-base leading-relaxed text-brandSlate">{pillar.description}</p>
               </ScrollReveal>
             );
           })}

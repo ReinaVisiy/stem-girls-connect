@@ -29,6 +29,16 @@
 /* keep "turns white on hover" intent on elements that also use the dark text tints above */
 .dark .hover\:text-white:hover { color: #ffffff; }
 
+/* Card surface from the About page: pale blue-grey tint with a soft edge. */
+@utility sgc-card {
+  background-color: rgb(72 110 124 / 0.07);
+  border: 1px solid rgb(72 110 124 / 0.16);
+  &:where(.dark, .dark *) {
+    background-color: rgb(255 255 255 / 0.05);
+    border-color: #334155;
+  }
+}
+
 body {
   font-family: 'Inter', sans-serif;
   scroll-behavior: smooth;

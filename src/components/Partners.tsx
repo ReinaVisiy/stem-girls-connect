@@ -30,7 +30,7 @@ const Partners: React.FC = () => {
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
       {partners.map((partner) => {
         const card = (
-          <div className="h-full flex flex-col items-center bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl shadow-sm hover:shadow-lg transition-shadow p-6">
+          <div className="h-full flex flex-col items-center sgc-card rounded-3xl shadow-sm hover:shadow-lg transition-shadow p-6">
             {/* Neutral light logo panel: stays light in both themes so
                 logos designed for white backgrounds remain legible. */}
             <div className="w-full h-24 bg-white rounded-2xl border border-gray-100 flex items-center justify-center p-4 mb-4">

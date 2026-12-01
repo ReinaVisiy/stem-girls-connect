@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays } from 'lucide-react';
+import { ArrowRight, CalendarDays, Layers, Megaphone, Sparkles, Trophy, Users2 } from 'lucide-react';
 import ProgramStatusBadge from './ProgramStatusBadge';
 import { categoryLabel, formatTimeframe, type ProgramSummary } from '../../lib/programs';
 
@@ -16,6 +16,15 @@ const GIRLHOOD_CARD = {
     button: 'Découvrir la campagne',
   },
 };
+// Same plum line icons as the About page and the programme pillars.
+const CATEGORY_ICONS: Partial<Record<ProgramSummary['category'], typeof Layers>> = {
+  training: Layers,
+  mentorship: Users2,
+  outreach: Megaphone,
+  campaign: Megaphone,
+  competition: Trophy,
+};
+
 function savedLanguage(): 'en' | 'fr' {
   try {
     const saved = localStorage.getItem('sgc-girlhood-language');
@@ -28,12 +37,13 @@ function savedLanguage(): 'en' | 'fr' {
 
 const ProgramCard: React.FC<{ program: ProgramSummary }> = ({ program }) => {
   const girlhood = program.page_template === 'girlhood' ? GIRLHOOD_CARD[savedLanguage()] : null;
+  const CategoryIcon = CATEGORY_ICONS[program.category] ?? Sparkles;
   const timeframe = formatTimeframe(program.start_date, program.end_date);
 
   return (
     <Link
       to={`/programs/${program.slug}`}
-      className="group flex flex-col h-full bg-white dark:bg-slate-800 rounded-[40px] border border-gray-100 dark:border-slate-700 shadow-xl hover:shadow-2xl transition-all overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brandPink"
+      className="group sgc-card flex flex-col h-full rounded-[40px] shadow-sm hover:shadow-xl transition-all overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brandPink"
     >
       {program.cover_image_url ? (
         <img
@@ -57,8 +67,8 @@ const ProgramCard: React.FC<{ program: ProgramSummary }> = ({ program }) => {
       )}
       <div className="flex flex-col flex-grow p-8">
         <div className="flex flex-wrap gap-2 mb-4">
-          <span className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-brandPink/10 dark:bg-pink-300/10 text-brandPink dark:text-pink-300">
-            {categoryLabel(program.category)}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest bg-brandPink/10 dark:bg-pink-300/10 text-brandPink dark:text-pink-300">
+            <CategoryIcon size={14} aria-hidden="true" /> {categoryLabel(program.category)}
           </span>
           <ProgramStatusBadge status={program.status} />
         </div>

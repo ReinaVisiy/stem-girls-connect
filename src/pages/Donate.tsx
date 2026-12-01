@@ -35,7 +35,7 @@ const Donate: React.FC = () => {
         <div className="relative z-10 container mx-auto px-6 py-20">
           <ScrollReveal>
             <div className="max-w-2xl">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-brandInk mb-4 tracking-tight ">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-brandInk mb-4 tracking-tight">
                 Support Us
               </h1>
               <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-6 uppercase tracking-tight italic drop-shadow-lg">
