@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { HviQuote } from '../../../shared/hviStem';
 
 const accent = 'text-brandPink dark:text-pink-300';
-const control = `min-h-11 rounded-md border border-gray-200 bg-white px-3 text-sm font-bold focus-visible:outline-brandPink ${accent} dark:border-slate-600 dark:bg-slate-800`;
+const control = `min-h-11 rounded-md border border-[#b1c5b9] bg-white px-3 text-sm font-bold focus-visible:outline-brandGreen ${accent} dark:border-slate-600 dark:bg-slate-800`;
 const reduceMotion = '(prefers-reduced-motion: reduce)';
 
 export default function HviVoices({ quotes }: { quotes: HviQuote[] }) {
@@ -60,7 +60,7 @@ export default function HviVoices({ quotes }: { quotes: HviQuote[] }) {
       </div>}
       <div aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
         <figure role="group" aria-roledescription="slide" aria-label={`${current + 1} of ${count}`}
-          className="min-h-36 rounded-r-3xl border-l-4 border-brandPink bg-[#486e7c]/5 dark:bg-white/5 px-5 py-5 md:px-8 md:py-7">
+          className="min-h-36 rounded-r-xl border-l-4 border-brandPink bg-white px-5 py-5 dark:bg-slate-800 md:px-8 md:py-7">
           <blockquote className="max-w-[66ch] break-words whitespace-pre-line text-xl leading-relaxed font-semibold text-slate-900 dark:text-slate-100 md:text-2xl">“{quote.text}”</blockquote>
           <figcaption className={`mt-4 font-bold ${accent}`}>{quote.permission === 'anonymous' ? 'Anonymous participant' : quote.attribution}</figcaption>
         </figure>

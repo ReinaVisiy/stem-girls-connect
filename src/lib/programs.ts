@@ -65,6 +65,7 @@ export interface ProgramDetail extends ProgramSummary {
   reports: (PublicReport & { edition_label: string | null })[];
 }
 
+export const CURRENT_STATUSES: ProgramStatus[] = ['upcoming', 'applications_open', 'applications_closed', 'ongoing'];
 
 export function statusLabel(status: string): string {
   return STATUS_LABELS[status as ProgramStatus] ?? status;

@@ -10,7 +10,7 @@ import HviVoices from './HviVoices';
 const ink = 'text-brandSlate dark:text-slate-300';
 const accent = 'text-brandPink dark:text-pink-300';
 const storyClass = `inline-flex min-h-11 items-center gap-1 font-bold underline underline-offset-4 ${accent}`;
-const card = `rounded-3xl border ${border} bg-[#486e7c]/5 dark:bg-white/5 p-5 md:p-7`;
+const card = `rounded-xl border ${border} bg-white p-5 dark:bg-slate-800 md:p-7`;
 
 export function hviYouTubeId(value?: string): string | null {
   const url = secureWebUrl(value);
@@ -43,7 +43,7 @@ function Picture({ image, label, preview, crop = false }: { image?: HviImage; la
 function Checklist({ items }: { items: HviPoint[] }) {
   return <ul className="mt-4 space-y-3">
     {items.map((item, i) => <li key={i} className="flex gap-2">
-      <Check size={16} className="mt-1 shrink-0 text-brandGreen" aria-hidden="true" />
+      <Check size={16} className="mt-1 shrink-0 text-brandGreen dark:text-emerald-400" aria-hidden="true" />
       <div><strong className={title}>{item.title}</strong><p className={`mt-1 ${hviBody}`}>{item.text}</p></div>
     </li>)}
   </ul>;
@@ -86,7 +86,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
   const c = normalizeHviContent(cohort.content);
   const video = c.captions ? hviYouTubeId(c.video) : null;
   const media = [c.awardArt, ...c.graduation].filter((item): item is HviImage => !!item);
-  const story = (c.mentorStory || c.mentorLink) && <aside className={`rounded-lg border-l-2 border-brandPink/30 p-4 ${hviSage}`}>
+  const story = (c.mentorStory || c.mentorLink) && <aside className={`rounded-lg border-l-2 border-brandGreen/40 p-4 ${hviSage}`}>
     <p className={hviBody}>{c.mentorStory}</p><StoryLink href={c.mentorLink}>Read Audrey’s story</StoryLink>
   </aside>;
   const storyIndex = Number(c.mentorStoryItem) - 1;
@@ -124,7 +124,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
       </div>}
       {(c.firstSummary || c.laterSummary || c.firstLink || c.laterLink) && <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-8">
         {[[c.firstTitle,c.firstSummary,c.firstLink,c.firstLinkLabel],[c.laterTitle,c.laterSummary,c.laterLink,c.laterLinkLabel]].map(([heading, summary, url, label], i) => (
-          <div key={i} className="border-t-2 border-brandPink/30 pt-4">
+          <div key={i} className="border-t-2 border-brandGreen/30 pt-4">
             <h4 className={`mb-2 text-xl ${title}`}>{heading}</h4><p className={hviBody}>{summary}</p>
             <StoryLink href={url}>{label || 'Read about these sessions'}</StoryLink>
           </div>
@@ -150,7 +150,7 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
       {c.mentorTasksIntro && <p className={`mt-5 font-semibold ${hviBody}`}>{c.mentorTasksIntro}</p>}
       <ul className="mt-5 grid gap-x-9 md:grid-cols-2">
         {c.mentorTasks.map((task, i) => <li key={i} className={`flex min-w-0 gap-3 border-t py-5 ${border} ${i === storyIndex && story ? 'md:col-span-2' : ''}`}>
-          <Check size={17} className="mt-1 shrink-0 text-brandGreen" aria-hidden="true" />
+          <Check size={17} className="mt-1 shrink-0 text-brandGreen dark:text-emerald-400" aria-hidden="true" />
           <div className={`min-w-0 flex-1 ${i === storyIndex && story ? 'grid items-start gap-3 md:grid-cols-2 md:gap-6' : ''}`}>
             <div><strong className={`text-lg ${title}`}>{task.title}</strong><p className={`mt-2 ${hviBody}`}>{task.text}</p></div>{i === storyIndex && story}
           </div>
