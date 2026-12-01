@@ -64,26 +64,26 @@ const About: React.FC = () => {
 
       <section id="about-content" className="container mx-auto px-6 py-10">
         <ScrollReveal id="our-story" className="max-w-3xl mx-auto mb-24">
-          <h2 className="text-2xl font-extrabold text-brandGreen mb-6 uppercase tracking-widest text-center">Our Story</h2>
-          <p className="text-brandSlate text-lg leading-relaxed font-semibold text-justify mb-6">
+          <h2 className="text-2xl font-bold text-brandInk mb-6 text-center">Our Story</h2>
+          <p className="text-brandSlate text-lg leading-relaxed text-justify mb-6">
             STEM Girls Connect began with a simple but uncomfortable observation. Walk into most engineering lecture halls, tech offices, or science labs across Cameroon, and women are still rare. It isn't a question of ability. One major barrier is awareness and exposure.
           </p>
-          <p className="text-brandSlate text-lg leading-relaxed font-semibold text-justify mb-6">
+          <p className="text-brandSlate text-lg leading-relaxed text-justify mb-6">
             Most girls simply aren't exposed to these fields early enough to ever consider them. Even when they are, they rarely see mentors or role models who look like them already working there, thriving there, leading there. Many grow up believing that the one STEM path realistically open to them as women is something in health. Not because that's true, but because it's the only version of "women in STEM" they've ever been shown. Nobody sat them down and said: you could design bridges, you could build software, you could run a laboratory, you could lead a tech company. So they never let themselves imagine it.
           </p>
-          <p className="text-brandSlate text-lg leading-relaxed font-semibold text-justify mb-6">
+          <p className="text-brandSlate text-lg leading-relaxed text-justify mb-6">
             We believe that has to change, and that change starts with belief itself, long before it starts with a skill.
           </p>
-          <p className="text-brandSlate text-lg leading-relaxed font-semibold text-justify mb-6">
+          <p className="text-brandSlate text-lg leading-relaxed text-justify mb-6">
             Founded in 2024, STEM Girls Connect exists to close that gap. Not just by teaching STEM skills, though we do that too, but by helping girls and young women genuinely picture themselves in these fields. We connect them with mentors who have walked the path ahead of them and can say, with proof, that it's possible. We build a community where curiosity is welcomed instead of quietly discouraged, where asking "could I do that?" is met with "yes, and here's how," not silence.
           </p>
-          <p className="text-brandSlate text-lg leading-relaxed font-semibold text-justify">
+          <p className="text-brandSlate text-lg leading-relaxed text-justify">
             Every girl we work with reminds us why this matters. Because when one girl sees a woman leading a tech team, designing a solar system, or running her own lab, something shifts. She stops asking whether she belongs in STEM and starts asking what she wants to build in it. That shift, multiplied across hundreds of girls and young women, is how the gap actually closes. Not all at once, but one changed mind at a time.
           </p>
         </ScrollReveal>
 
         <ScrollReveal id="about-ceo" className="max-w-5xl mx-auto mb-24 bg-[#486e7c]/5 dark:bg-white/5 rounded-[50px] border border-gray-100 dark:border-slate-700 p-8 md:p-12">
-          <h2 className="text-2xl font-extrabold text-brandGreen mb-6 uppercase tracking-widest">About our CEO</h2>
+          <h2 className="text-2xl font-bold text-brandInk mb-6">About our CEO</h2>
           <div className="clear-both">
             <PhotoGallery images={[{ src: ceoPhoto.src, alt: ceoPhoto.alt }]}>
               {(open) => (
@@ -98,7 +98,7 @@ const About: React.FC = () => {
             {ceoBioParagraphs.map((para, i) => (
               <p
                 key={i}
-                className={`text-brandSlate text-lg leading-relaxed font-semibold text-justify ${
+                className={`text-brandSlate text-lg leading-relaxed text-justify ${
                   i < ceoBioParagraphs.length - 1 ? 'mb-4' : ''
                 }`}
               >
@@ -111,16 +111,16 @@ const About: React.FC = () => {
         <div id="mission-vision" className="grid md:grid-cols-2 gap-12 mb-16">
           <ScrollReveal id="mission" className="bg-[#486e7c]/5 dark:bg-white/5 p-10 rounded-[50px] border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:shadow-2xl transition-all">
             <Target color="#82246d" size={24} className="mb-6" />
-            <h2 className="text-3xl font-extrabold text-brandGreen mb-6 uppercase tracking-tight">Mission</h2>
-            <p className="text-brandSlate text-lg leading-relaxed text-justify font-bold">
+            <h2 className="text-3xl font-bold text-brandInk mb-6 tracking-tight">Mission</h2>
+            <p className="text-brandSlate text-lg leading-relaxed text-justify">
               To bring together and empower girls and young women in STEM related fields.
             </p>
           </ScrollReveal>
           
           <ScrollReveal id="vision" delay={200} className="bg-[#486e7c]/5 dark:bg-white/5 p-10 rounded-[50px] border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:shadow-2xl transition-all">
             <Eye color="#82246d" size={24} className="mb-6" />
-            <h2 className="text-3xl font-extrabold text-brandGreen mb-6 uppercase tracking-tight">Vision</h2>
-            <p className="text-brandSlate text-lg leading-relaxed text-justify font-bold">
+            <h2 className="text-3xl font-bold text-brandInk mb-6 tracking-tight">Vision</h2>
+            <p className="text-brandSlate text-lg leading-relaxed text-justify">
               To close the gender gap in STEM fields by empowering and supporting girls and young women to explore, learn and succeed in STEM.
             </p>
           </ScrollReveal>
@@ -129,16 +129,16 @@ const About: React.FC = () => {
         <div id="motto-slogan" className="max-w-3xl mx-auto mb-24 space-y-6">
           <ScrollReveal id="motto" delay={300} className="flex items-start gap-3">
             <Flag color="#82246d" size={22} className="mt-1 shrink-0" />
-            <p className="text-brandSlate text-sm font-semibold italic text-justify">
-              <span className="font-extrabold uppercase tracking-widest text-xs text-brandGreen not-italic mr-2">Motto</span>
+            <p className="text-brandSlate text-base italic text-justify">
+              <span className="font-bold text-xs text-brandInk not-italic mr-2">Motto</span>
               Exploring the Future of STEM for the Benefit of All.
             </p>
           </ScrollReveal>
 
           <ScrollReveal id="slogan" delay={400} className="flex items-start gap-3">
             <Sparkles color="#82246d" size={22} className="mt-1 shrink-0" />
-            <p className="text-brandSlate text-sm font-semibold italic text-justify">
-              <span className="font-extrabold uppercase tracking-widest text-xs text-brandGreen not-italic mr-2">Slogan</span>
+            <p className="text-brandSlate text-base italic text-justify">
+              <span className="font-bold text-xs text-brandInk not-italic mr-2">Slogan</span>
               Nurturing Women in STEM.
             </p>
           </ScrollReveal>
@@ -158,12 +158,12 @@ const About: React.FC = () => {
         </PhotoGallery>
 
         <ScrollReveal id="objectives" className="bg-white dark:bg-slate-800 p-5 rounded-[60px] border-2 border-brandPink/10 shadow-xl max-w-5xl mx-auto">
-          <h2 className="text-3xl font-extrabold text-brandGreen mb-10 uppercase tracking-tighter text-center">Our Objectives</h2>
+          <h2 className="text-3xl font-bold text-brandInk mb-10 tracking-tight text-center">Our Objectives</h2>
           <div className="grid md:[grid-template-columns:repeat(auto-fit,minmax(360px,500px))] md:justify-center gap-6">
             {objectives.map((obj, i) => (
               <div key={i} className="flex items-start space-x-4 bg-gray-50 dark:bg-slate-700 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
                 <CheckCircle2 color="#82246d" size={24} className="mt-1 flex-shrink-0" />
-                <p className="text-brandSlate font-semibold text-sm leading-relaxed">{obj}</p>
+                <p className="text-brandSlate text-base leading-relaxed">{obj}</p>
               </div>
             ))}
           </div>
@@ -174,7 +174,7 @@ const About: React.FC = () => {
         <div className="container mx-auto px-6">
           <ScrollReveal className="text-center mb-20">
             <Users color="#82246d" size={48} className="mx-auto mb-6" />
-            <h2 className="text-3xl font-extrabold text-brandGreen uppercase tracking-tighter">Bureau</h2>
+            <h2 className="text-3xl font-bold text-brandInk tracking-tight">Bureau</h2>
             <p className="text-brandSlate font-bold mt-2 uppercase tracking-widest text-xs italic">Executive Committee</p>
           </ScrollReveal>
           
@@ -223,7 +223,7 @@ const About: React.FC = () => {
                           <h3 className="text-lg font-extrabold text-gray-900 dark:text-slate-100 leading-tight">{leader.name}</h3>
                         )}
                         <div className="h-0.5 w-12 bg-brandPink mx-auto my-4 opacity-30 group-hover:w-24 transition-all"></div>
-                        <p className="text-brandPink font-bold text-[10px] uppercase tracking-[0.2em] px-4 leading-tight">{leader.position}</p>
+                        <p className="text-brandPink font-bold text-xs uppercase tracking-wide px-4 leading-tight">{leader.position}</p>
                       </ScrollReveal>
                     );
                   })}

@@ -47,7 +47,7 @@ const PostCard: React.FC<{ post: Post }> = ({ post }) => (
     )}
     <div className="p-8">
       <p className="text-brandPink text-xs font-extrabold uppercase tracking-widest mb-3">{formatDate(post.published_at)}</p>
-      <h3 className="text-xl font-extrabold text-brandGreen mb-3 uppercase tracking-tight leading-tight">{post.title}</h3>
+      <h3 className="text-xl font-bold text-brandInk mb-3 tracking-tight leading-tight">{post.title}</h3>
       <p className="text-brandSlate text-sm font-medium leading-relaxed mb-6">{excerpt(post.body)}</p>
       <span className="inline-flex items-center gap-2 text-brandPink font-extrabold text-sm uppercase tracking-widest">
         Read more <ArrowRight size={16} />

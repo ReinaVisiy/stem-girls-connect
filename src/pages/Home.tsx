@@ -89,7 +89,7 @@ const Home: React.FC = () => {
       </section>
 
       {latestProgram && <section id="latest-program" className="container mx-auto scroll-mt-24 px-6 py-12 md:py-16" aria-labelledby="latest-program-heading">
-        <h2 id="latest-program-heading" className="mb-8 text-center text-3xl font-extrabold tracking-tight text-brandGreen dark:text-emerald-400">Latest Program</h2>
+        <h2 id="latest-program-heading" className="mb-8 text-center text-3xl font-bold tracking-tight text-brandInk dark:text-emerald-400">Latest Program</h2>
         <div className="mx-auto max-w-[380px]"><ProgramCard program={latestProgram} /></div>
       </section>}
 
@@ -97,7 +97,7 @@ const Home: React.FC = () => {
         <section id="impact-stats" className="py-24 bg-white dark:bg-slate-800">
           <div className="container mx-auto px-6">
             <ScrollReveal className="text-center mb-16">
-              <h2 className="text-2xl font-extrabold text-brandGreen uppercase tracking-widest">Our Impact So Far</h2>
+              <h2 className="text-2xl font-bold text-brandInk">Our Impact So Far</h2>
             </ScrollReveal>
             <div className="grid md:[grid-template-columns:repeat(auto-fit,minmax(220px,260px))] md:justify-center gap-8 max-w-4xl mx-auto text-center mb-12">
               {stats.map((stat, i) => (
@@ -122,7 +122,7 @@ const Home: React.FC = () => {
         <section id="whats-new" className="py-20 bg-[#486e7c]/5 dark:bg-white/5 border-y border-gray-100 dark:border-slate-700">
           <div className="container mx-auto px-6">
             <ScrollReveal className="text-center mb-12">
-              <h2 className="text-2xl font-extrabold text-brandGreen uppercase tracking-widest">What's New</h2>
+              <h2 className="text-2xl font-bold text-brandInk">What's New</h2>
             </ScrollReveal>
             <div className="max-w-md mx-auto mb-10">
               <PostCard post={latestPost} />
@@ -139,7 +139,7 @@ const Home: React.FC = () => {
       <section id="partners" className="py-14 bg-white dark:bg-slate-800 border-t border-gray-100 dark:border-slate-700">
         <div className="container mx-auto px-6">
           <ScrollReveal className="text-center mb-8">
-            <h2 className="text-2xl font-extrabold text-brandGreen uppercase tracking-widest mb-2">Our Partners</h2>
+            <h2 className="text-2xl font-bold text-brandInk mb-2">Our Partners</h2>
             <p className="text-brandSlate text-sm font-medium">Organizations we work alongside to expand our reach.</p>
           </ScrollReveal>
           <Partners />

@@ -96,7 +96,7 @@ const MediaEmbed: React.FC<{ url: string; title: string }> = ({ url, title }) =>
     >
       <PlayCircle size={32} className="text-brandPink shrink-0" />
       <div className="flex-grow min-w-0">
-        <p className="font-extrabold text-brandGreen truncate">{title}</p>
+        <p className="font-bold text-brandInk truncate">{title}</p>
         <p className="text-brandSlate text-xs font-medium truncate">{detected.url}</p>
       </div>
       <ExternalLink size={18} className="text-brandSlate shrink-0" />

@@ -7,7 +7,7 @@ import { CURRENT_STATUSES, type ProgramSummary } from '../../lib/programs';
 const Group: React.FC<{ id: string; heading: string; programs: ProgramSummary[] }> = ({ id, heading, programs }) => (
   <section id={id} aria-labelledby={`${id}-heading`} className="mb-20 scroll-mt-24 last:mb-0">
     <ScrollReveal className="text-center mb-12">
-      <h2 id={`${id}-heading`} className="text-3xl font-extrabold text-[#1d7448] dark:text-emerald-400 uppercase tracking-tighter">{heading}</h2>
+      <h2 id={`${id}-heading`} className="text-3xl font-bold text-brandInk tracking-tight">{heading}</h2>
     </ScrollReveal>
     <div className="grid md:[grid-template-columns:repeat(auto-fit,minmax(300px,380px))] md:justify-center gap-8">
       {programs.map((program, i) => (

@@ -14,7 +14,7 @@ import Seo from '../components/Seo';
 const NotFound: React.FC = () => (
   <div className="container mx-auto px-6 py-24 text-center max-w-2xl">
     <Seo title="Page Not Found | STEM Girls Connect" description="The page you were looking for could not be found." path="/404" />
-    <h1 className="text-3xl font-extrabold text-brandGreen uppercase mb-4">Page Not Found</h1>
+    <h1 className="text-3xl font-bold text-brandInk mb-4">Page Not Found</h1>
     <p className="text-brandSlate font-medium mb-8">
       The page you were looking for doesn't exist, or may have moved.
     </p>

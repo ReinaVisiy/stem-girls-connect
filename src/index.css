@@ -6,6 +6,7 @@
   --color-brandGreen: #1d7448;
   --color-brandPink: #82246d;
   --color-brandSlate: #3b5d6b;
+  --color-brandInk: #1f2f38;
   --color-neutralWhite: #FFFFFF;
   --color-footerGray: #E2E8F0;
 }
@@ -19,6 +20,8 @@
  * buttons with white text) are untouched.
  */
 .dark .text-brandSlate { color: #cbd5e1; }
+.dark .text-brandInk { color: #f1f5f9; }
+.dark .prose-headings\:text-brandInk :is(h1, h2, h3, h4) { color: #f1f5f9; }
 .dark .text-brandPink { color: #f9a8d4; }
 .dark .text-brandGreen { color: #34d399; }
 .dark .hover\:text-brandPink:hover { color: #f9a8d4; }

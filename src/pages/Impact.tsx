@@ -40,7 +40,7 @@ const Impact: React.FC = () => {
 
       <section id="by-the-numbers" className="container mx-auto px-6 py-20">
         <ScrollReveal className="text-center mb-16">
-          <h2 className="text-3xl font-extrabold text-brandGreen uppercase tracking-tighter">By the Numbers</h2>
+          <h2 className="text-3xl font-bold text-brandInk tracking-tight">By the Numbers</h2>
         </ScrollReveal>
 
         {statsLoading && (
@@ -62,7 +62,7 @@ const Impact: React.FC = () => {
                 <p className="text-5xl font-extrabold text-brandPink mb-3 tabular-nums">
                   <CountUp value={stat.value} />
                 </p>
-                <p className="text-brandGreen font-extrabold uppercase tracking-widest text-sm mb-2">{stat.label}</p>
+                <p className="text-brandInk font-bold text-sm mb-2">{stat.label}</p>
                 {stat.sub_stat && (
                   <p className="text-brandSlate text-xs font-bold uppercase tracking-widest">{stat.sub_stat}</p>
                 )}
@@ -76,7 +76,7 @@ const Impact: React.FC = () => {
         <div className="container mx-auto px-6">
           <ScrollReveal className="text-center mb-16">
             <FileText color="#82246d" size={40} className="mx-auto mb-4" />
-            <h2 className="text-3xl font-extrabold text-brandGreen uppercase tracking-tighter">Reports & Records</h2>
+            <h2 className="text-3xl font-bold text-brandInk tracking-tight">Reports & Records</h2>
             <p className="text-brandSlate font-bold mt-2 uppercase tracking-widest text-xs italic">Impact Archive of Completed Activities</p>
           </ScrollReveal>
 
@@ -100,7 +100,7 @@ const Impact: React.FC = () => {
                   delay={i * 100}
                   className="bg-[#486e7c]/5 dark:bg-white/5 p-8 rounded-[40px] border border-gray-100 dark:border-slate-700 flex flex-col hover:shadow-xl transition-all"
                 >
-                  <h3 className="text-lg font-extrabold text-brandGreen mb-2 uppercase tracking-tight">{report.title}</h3>
+                  <h3 className="text-lg font-bold text-brandInk mb-2 tracking-tight">{report.title}</h3>
                   {(report.start_date || report.end_date) && (
                     <p className="text-brandPink text-xs font-extrabold uppercase tracking-widest mb-3">
                       {formatReportDate(report.start_date)}

@@ -35,7 +35,7 @@ const Donate: React.FC = () => {
         <div className="relative z-10 container mx-auto px-6 py-20">
           <ScrollReveal>
             <div className="max-w-2xl">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-brandGreen mb-4 uppercase tracking-tighter drop-shadow-lg">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-brandInk mb-4 tracking-tight ">
                 Support Us
               </h1>
               <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-6 uppercase tracking-tight italic drop-shadow-lg">
@@ -51,7 +51,7 @@ const Donate: React.FC = () => {
 
       <section id="donate" className="container mx-auto px-6 pt-24 pb-24">
         <ScrollReveal className="max-w-xl mx-auto bg-white dark:bg-slate-800 p-12 rounded-[50px] shadow-2xl border-2 border-brandPink/10 flex flex-col items-center text-center hover:border-brandPink transition-all duration-300">
-          <h3 className="text-2xl font-extrabold text-brandGreen mb-6 uppercase tracking-tight">Donate via Mobile Money or Orange Money</h3>
+          <h3 className="text-2xl font-bold text-brandInk mb-6 tracking-tight">Donate via Mobile Money or Orange Money</h3>
           <p className="text-brandSlate text-sm font-bold mb-10 leading-relaxed">
             Your donation is processed securely through Fapshi. Pay by MTN Mobile Money or Orange Money.
           </p>

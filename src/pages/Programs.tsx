@@ -66,7 +66,7 @@ const Programs: React.FC = () => {
 
       <section id="programs-overview" className="container mx-auto px-6 py-20">
         <ScrollReveal id="programs-intro" className="max-w-4xl mx-auto text-center mb-16">
-          <p className="text-xl md:text-2xl text-brandSlate font-bold leading-relaxed text-justify">
+          <p className="text-xl md:text-2xl text-brandSlate font-medium leading-relaxed text-justify">
             We create opportunities for girls and young women to learn, grow, connect, and build their futures in STEM through training, mentorship, career support, outreach, and access to opportunities.
           </p>
           <div className="h-1.5 w-24 bg-brandPink mx-auto mt-10 rounded-full"></div>
@@ -84,7 +84,7 @@ const Programs: React.FC = () => {
                 <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
                   <Icon color="#82246d" size={32} />
                 </div>
-                <h3 className="text-2xl font-extrabold text-brandGreen mb-6 uppercase tracking-tight">{pillar.title}</h3>
+                <h3 className="text-2xl font-bold text-brandInk mb-6 tracking-tight">{pillar.title}</h3>
                 <div className="space-y-4">
                   {pillar.points.map((point) => (
                     <div key={point} className="flex items-start space-x-3">

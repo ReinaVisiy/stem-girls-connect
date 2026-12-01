@@ -43,7 +43,7 @@ const BlogPost: React.FC = () => {
   if (error || !post) {
     return (
       <div className="container mx-auto px-6 py-24 text-center max-w-2xl">
-        <h1 className="text-2xl font-extrabold text-brandGreen uppercase mb-4">Post Not Found</h1>
+        <h1 className="text-2xl font-bold text-brandInk mb-4">Post Not Found</h1>
         <p className="text-brandSlate font-medium mb-8">This update may have been moved or unpublished.</p>
         <Link to="/blog" className="inline-flex items-center gap-2 text-brandPink font-extrabold uppercase tracking-widest text-sm hover:underline">
           <ArrowLeft size={16} /> Back to Blog
@@ -139,7 +139,7 @@ const BlogPost: React.FC = () => {
               return (
                 <ScrollReveal
                   key={`text-${i}`}
-                  className="prose prose-lg dark:prose-invert max-w-none text-brandSlate font-medium leading-relaxed prose-headings:text-brandGreen prose-headings:font-extrabold prose-headings:text-lg prose-headings:leading-relaxed prose-a:text-brandPink"
+                  className="prose prose-lg dark:prose-invert max-w-none text-brandSlate font-medium leading-relaxed prose-headings:text-brandInk prose-headings:font-bold prose-headings:text-lg prose-headings:leading-relaxed prose-a:text-brandPink"
                 >
                   <ReactMarkdown>{text}</ReactMarkdown>
                 </ScrollReveal>

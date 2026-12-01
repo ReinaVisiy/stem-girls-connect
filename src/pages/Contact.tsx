@@ -55,7 +55,7 @@ const Contact: React.FC = () => {
             <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
               <MapPin color="#82246d" size={32} />
             </div>
-            <h3 className="text-2xl font-extrabold text-brandGreen mb-4 uppercase tracking-tight">Headquarters</h3>
+            <h3 className="text-2xl font-bold text-brandInk mb-4 tracking-tight">Headquarters</h3>
             <p className="text-brandSlate text-lg font-bold leading-relaxed">
               Foumban, West Region, Cameroon
             </p>
@@ -65,7 +65,7 @@ const Contact: React.FC = () => {
             <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
               <Mail color="#82246d" size={32} />
             </div>
-            <h3 className="text-2xl font-extrabold text-brandGreen mb-4 uppercase tracking-tight">Email Us</h3>
+            <h3 className="text-2xl font-bold text-brandInk mb-4 tracking-tight">Email Us</h3>
             <p className="text-brandSlate font-extrabold">{organization.contact.email}</p>
           </ScrollReveal>
 
@@ -73,7 +73,7 @@ const Contact: React.FC = () => {
             <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
               <MessageSquare color="#82246d" size={32} />
             </div>
-            <h3 className="text-2xl font-extrabold text-brandGreen mb-4 uppercase tracking-tight">Socials</h3>
+            <h3 className="text-2xl font-bold text-brandInk mb-4 tracking-tight">Socials</h3>
             <p className="text-brandSlate mb-8 text-sm font-bold">Follow along for updates, photos, and opportunities.</p>
             <div className="flex flex-wrap justify-center gap-4 mt-auto">
               <a href={organization.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="STEM Girls Connect on Facebook (opens in a new tab)" className="p-4 bg-gray-50 dark:bg-slate-700 rounded-2xl hover:bg-brandPink hover:text-white transition-all text-brandPink shadow-sm">
@@ -99,7 +99,7 @@ const Contact: React.FC = () => {
 
       <section id="contact-form" className="container mx-auto px-6 mb-20">
         <ScrollReveal className="max-w-2xl mx-auto bg-white dark:bg-slate-800 p-10 md:p-14 rounded-[50px] shadow-2xl border border-gray-100 dark:border-slate-700">
-          <h2 className="text-2xl font-extrabold text-brandGreen mb-8 uppercase tracking-tight text-center">Send Us a Message</h2>
+          <h2 className="text-2xl font-bold text-brandInk mb-8 tracking-tight text-center">Send Us a Message</h2>
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label htmlFor="name" className="sr-only">Name</label>
