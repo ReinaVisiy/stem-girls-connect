@@ -2,23 +2,10 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getSupabaseClient } from './_lib/supabase.js';
 import { organization } from '../src/config/organization.js';
 import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES } from '../src/lib/programTemplates.js';
+import { GIRLHOOD_SUBPATHS } from '../shared/girlhoodRoutes.js';
 
-interface StaticPage {
-  path: string;
-  changefreq: string;
-  priority: string;
-}
-
-const STATIC_PAGES: StaticPage[] = [
-  { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/about', changefreq: 'monthly', priority: '0.8' },
-  { path: '/programs', changefreq: 'weekly', priority: '0.8' },
-  { path: '/impact', changefreq: 'monthly', priority: '0.8' },
-  { path: '/blog', changefreq: 'weekly', priority: '0.7' },
-  { path: '/join', changefreq: 'monthly', priority: '0.7' },
-  { path: '/contact', changefreq: 'monthly', priority: '0.6' },
-  { path: '/donate', changefreq: 'monthly', priority: '0.7' },
-];
+const STATIC_PAGES = ['/', '/about', '/programs', '/impact', '/blog', '/join', '/contact', '/donate'];
+const BATCH_SIZE = 500;
 
 function escapeXml(value: string) {
   return value
@@ -29,15 +16,26 @@ function escapeXml(value: string) {
     .replace(/'/g, '&apos;');
 }
 
-function urlEntry(loc: string, changefreq: string, priority: string, lastmod?: string) {
-  const lastmodTag = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
-  return `  <url>\n    <loc>${escapeXml(loc)}</loc>${lastmodTag}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+function urlEntry(loc: string, lastmod?: string) {
+  const date = lastmod?.slice(0, 10);
+  const lastmodTag = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? `\n    <lastmod>${date}</lastmod>` : '';
+  return `  <url>\n    <loc>${escapeXml(loc)}</loc>${lastmodTag}\n  </url>`;
+}
+
+async function fetchAll<T>(fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
+  const rows: T[] = [];
+  for (let offset = 0; ; offset += BATCH_SIZE) {
+    const { data, error } = await fetchPage(offset, offset + BATCH_SIZE - 1);
+    if (error || !data) throw new Error('Sitemap data is unavailable');
+    rows.push(...data);
+    if (data.length < BATCH_SIZE) return rows;
+  }
 }
 
 /**
  * Serves /sitemap.xml (see the rewrite in vercel.json). Static pages are
- * listed here directly; blog posts are pulled live from Supabase on every
- * request, so a newly published post appears without needing a redeploy.
+ * listed here directly. Published content is fetched from Supabase, so
+ * posts, programs and cohorts are added without a redeploy.
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
@@ -46,51 +44,44 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const siteUrl = organization.website.replace(/\/$/, '');
 
-  // No lastmod for static pages: we don't track real per-page modification
-  // dates, and stamping today's date on every request just tells crawlers
-  // "this changed today" even when it didn't, which erodes trust in the
-  // signal. Blog posts DO have a real date (published_at), so those keep it.
-  const entries = STATIC_PAGES.map((p) => urlEntry(`${siteUrl}${p.path}`, p.changefreq, p.priority));
+  const entries = STATIC_PAGES.map((path) => urlEntry(`${siteUrl}${path}`));
 
   try {
     const supabase = getSupabaseClient();
-    const { data: posts, error } = await supabase
-      .from('posts')
-      .select('slug, published_at')
-      .eq('published', true);
-
-    if (!error && posts) {
-      for (const post of posts) {
-        const lastmod = post.published_at ? post.published_at.slice(0, 10) : undefined;
-        entries.push(urlEntry(`${siteUrl}/blog/${post.slug}`, 'monthly', '0.6', lastmod));
-      }
+    const [posts, programs] = await Promise.all([
+      fetchAll((from, to) => supabase.from('posts').select('slug, published_at')
+        .eq('published', true).order('id').range(from, to)),
+      fetchAll((from, to) => supabase.from('programs').select('id, slug, page_template, updated_at')
+        .eq('published', true).in('page_template', [...SUPPORTED_PAGE_TEMPLATES]).order('id').range(from, to)),
+    ]);
+    for (const post of posts) {
+      entries.push(urlEntry(`${siteUrl}/blog/${encodeURIComponent(post.slug)}`, post.published_at));
     }
-
-    const { data: programs, error: programsError } = await supabase
-      .from('programs')
-      .select('id, slug, page_template')
-      .eq('published', true)
-      .in('page_template', [...SUPPORTED_PAGE_TEMPLATES]);
-
-    if (!programsError && programs) {
-      for (const program of programs) {
-        entries.push(urlEntry(`${siteUrl}/programs/${program.slug}`, 'monthly', '0.7'));
-        if (program.page_template === HVI_STEM_TEMPLATE) {
-          const { data: cohorts } = await supabase.from('program_cohorts').select('slug').eq('program_id', program.id).eq('published', true);
-          for (const cohort of cohorts ?? []) {
-            entries.push(urlEntry(`${siteUrl}/programs/${program.slug}/cohorts/${cohort.slug}`, 'monthly', '0.6'));
-          }
+    for (const program of programs) {
+      const base = `${siteUrl}/programs/${encodeURIComponent(program.slug)}`;
+      entries.push(urlEntry(base, program.updated_at));
+      if (program.page_template === 'girlhood') {
+        for (const subpath of GIRLHOOD_SUBPATHS) {
+          if (subpath) entries.push(urlEntry(`${base}/${subpath}`));
+        }
+      }
+      if (program.page_template === HVI_STEM_TEMPLATE) {
+        const cohorts = await fetchAll((from, to) => supabase.from('program_cohorts').select('slug')
+          .eq('program_id', program.id).eq('published', true).order('slug').range(from, to));
+        for (const cohort of cohorts) {
+          entries.push(urlEntry(`${base}/cohorts/${encodeURIComponent(cohort.slug)}`));
         }
       }
     }
   } catch {
-    // If Supabase is unreachable, still serve the static pages rather than
-    // failing the whole sitemap.
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Retry-After', '300');
+    return res.status(503).send('Sitemap temporarily unavailable');
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate');
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=300');
   return res.status(200).send(xml);
 }
