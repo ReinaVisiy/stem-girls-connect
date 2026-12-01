@@ -1,17 +1,16 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Check, Image as ImageIcon, Play } from 'lucide-react';
-import PageHeader from '../../components/PageHeader';
+import { ArrowUpRight, Check, Image as ImageIcon, Play } from 'lucide-react';
 import Seo from '../../components/Seo';
-import { hviLink, normalizeHviContent, secureWebUrl, type HviCohort, type HviImage, type HviPerson, type HviPoint, type HviQuote } from '../../../shared/hviStem';
+import { hviLink, normalizeHviContent, secureWebUrl, type HviCohort, type HviImage, type HviPerson, type HviPoint } from '../../../shared/hviStem';
 import type { ProgramDetail } from '../../lib/programs';
+import { HviBand as Band, HviHero, HviSectionTitle as SectionTitle, hviBody, hviBorder as border, hviPink, hviSage, hviTitle as title, hviWarm } from './HviLayout';
+import HviVoices from './HviVoices';
 
 const ink = 'text-brandSlate dark:text-slate-300';
-const title = 'font-extrabold tracking-tight text-slate-900 dark:text-slate-100';
 const accent = 'text-brandPink dark:text-pink-300';
-const border = 'border-slate-200 dark:border-slate-700';
 const storyClass = `inline-flex min-h-11 items-center gap-1 font-bold underline underline-offset-4 ${accent}`;
-const card = `rounded-2xl border ${border} bg-white p-4 dark:bg-slate-800 md:p-6`;
+const card = `rounded-xl border ${border} bg-white p-5 dark:bg-slate-800 md:p-7`;
 
 export function hviYouTubeId(value?: string): string | null {
   const url = secureWebUrl(value);
@@ -41,59 +40,27 @@ function Picture({ image, label, preview, crop = false }: { image?: HviImage; la
   </figure>;
 }
 
-function Band({ id, className = '', children }: { id?: string; className?: string; children: ReactNode }) {
-  return <section id={id} className={`scroll-mt-24 border-b ${border} py-8 md:py-12 ${className}`}><div className="mx-auto max-w-6xl px-6">{children}</div></section>;
-}
-
-function SectionTitle({ label, heading, description }: { label?: string; heading: string; description?: string }) {
-  return <>
-    {label && <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brandGreen dark:text-emerald-400">{label}</p>}
-    <h2 className={`text-2xl md:text-4xl ${title}`}>{heading}</h2>
-    {description && <p className={`mt-3 max-w-3xl leading-relaxed ${ink}`}>{description}</p>}
-  </>;
-}
-
 function Checklist({ items }: { items: HviPoint[] }) {
-  return <ul className="mt-3 space-y-2">
+  return <ul className="mt-4 space-y-3">
     {items.map((item, i) => <li key={i} className="flex gap-2">
       <Check size={16} className="mt-1 shrink-0 text-brandGreen dark:text-emerald-400" aria-hidden="true" />
-      <div><strong className={title}>{item.title}</strong><p className={`mt-1 text-sm ${ink}`}>{item.text}</p></div>
+      <div><strong className={title}>{item.title}</strong><p className={`mt-1 ${hviBody}`}>{item.text}</p></div>
     </li>)}
   </ul>;
 }
 
 function Roster({ heading, description, people, children }: { heading: string; description: string; people: HviPerson[]; children?: ReactNode }) {
   if (!people.length && !description && !children) return null;
-  return <Band className="bg-brandGreen/5 dark:bg-slate-800/60">
+  return <Band className={hviSage}>
     <SectionTitle heading={heading} description={description} />
-    <ul className="mt-4 grid grid-cols-2 gap-x-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-      {people.map((person, i) => <li key={i} className={`flex min-h-12 min-w-0 items-center gap-2 border-t py-2 text-sm ${border}`}>
+    <ul className="mt-6 grid gap-x-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-7">
+      {people.map((person, i) => <li key={i} className={`flex min-h-12 min-w-0 items-center gap-3 border-t py-3 text-base ${border}`}>
         {person.portrait && <img src={person.portrait.url} alt={person.portrait.alt} loading="lazy" className="size-10 shrink-0 rounded-full object-cover" />}
         <div className="min-w-0 break-words"><strong className={title}>{person.name}</strong>{person.role && <p className={ink}>{person.role}</p>}</div>
       </li>)}
     </ul>
     {children}
   </Band>;
-}
-
-function Voices({ quotes }: { quotes: HviQuote[] }) {
-  const [index, setIndex] = useState(0);
-  if (!quotes.length) return null;
-  const current = index % quotes.length;
-  const quote = quotes[current];
-  const move = (step: number) => setIndex((current + step + quotes.length) % quotes.length);
-  const button = `min-h-11 rounded-lg border ${border} bg-white px-3 text-sm font-bold ${accent} dark:bg-slate-800`;
-  return <div className="mt-4 max-w-3xl">
-    <figure aria-live="polite" className="rounded-r-xl border-l-4 border-brandPink bg-white px-5 py-4 dark:bg-slate-800">
-      <blockquote className="whitespace-pre-line break-words text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-100">“{quote.text}”</blockquote>
-      <figcaption className={`mt-3 font-bold ${accent}`}>{quote.permission === 'anonymous' ? 'Anonymous participant' : quote.attribution}</figcaption>
-    </figure>
-    {quotes.length > 1 && <div className="mt-3 flex items-center gap-3">
-      <button type="button" className={button} onClick={() => move(-1)}>← Previous</button>
-      <span className={`text-sm ${ink}`}>{current + 1} of {quotes.length}</span>
-      <button type="button" className={button} onClick={() => move(1)}>Next →</button>
-    </div>}
-  </div>;
 }
 
 function ReflectionVideo({ id, heading, poster, transcript }: { id: string; heading: string; poster?: HviImage; transcript: string }) {
@@ -119,53 +86,58 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
   const c = normalizeHviContent(cohort.content);
   const video = c.captions ? hviYouTubeId(c.video) : null;
   const media = [c.awardArt, ...c.graduation].filter((item): item is HviImage => !!item);
-  const story = (c.mentorStory || c.mentorLink) && <aside className="rounded-lg border-l-2 border-brandGreen/40 bg-brandGreen/5 p-3 dark:bg-slate-800">
-    <p className={ink}>{c.mentorStory}</p><StoryLink href={c.mentorLink}>Read Audrey’s story</StoryLink>
+  const story = (c.mentorStory || c.mentorLink) && <aside className={`rounded-lg border-l-2 border-brandGreen/40 p-4 ${hviSage}`}>
+    <p className={hviBody}>{c.mentorStory}</p><StoryLink href={c.mentorLink}>Read Audrey’s story</StoryLink>
   </aside>;
   const storyIndex = Number(c.mentorStoryItem) - 1;
   const sections = [
+    ['voices', 'Participant voices', c.quotes.length > 0 || !!video],
     ['learning', 'Learning and projects', true],
     ['mentorship', 'Mentorship', true],
     ['awards', 'Awards', c.awards.length > 0 || media.length > 0 || preview],
-    ['voices', 'Participant voices', c.quotes.length > 0 || !!video],
   ] as const;
 
   return <article className="bg-white dark:bg-slate-900">
     {!preview && <Seo title={`${cohort.title} | STEM Girls Connect`} description={c.subtitle || cohort.summary} path={`/programs/${program.slug}/cohorts/${cohort.slug}`} />}
-    {!preview && <div className="mx-auto max-w-6xl px-6"><Link to={`/programs/${program.slug}`} className={storyClass}><ArrowLeft size={16} aria-hidden="true" /> HVI-STEM programme</Link></div>}
-    <PageHeader title={cohort.title} subtitle={c.subtitle} />
-    <nav aria-label="Cohort sections" className={`border-b ${border} bg-slate-50 dark:bg-slate-800`}>
-      <div className="mx-auto flex max-w-6xl flex-wrap gap-x-5 px-6">
+    <HviHero title={cohort.title} subtitle={c.subtitle} kicker={`Her Vision to Impact STEM · ${cohort.year}`}
+      back={preview ? undefined : {path:`/programs/${program.slug}`,label:'HVI-STEM programme'}} />
+    <nav aria-label="Cohort sections" className={`border-b ${border} ${hviWarm}`}>
+      <div className="mx-auto flex max-w-[1192px] flex-wrap gap-x-5 px-5 md:px-9">
         {sections.filter(([, , show]) => show).map(([id, label]) => <Link key={id} to={`#${id}`} className={`inline-flex min-h-10 items-center text-sm font-semibold hover:underline ${accent}`}>{label}</Link>)}
       </div>
     </nav>
     <Band><SectionTitle heading={c.introTitle} description={cohort.summary} /></Band>
-    <Band id="learning" className="bg-slate-50 dark:bg-slate-900">
+    {sections[0][2] && <Band id="voices" className={hviPink}>
+      <SectionTitle heading={c.voicesTitle} />
+      <HviVoices key={cohort.slug} quotes={c.quotes} />
+      {video && <ReflectionVideo key={video} id={video} heading={c.videoTitle || 'Watch cohort reflections'} poster={c.videoPoster} transcript={c.transcript} />}
+    </Band>}
+    <Band id="learning" className={hviWarm}>
       <SectionTitle label="Phase 1" heading={c.phaseOneTitle} description={c.phaseOneIntro} />
-      {(c.academyIntro || c.projectBrief || c.projectRequirements.length > 0) && <div className="mt-5 grid items-start gap-4 md:grid-cols-2">
-        <div className={card}><h3 className={`mb-2 text-xl ${title}`}>{c.academyTitle}</h3><p className={ink}>{c.academyIntro}</p></div>
-        <div className={card}><h3 className={`mb-2 text-xl ${title}`}>{c.projectBriefTitle}</h3><p className={ink}>{c.projectBrief}</p><Checklist items={c.projectRequirements} /></div>
+      {(c.academyIntro || c.projectBrief || c.projectRequirements.length > 0) && <div className="mt-6 grid items-start gap-5 md:grid-cols-2">
+        <div className={`rounded-xl border p-5 md:p-7 ${border} ${hviSage}`}><h3 className={`mb-3 text-xl ${title}`}>{c.academyTitle}</h3><p className={hviBody}>{c.academyIntro}</p></div>
+        <div className={card}><h3 className={`mb-3 text-xl ${title}`}>{c.projectBriefTitle}</h3><p className={hviBody}>{c.projectBrief}</p><Checklist items={c.projectRequirements} /></div>
       </div>}
-      {c.academyScheduleTitle && <div className="mt-6">
-        <h3 className={`text-xl ${title}`}>{c.academyScheduleTitle}</h3>
-        <p className={`mt-2 ${ink}`}>{c.academySchedule}</p>
+      {c.academyScheduleTitle && <div className="mt-8">
+        <h3 className={`text-2xl ${title}`}>{c.academyScheduleTitle}</h3>
+        <p className={`mt-3 ${hviBody}`}>{c.academySchedule}</p>
       </div>}
-      {(c.firstSummary || c.laterSummary || c.firstLink || c.laterLink) && <div className="mt-4 grid gap-4 md:grid-cols-2">
+      {(c.firstSummary || c.laterSummary || c.firstLink || c.laterLink) && <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-8">
         {[[c.firstTitle,c.firstSummary,c.firstLink,c.firstLinkLabel],[c.laterTitle,c.laterSummary,c.laterLink,c.laterLinkLabel]].map(([heading, summary, url, label], i) => (
-          <div key={i} className={`border-t pt-3 ${border}`}>
-            <h4 className={`mb-2 text-lg ${title}`}>{heading}</h4><p className={ink}>{summary}</p>
+          <div key={i} className="border-t-2 border-brandGreen/30 pt-4">
+            <h4 className={`mb-2 text-xl ${title}`}>{heading}</h4><p className={hviBody}>{summary}</p>
             <StoryLink href={url}>{label || 'Read about these sessions'}</StoryLink>
           </div>
         ))}
       </div>}
-      {c.projects.length > 0 && <div className="mt-5">
-        <h3 className={`text-xl ${title}`}>{c.projectsTitle}</h3>
-        {c.projectTeamIntro && <p className={`mt-2 max-w-3xl ${ink}`}>{c.projectTeamIntro}</p>}
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {c.projects.length > 0 && <div className="mt-8">
+        <h3 className={`text-2xl ${title}`}>{c.projectsTitle}</h3>
+        {c.projectTeamIntro && <p className={`mt-3 max-w-[68ch] ${hviBody}`}>{c.projectTeamIntro}</p>}
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {c.projects.map((project, i) => <div key={i} className={card}>
-            <h4 className={`mb-2 ${title}`}>{project.title}</h4>
-            {project.problem && <p className={`mb-2 text-sm ${ink}`}><strong>Problem.</strong> {project.problem}</p>}
-            <p className={`text-sm ${ink}`}><strong>Proposal.</strong> {project.response}</p>
+            <h4 className={`mb-3 text-lg ${title}`}>{project.title}</h4>
+            {project.problem && <p className={`mb-2 ${hviBody}`}><strong>Problem.</strong> {project.problem}</p>}
+            <p className={hviBody}><strong>Proposal.</strong> {project.response}</p>
           </div>)}
         </div>
       </div>}
@@ -175,24 +147,24 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
     </Roster>
     <Band id="mentorship">
       <SectionTitle label="Phase 2" heading={c.phaseTwoTitle} description={c.phaseTwo} />
-      {c.mentorTasksIntro && <p className={`mt-4 font-semibold ${ink}`}>{c.mentorTasksIntro}</p>}
-      <ul className="mt-4 grid gap-x-6 md:grid-cols-2">
-        {c.mentorTasks.map((task, i) => <li key={i} className={`flex min-w-0 gap-2 border-t py-3 ${border} ${i === storyIndex && story ? 'md:col-span-2' : ''}`}>
+      {c.mentorTasksIntro && <p className={`mt-5 font-semibold ${hviBody}`}>{c.mentorTasksIntro}</p>}
+      <ul className="mt-5 grid gap-x-9 md:grid-cols-2">
+        {c.mentorTasks.map((task, i) => <li key={i} className={`flex min-w-0 gap-3 border-t py-5 ${border} ${i === storyIndex && story ? 'md:col-span-2' : ''}`}>
           <Check size={17} className="mt-1 shrink-0 text-brandGreen dark:text-emerald-400" aria-hidden="true" />
           <div className={`min-w-0 flex-1 ${i === storyIndex && story ? 'grid items-start gap-3 md:grid-cols-2 md:gap-6' : ''}`}>
-            <div><strong className={title}>{task.title}</strong><p className={`mt-1 ${ink}`}>{task.text}</p></div>{i === storyIndex && story}
+            <div><strong className={`text-lg ${title}`}>{task.title}</strong><p className={`mt-2 ${hviBody}`}>{task.text}</p></div>{i === storyIndex && story}
           </div>
         </li>)}
       </ul>
       {(storyIndex < 0 || storyIndex >= c.mentorTasks.length) && story}
     </Band>
     <Roster heading={c.mentorsTitle} description={c.mentorsThanks} people={c.mentors} />
-    {sections[2][2] && <Band id="awards">
+    {sections[3][2] && <Band id="awards">
       <SectionTitle heading={c.awardsTitle} description={c.awardsIntro} />
-      <ul className="mt-4">
-        {c.awards.map((award, i) => <li key={i} className={`grid items-center gap-3 border-t py-3 ${border} ${award.image || preview ? 'sm:grid-cols-[minmax(0,1fr)_minmax(120px,220px)]' : ''}`}>
-          <div><h3 className={`text-lg ${title}`}>{award.title}</h3><p className={`mt-1 ${ink}`}>{award.reason}</p>
-            <p className={`mt-2 text-sm ${ink}`}>Recipient <strong className={accent}>{award.recipient}</strong></p>
+      <ul className="mt-6">
+        {c.awards.map((award, i) => <li key={i} className={`grid items-center gap-4 border-t py-5 ${border} ${award.image || preview ? 'sm:grid-cols-[minmax(0,1fr)_minmax(120px,220px)]' : ''}`}>
+          <div><h3 className={`text-xl ${title}`}>{award.title}</h3><p className={`mt-2 max-w-[68ch] ${hviBody}`}>{award.reason}</p>
+            <p className={`mt-3 text-base ${ink}`}>Recipient <strong className={accent}>{award.recipient}</strong></p>
             {hviYouTubeId(award.video) && <StoryLink href={award.video}>Watch the project video on YouTube</StoryLink>}
           </div><Picture image={award.image} label="Recipient photo" preview={preview} crop />
         </li>)}
@@ -203,11 +175,6 @@ export default function HviCohortPage({ program, cohort, preview = false }: { pr
         {preview && !c.awardArt && <Picture label="Awards artwork" preview />}
         {preview && !c.graduation.length && <Picture label="Graduation photos" preview />}
       </div>}
-    </Band>}
-    {sections[3][2] && <Band id="voices" className="bg-brandPink/5 dark:bg-slate-800/60">
-      <SectionTitle heading={c.voicesTitle} />
-      <Voices key={cohort.slug} quotes={c.quotes} />
-      {video && <ReflectionVideo key={video} id={video} heading={c.videoTitle || 'Watch cohort reflections'} poster={c.videoPoster} transcript={c.transcript} />}
     </Band>}
     {(c.report || c.links.length > 0) && <Band className="bg-slate-50 dark:bg-slate-800">
       <div className="flex flex-wrap gap-x-6"><StoryLink href={c.report}>{c.reportLabel}</StoryLink>{c.links.map((item, i) => <StoryLink key={i} href={item.url}>{item.label}</StoryLink>)}</div>
