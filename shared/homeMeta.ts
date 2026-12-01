@@ -1,3 +1,3 @@
 export const HOME_TITLE = 'STEM Girls Connect';
-export const HOME_DESCRIPTION = 'STEM Girls Connect is a nonprofit in Cameroon offering STEM mentorship, training and career guidance and helping girls and young women find scholarships.';
-export const HOME_INTRO = 'STEM Girls Connect helps girls and young women in Cameroon build practical STEM skills, connect with mentors, and find scholarships and career opportunities.';
+export const HOME_DESCRIPTION = 'STEM Girls Connect is a nonprofit training and mentoring girls and young women in science, technology, engineering, and mathematics through workshops, mentorship, and advocacy.';
+export const HOME_INTRO = 'Build practical skills, connect with mentors, discover scholarships and opportunities, and grow alongside a community of girls and young women building their futures in STEM.';
