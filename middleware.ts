@@ -1,8 +1,10 @@
-import { isGirlhoodSubPath } from './shared/girlhoodRoutes.js';
+import { GIRLHOOD_SUBPATHS, isGirlhoodSubPath } from './shared/girlhoodRoutes.js';
 import { cohortSlugFromPath, HVI_STEM_LINK_LABEL, HVI_STEM_PATH, HVI_STEM_SLUG, isHviStemPost, normalizeHviContent } from './shared/hviStem.js';
 import { HOME_DESCRIPTION, HOME_INTRO, HOME_TITLE } from './shared/homeMeta.js';
 import { GIRLHOOD_DESCRIPTION } from './shared/girlhoodMeta.js';
 import { programmeOverview } from './src/features/hviStem/content.js';
+import { copy as girlhoodCopy } from './src/features/girlhood/config/copy.js';
+import { ui as girlhoodUi } from './src/features/girlhood/config/ui.js';
 import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES } from './src/lib/programTemplates.js';
 
 export const config = {
@@ -32,6 +34,12 @@ const SITE_URL = 'https://stemgirlsconnect.org';
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
 const GIRLHOOD_SHARE_IMAGE = `${SITE_URL}/girlhood-share.png`;
 const DEFAULT_IMAGE_ALT = 'STEM Girls Connect volunteers leading a STEM outreach session with students';
+const GIRLHOOD_PAGE_COPY = {
+  'share-your-voice': [girlhoodCopy.en.addVoice, girlhoodCopy.en.intro],
+  wall: [girlhoodUi.en.wallTitle, girlhoodUi.en.wallIntro],
+  withdraw: [girlhoodUi.en.withdraw, girlhoodUi.en.withdrawalHelp],
+  privacy: [girlhoodUi.en.privacy, girlhoodUi.en.privacyIntro],
+} as const;
 
 const CONTACT_EMAIL = 'info@stemgirlsconnect.org';
 const CONTACT_LOCATION = 'Foumban, West Region, Cameroon';
@@ -86,7 +94,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     body: page(
       h1('Find Your Place in STEM') +
         p(HOME_INTRO) +
-        `<p class="mb-4"><a class="text-brandPink font-extrabold" href="/programs">Explore Our Programs</a> &nbsp;&middot;&nbsp; <a class="text-brandPink font-extrabold" href="/join">Join STEM Girls Connect</a></p>`
+        `<p class="mb-4">${link('/programs', 'Explore Our Programs')} &nbsp;&middot;&nbsp; ${link('/join', 'Join STEM Girls Connect')} &nbsp;&middot;&nbsp; ${link('/blog', 'Blog & News')}</p>`
     ),
   },
   '/about': {
@@ -234,10 +242,17 @@ async function fetchSupabase(path: string, supabaseUrl: string, anonKey: string)
   }
 }
 
+function temporarilyUnavailable(): Response {
+  return new Response('This page is temporarily unavailable. Please try again shortly.', {
+    status: 503,
+    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '120' },
+  });
+}
+
 export default async function middleware(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  const path = url.pathname === '' ? '/' : url.pathname;
-  const canonicalUrl = `${SITE_URL}${path === '/' ? '/' : path.replace(/\/$/, '')}`;
+  const path = url.pathname.replace(/\/$/, '') || '/';
+  const canonicalUrl = `${SITE_URL}${path}`;
 
   // The already-built SPA shell (has real bundled asset hashes) — same
   // file the plain catch-all rewrite in vercel.json would otherwise serve.
@@ -249,6 +264,7 @@ export default async function middleware(request: Request): Promise<Response> {
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const anonKey = process.env.SUPABASE_ANON_KEY;
+  if ((!supabaseUrl || !anonKey) && /^\/(blog|programs)\//.test(path)) return temporarilyUnavailable();
 
   if (supabaseUrl && anonKey) {
     // Append live data to the static shell for routes backed by Supabase,
@@ -365,6 +381,7 @@ export default async function middleware(request: Request): Promise<Response> {
           supabaseUrl,
           anonKey
         );
+        if (!rows) return temporarilyUnavailable();
         const program = rows?.[0];
 
         const isHviProgram = program?.page_template === HVI_STEM_TEMPLATE;
@@ -378,6 +395,7 @@ export default async function middleware(request: Request): Promise<Response> {
             supabaseUrl,
             anonKey
           );
+          if (!cohorts) return temporarilyUnavailable();
           const cohort = cohorts?.[0];
           if (cohort) {
             const title = String(cohort.title);
@@ -397,16 +415,29 @@ export default async function middleware(request: Request): Promise<Response> {
               ),
             };
           }
-        } else if (program && (rest.length === 0 || (program.page_template === 'girlhood' && isGirlhoodSubPath(rest.join('/'))))) {
+        } else if (program && program.page_template === 'girlhood' && isGirlhoodSubPath(rest.join('/'))) {
+          const subpath = rest.join('/') as typeof GIRLHOOD_SUBPATHS[number];
+          const [title, description] = subpath
+            ? GIRLHOOD_PAGE_COPY[subpath]
+            : [String(program.title), GIRLHOOD_DESCRIPTION.en];
+          const navigation = GIRLHOOD_SUBPATHS.filter((item) => item !== subpath).map((item) =>
+            item ? link(`${programPath}/${item}`, GIRLHOOD_PAGE_COPY[item][0]) : link(programPath, 'Campaign home')
+          );
+          meta = {
+            title: `${title} | ${subpath ? girlhoodCopy.en.title : 'STEM Girls Connect'}`,
+            description,
+            image: GIRLHOOD_SHARE_IMAGE,
+            imageAlt: `${girlhoodCopy.en.title}, 11 October, International Day of the Girl`,
+            body: page(h1(title) + p(description) + ul(navigation)),
+          };
+        } else if (program && rest.length === 0) {
           const title = String(program.title);
-          const description = program.page_template === 'girlhood'
-            ? GIRLHOOD_DESCRIPTION.en
-            : program.short_description
+          const description = program.short_description
             ? String(program.short_description)
             : `Learn about ${title}, a STEM Girls Connect program.`;
+          const overview = typeof program.overview === 'string' ? program.overview.trim() : '';
           let body = h1(title) + p(description);
           if (isHviProgram) {
-            const overview = typeof program.overview === 'string' ? program.overview.trim() : '';
             const cohorts = await fetchSupabase(
               `program_cohorts?program_id=eq.${Number(program.id)}&published=eq.true&select=slug,title&order=display_order.asc`,
               supabaseUrl,
@@ -418,18 +449,12 @@ export default async function middleware(request: Request): Promise<Response> {
                 link(`${programPath}/cohorts/${encodeURIComponent(String(cohort.slug))}`, String(cohort.title))
               ));
             }
-          }
+          } else if (overview) body += overview.split(/\n{2,}/).map(p).join('');
           meta = {
             title: `${title} | STEM Girls Connect`,
             description,
-            // The campaign has its own share card; every other program uses its cover image.
-            image:
-              program.page_template === 'girlhood'
-                ? GIRLHOOD_SHARE_IMAGE
-                : program.cover_image_url
-                  ? String(program.cover_image_url)
-                  : undefined,
-            imageAlt: program.page_template === 'girlhood' ? `${title}, 11 October, International Day of the Girl` : title,
+            image: program.cover_image_url ? String(program.cover_image_url) : undefined,
+            imageAlt: title,
             body: page(body),
           };
         }
@@ -442,6 +467,7 @@ export default async function middleware(request: Request): Promise<Response> {
           supabaseUrl,
           anonKey
         );
+        if (!rows) return temporarilyUnavailable();
         const post = rows?.[0];
 
         if (post) {

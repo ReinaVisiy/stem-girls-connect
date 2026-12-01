@@ -17,6 +17,7 @@ const SHELL = `<!doctype html><html><head><title>T</title>
 let cohorts: Record<string, unknown>[] = [];
 let programs: Record<string, unknown>[] = [];
 let posts: Record<string, unknown>[] = [];
+let failedTable: string | undefined;
 const restCalls: string[] = [];
 
 beforeEach(() => {
@@ -26,11 +27,13 @@ beforeEach(() => {
   programs = [];
   cohorts = [];
   posts = [];
+  failedTable = undefined;
   vi.stubGlobal('fetch', async (input: string | URL) => {
     const u = new URL(String(input));
     if (u.pathname === '/index.html') return new Response(SHELL, { status: 200 });
     if (u.host === 'db.example.co') {
       restCalls.push(u.pathname.replace('/rest/v1/', '') + u.search);
+      if (u.pathname === `/rest/v1/${failedTable}`) return new Response('Unavailable', { status: 503 });
       if (u.pathname.endsWith('/programs')) return new Response(JSON.stringify(programs), { status: 200 });
       if (u.pathname.endsWith('/program_cohorts')) return new Response(JSON.stringify(cohorts), { status: 200 });
       if (u.pathname.endsWith('/posts')) return new Response(JSON.stringify(posts), { status: 200 });
@@ -85,6 +88,13 @@ describe('middleware: /programs/:slug', () => {
     expect(html).not.toContain('Learn about');
   });
 
+  it('serves temporary database errors as 503 instead of saying pages are missing', async () => {
+    failedTable = 'programs';
+    expect((await get('/programs/hvi-stem')).status).toBe(503);
+    failedTable = 'posts';
+    expect((await get('/blog/our-journey')).status).toBe(503);
+  });
+
   it('serves a separate HVI-STEM cohort only when it is public', async () => {
     programs = [{ ...live, id: 42, page_template: 'hvi_stem' }];
     expect((await get('/programs/hvi-stem/cohorts/2026')).status).toBe(404);
@@ -112,6 +122,9 @@ describe('middleware: /programs/:slug', () => {
     for (const sub of ['', '/share-your-voice', '/wall', '/withdraw', '/privacy', '/wall/']) {
       expect((await get('/programs/girlhood' + sub)).status).toBe(200);
     }
+    const wall = await get('/programs/girlhood/wall');
+    expect(wall.html).toContain('<title>What Others Are Saying About Girlhood | Girlhood Should Be Hers</title>');
+    expect(wall.html).toContain('href="/programs/girlhood/share-your-voice"');
     for (const sub of ['/nope', '/wall/extra']) {
       expect((await get('/programs/girlhood' + sub)).status).toBe(404);
     }
