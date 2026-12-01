@@ -10,9 +10,12 @@ import {
 } from './AdminUI';
 import { parseProgramJson, readProgramJsonFile, downloadExampleProgramJson } from '../lib/programImport';
 import StandardProgramPage from '../pages/programs/StandardProgramPage';
+import HviStemProgram from '../features/hviStem/HviStemProgram';
+import HviCohortsEditor, { HviImageField } from './HviCohortsEditor';
+import { HVI_STEM_SLUG, secureWebUrl } from '../../shared/hviStem';
 import { buildReportUrls, type PublicReport } from '../lib/reportUrls';
 import { syncProgramReportLinks, describeLinkError } from './programReportLinks';
-import { SUPPORTED_PAGE_TEMPLATES } from '../lib/programTemplates';
+import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES } from '../lib/programTemplates';
 import {
   CATEGORY_LABELS, STATUS_LABELS, safeUrl,
   type ProgramCategory, type ProgramContent, type ProgramDetail, type ProgramStatus,
@@ -90,6 +93,7 @@ interface FormState {
   benefits: string[];
   faq: { question: string; answer: string }[];
   contactNote: string;
+  hviStem: NonNullable<ProgramContent['hviStem']>;
 }
 
 const emptyForm: FormState = {
@@ -98,7 +102,7 @@ const emptyForm: FormState = {
   startDate: '', endDate: '', applicationOpenDate: '', applicationCloseDate: '',
   applicationUrl: '', applicationButtonText: '', location: '', format: '', cost: '',
   published: false, featured: false,
-  tagline: '', overview: '', objectives: [], howToApply: '', quickFacts: [], phases: [], eligibility: [], benefits: [], faq: [], contactNote: '',
+  tagline: '', overview: '', objectives: [], howToApply: '', quickFacts: [], phases: [], eligibility: [], benefits: [], faq: [], contactNote: '', hviStem: {},
 };
 
 /** Label + control with a real for/id association. */
@@ -218,6 +222,7 @@ const AdminProgramEditor: React.FC = () => {
 
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
+  const [homepageUploading, setHomepageUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [preview, setPreview] = useState(searchParams.get('preview') === '1');
@@ -285,6 +290,7 @@ const AdminProgramEditor: React.FC = () => {
         benefits: c.benefits ?? [],
         faq: c.faq ?? [],
         contactNote: c.contactNote ?? '',
+        hviStem: { homepageImage: data.homepage_image ?? c.hviStem?.homepageImage },
       });
 
       const linkRes = await supabase
@@ -319,6 +325,7 @@ const AdminProgramEditor: React.FC = () => {
   };
 
   const isStandard = form.pageTemplate === 'standard';
+  const isHviStem = form.pageTemplate === HVI_STEM_TEMPLATE;
 
   /**
    * Prefills the form from program JSON. Never sets published/featured,
@@ -402,6 +409,7 @@ const AdminProgramEditor: React.FC = () => {
   const validate = (): string | null => {
     const canonicalError = validateGirlhoodProgram(form.pageTemplate, form.slug);
     if (canonicalError) return canonicalError;
+    if (isHviStem !== (form.slug === HVI_STEM_SLUG)) return 'The HVI-STEM template uses the permanent slug “hvi-stem”.';
     if (!form.title.trim()) return 'Program name is required.';
     if (!form.slug.trim()) return 'A slug is required.';
     if (!SLUG_RE.test(form.slug)) return 'The slug can only contain lowercase letters, numbers and single hyphens (e.g. hvi-stem-2026).';
@@ -409,11 +417,13 @@ const AdminProgramEditor: React.FC = () => {
     if (form.applicationOpenDate && form.applicationCloseDate && form.applicationCloseDate < form.applicationOpenDate)
       return 'The application close date cannot be before the open date.';
     if (form.applicationUrl.trim() && !safeUrl(form.applicationUrl)) return 'The application link must start with https:// (or http:// or mailto:).';
+    if (isHviStem && form.status === 'applications_open' && !secureWebUrl(form.applicationUrl)) return 'Add an HTTPS application form link before opening HVI-STEM applications.';
     return null;
   };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (homepageUploading) return;
     setError(null);
     setSuccess(null);
 
@@ -463,9 +473,8 @@ const AdminProgramEditor: React.FC = () => {
         published: form.published,
         featured: form.featured,
       };
-      // Only the standard template's content is edited here; other
-      // templates' content is left exactly as stored.
-      if (isStandard) payload.content = buildContent();
+      if (isStandard || isHviStem) payload.content = buildContent();
+      if (isHviStem) payload.homepage_image = form.hviStem.homepageImage ?? null;
 
       let programId: number;
       if (isNew) {
@@ -485,7 +494,7 @@ const AdminProgramEditor: React.FC = () => {
       // unsaved, and so a retry does not upload the cover image a second time.
       setForm((f) => ({ ...f, coverImageUrl: coverUrl ?? '' }));
       setCoverFile(null);
-      setOriginalContent(isStandard ? buildContent() : originalContent);
+      if (payload.content) setOriginalContent(payload.content as ProgramContent);
 
       // Sync report links. A failure here must NOT look like a successful
       // save, and must not be reported as if the whole save had failed.
@@ -553,6 +562,7 @@ const AdminProgramEditor: React.FC = () => {
       application_url: form.applicationUrl || null,
       application_button_text: form.applicationButtonText || null,
       content: buildContent(),
+      homepage_image: form.hviStem.homepageImage,
       reports,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -583,6 +593,10 @@ const AdminProgramEditor: React.FC = () => {
         {isStandard ? (
           <div className="rounded-[32px] overflow-hidden border border-gray-100 bg-white">
             <StandardProgramPage program={previewProgram} preview />
+          </div>
+        ) : isHviStem ? (
+          <div className="overflow-hidden rounded-[32px] border border-gray-100 bg-white">
+            <HviStemProgram program={previewProgram} subPath="" preview />
           </div>
         ) : form.pageTemplate === 'girlhood' ? <GirlhoodPreview program={previewProgram} /> : (
           <AdminCard>
@@ -680,7 +694,7 @@ const AdminProgramEditor: React.FC = () => {
                   id={fid}
                   required
                   value={form.slug}
-                  readOnly={form.pageTemplate === 'girlhood'}
+                  readOnly={form.pageTemplate === 'girlhood' || isHviStem}
                   onChange={(e) => {
                     setSlugTouched(true);
                     set('slug', e.target.value.toLowerCase());
@@ -735,20 +749,33 @@ const AdminProgramEditor: React.FC = () => {
             </Field>
             <Field label="Page template" className="md:col-span-2" hint="Standard programs get an information page built from the fields below.">
               {(fid) => (
-                <AdminSelect id={fid} value={form.pageTemplate} onChange={(e) => { const pageTemplate = e.target.value; setForm((f) => ({ ...f, pageTemplate, slug: pageTemplate === 'girlhood' ? 'girlhood' : f.slug })); if (pageTemplate === 'girlhood') setSlugTouched(true); }}>
+                <AdminSelect id={fid} value={form.pageTemplate} onChange={(e) => {
+                  const pageTemplate = e.target.value;
+                  const permanentSlug = pageTemplate === 'girlhood' ? 'girlhood' : pageTemplate === HVI_STEM_TEMPLATE ? HVI_STEM_SLUG : null;
+                  setForm((f) => ({ ...f, pageTemplate, slug: permanentSlug ?? f.slug }));
+                  if (permanentSlug) setSlugTouched(true);
+                }}>
                   {templateOptions.map((t) => (
-                    <option key={t} value={t}>{t === 'standard' ? 'Standard information page' : `${t} (custom)`}</option>
+                    <option key={t} value={t}>{t === 'standard' ? 'Standard information page' : t === HVI_STEM_TEMPLATE ? 'HVI-STEM flagship page' : `${t} (custom)`}</option>
                   ))}
                 </AdminSelect>
               )}
             </Field>
-            {!isStandard && (
+            {!isStandard && !isHviStem && (
               <p className="md:col-span-2 text-sm font-bold text-brandSlate bg-brandSlate/10 rounded-xl p-4">
                 This program uses a custom page template. Only its general details are edited here; its page content is managed separately.
               </p>
             )}
           </div>
         </AdminCard>
+
+        {isHviStem && <>
+          <AdminCard>
+            <SectionTitle>Homepage feature</SectionTitle>
+            <HviImageField onUploadState={setHomepageUploading} label="Homepage landscape image" value={form.hviStem.homepageImage} saving={saving} onChange={(homepageImage) => set('hviStem', { homepageImage })} />
+          </AdminCard>
+          {!isNew && <HviCohortsEditor program={previewProgram} />}
+        </>}
 
         {/* ---- Dates, application, logistics ---- */}
         <AdminCard>
@@ -771,7 +798,7 @@ const AdminProgramEditor: React.FC = () => {
         </AdminCard>
 
         {/* ---- Standard page content ---- */}
-        {isStandard && (
+        {(isStandard || isHviStem) && (
           <>
             <AdminCard>
               <SectionTitle>Page introduction</SectionTitle>
@@ -927,7 +954,7 @@ const AdminProgramEditor: React.FC = () => {
         </AdminCard>
 
         <div className="flex flex-wrap gap-3 sticky bottom-0 bg-[#f6f8f9] py-4 -mx-2 px-2">
-          <AdminButton type="submit" disabled={saving}>
+          <AdminButton type="submit" disabled={saving || homepageUploading}>
             {saving ? 'Saving...' : isNew ? 'Create Program' : 'Save Changes'}
           </AdminButton>
           <AdminButton type="button" variant="ghost" onClick={() => setPreview(true)}>

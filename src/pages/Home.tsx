@@ -8,6 +8,10 @@ import PostCard, { Post } from '../components/PostCard';
 import PhotoGallery from '../components/PhotoGallery';
 import CountUp from '../components/CountUp';
 import { useApiData } from '../hooks/useApiData';
+import HviStemFeature from '../components/programs/HviStemFeature';
+import ProgramCard from '../components/programs/ProgramCard';
+import { HVI_STEM_SLUG } from '../features/hviStem/content';
+import type { ProgramSummary } from '../lib/programs';
 import { useSiteImage } from '../hooks/useSiteImage';
 
 interface Stat {
@@ -22,6 +26,11 @@ interface Stat {
 const Home: React.FC = () => {
   const { data: latestPosts, loading: postsLoading } = useApiData<Post[]>('/api/posts?limit=1');
   const { data: stats, loading: statsLoading } = useApiData<Stat[]>('/api/stats');
+  const { data: programs } = useApiData<ProgramSummary[]>('/api/programs');
+  const flagship = programs?.find(({ slug }) => slug === HVI_STEM_SLUG);
+  // Program IDs are assigned by the database when a record is added.
+  const latestProgram = programs?.reduce<ProgramSummary | undefined>((latest, program) =>
+    !latest || program.id > latest.id ? program : latest, undefined);
   const latestPost = latestPosts?.[0];
   const supportPhoto = useSiteImage('home_support', '/STEMgirl.jpg', 'STEM Girls Connect Member');
   const heroPhoto = useSiteImage(
@@ -72,10 +81,20 @@ const Home: React.FC = () => {
                   Join STEM Girls Connect
                 </Link>
               </div>
+              {flagship && <Link to="#hvi-stem-feature" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm font-bold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                Our flagship programme · HVI-STEM <ArrowRight size={16} aria-hidden="true" />
+              </Link>}
             </div>
           </ScrollReveal>
         </div>
       </section>
+
+      {flagship && <HviStemFeature program={flagship} />}
+
+      {latestProgram && <section id="latest-program" className="container mx-auto scroll-mt-24 px-6 py-12 md:py-16" aria-labelledby="latest-program-heading">
+        <h2 id="latest-program-heading" className="mb-8 text-center text-3xl font-extrabold tracking-tight text-brandGreen dark:text-emerald-400">Latest Program</h2>
+        <div className="mx-auto max-w-[380px]"><ProgramCard program={latestProgram} /></div>
+      </section>}
 
       {!statsLoading && stats && stats.length > 0 && (
         <section id="impact-stats" className="py-24 bg-white dark:bg-slate-800">

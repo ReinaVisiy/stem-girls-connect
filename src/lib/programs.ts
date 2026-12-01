@@ -1,3 +1,4 @@
+import type { HviCohort, HviImage } from '../../shared/hviStem.js';
 import type { PublicReport } from './reportUrls';
 
 export type ProgramStatus = 'upcoming' | 'applications_open' | 'applications_closed' | 'ongoing' | 'completed';
@@ -32,6 +33,7 @@ export interface ProgramContent {
   benefits?: string[];
   faq?: { question: string; answer: string }[];
   contactNote?: string;
+  hviStem?: { homepageImage?: HviImage };
 }
 
 export interface ProgramSummary {
@@ -52,16 +54,18 @@ export interface ProgramSummary {
   cost: string | null;
   featured: boolean;
   display_order: number;
+  homepage_image?: HviImage;
 }
 
 export interface ProgramDetail extends ProgramSummary {
   application_url: string | null;
   application_button_text: string | null;
   content: ProgramContent;
+  cohorts?: HviCohort[];
   reports: (PublicReport & { edition_label: string | null })[];
 }
 
-export const CURRENT_STATUSES: ProgramStatus[] = ['upcoming', 'applications_open', 'applications_closed', 'ongoing'];
+export const CURRENT_STATUSES: ProgramStatus[] = ['applications_open', 'applications_closed', 'ongoing'];
 
 export function statusLabel(status: string): string {
   return STATUS_LABELS[status as ProgramStatus] ?? status;
@@ -98,4 +102,14 @@ export function safeUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   const trimmed = url.trim();
   return /^(https?:\/\/|mailto:)/i.test(trimmed) ? trimmed : null;
+}
+
+export function safeWebUrl(input?: string | null): string | null {
+  if (!input) return null;
+  try {
+    const url = new URL(input);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
 }

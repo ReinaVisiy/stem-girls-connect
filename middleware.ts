@@ -1,6 +1,7 @@
 import { isGirlhoodSubPath } from './shared/girlhoodRoutes.js';
+import { cohortSlugFromPath } from './shared/hviStem.js';
 import { GIRLHOOD_DESCRIPTION } from './shared/girlhoodMeta.js';
-import { SUPPORTED_PAGE_TEMPLATES, STANDARD_TEMPLATE } from './src/lib/programTemplates.js';
+import { HVI_STEM_TEMPLATE, SUPPORTED_PAGE_TEMPLATES, STANDARD_TEMPLATE } from './src/lib/programTemplates.js';
 
 export const config = {
   // Only intercept actual page routes. Excludes /api/*, /admin/*, and
@@ -356,13 +357,28 @@ export default async function middleware(request: Request): Promise<Response> {
       if (slug) {
         // Only published programs whose template has a working public page.
         const rows = await fetchSupabase(
-          `programs?slug=eq.${encodeURIComponent(slug)}&published=eq.true&${SUPPORTED_TEMPLATES_FILTER}&select=title,short_description,cover_image_url,page_template&limit=1`,
+          `programs?slug=eq.${encodeURIComponent(slug)}&published=eq.true&${SUPPORTED_TEMPLATES_FILTER}&select=id,title,short_description,cover_image_url,page_template&limit=1`,
           supabaseUrl,
           anonKey
         );
         const program = rows?.[0];
 
-        if (program && (rest.length === 0 || (program.page_template === 'girlhood' && isGirlhoodSubPath(rest.join('/'))))) {
+        const cohortSlug = program?.page_template === HVI_STEM_TEMPLATE
+          ? cohortSlugFromPath(rest.join('/'))
+          : null;
+        if (cohortSlug) {
+          const cohorts = await fetchSupabase(
+            `program_cohorts?program_id=eq.${Number(program.id)}&slug=eq.${encodeURIComponent(cohortSlug)}&published=eq.true&select=title,summary&limit=1`,
+            supabaseUrl,
+            anonKey
+          );
+          const cohort = cohorts?.[0];
+          if (cohort) {
+            const title = String(cohort.title);
+            const description = String(cohort.summary);
+            meta = { title: `${title} | STEM Girls Connect`, description, body: page(h1(title) + p(description)) };
+          }
+        } else if (program && (rest.length === 0 || (program.page_template === 'girlhood' && isGirlhoodSubPath(rest.join('/'))))) {
           const title = String(program.title);
           const description = program.page_template === 'girlhood'
             ? GIRLHOOD_DESCRIPTION.en
