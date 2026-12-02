@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle2, ChevronDown, Target } from 'lucide-react';
 import Seo from '../../components/Seo';
 import ScrollReveal from '../../components/ScrollReveal';
 import ReportActions from '../../components/ReportActions';
+import { responsiveImage } from '../../lib/images';
 import ProgramStatusBadge from '../../components/programs/ProgramStatusBadge';
 import { categoryLabel, formatProgramDate, safeUrl, type ProgramDetail } from '../../lib/programs';
 
@@ -105,7 +106,7 @@ const StandardProgramPage: React.FC<{ program: ProgramDetail; preview?: boolean 
       {/* 1. Hero */}
       <section id="program-hero" className="relative bg-brandPink text-white overflow-hidden">
         {program.cover_image_url && (
-          <img src={program.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <img {...responsiveImage(program.cover_image_url, '100vw')} alt="" className="absolute inset-0 w-full h-full object-cover" />
         )}
         <div className="absolute inset-0 bg-gradient-to-br from-[#82246d]/90 to-[#486e7c]/85" aria-hidden="true" />
         <div className="relative container mx-auto px-6 py-20 md:py-28 max-w-4xl">

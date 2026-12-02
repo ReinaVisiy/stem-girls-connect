@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApiData } from '../hooks/useApiData';
+import { responsiveImage } from '../lib/images';
 
 interface SlideshowItem {
   id: number;
@@ -67,8 +68,10 @@ const HomeSlideshow: React.FC = () => {
       {slides.map((slide, i) => (
         <img
           key={slide.id}
-          src={slide.image_url}
+          {...responsiveImage(slide.image_url, '100vw')}
           alt={slide.caption || 'STEM Girls Connect'}
+          loading="lazy"
+          decoding="async"
           className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 ease-in-out ${
             i === index ? 'opacity-100' : 'opacity-0'
           }`}

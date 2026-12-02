@@ -1,5 +1,6 @@
 import { GIRLHOOD_SUBPATHS, isGirlhoodSubPath } from './shared/girlhoodRoutes.js';
 import { cohortSlugFromPath, HVI_STEM_LINK_LABEL, HVI_STEM_PATH, HVI_STEM_SLUG, isHviStemPost, normalizeHviContent } from './shared/hviStem.js';
+import { isOptimizable, srcSetFor } from './shared/imageSrcSet.js';
 import { HOME_DESCRIPTION, HOME_INTRO, HOME_TITLE } from './shared/homeMeta.js';
 import { GIRLHOOD_DESCRIPTION } from './shared/girlhoodMeta.js';
 import { programmeOverview } from './src/features/hviStem/content.js';
@@ -11,7 +12,7 @@ export const config = {
   // Only intercept actual page routes. Excludes /api/*, /admin/*, and
   // anything that looks like a static asset (has a file extension), so
   // JS/CSS/images/fonts and the admin SPA are untouched and fast.
-  matcher: ['/((?!api/|admin(?:/|$)|assets/|[^/]+\\.[^/]+$).*)'],
+  matcher: ['/((?!api/|admin(?:/|$)|assets/|_vercel/|[^/]+\\.[^/]+$).*)'],
 };
 
 interface RouteMeta {
@@ -28,6 +29,8 @@ interface RouteMeta {
    * to this after it's picked.
    */
   body: string;
+  /** Extra tags for <head>, e.g. an image preload. */
+  head?: string;
 }
 
 const SITE_URL = 'https://stemgirlsconnect.org';
@@ -180,10 +183,14 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     title: 'Donate | STEM Girls Connect',
     description: "Support STEM Girls Connect's mission to empower girls and young women in STEM with a donation.",
     body: page(
-      h1('Help a Girl Go Further in STEM') +
+      h1('Support Us') +
+        h2('Help a Girl Go Further in STEM') +
         p(
-          'Your support helps STEM Girls Connect provide training, mentorship, outreach, and access to opportunities for girls and young women building their futures in STEM.'
-        )
+          'Your support helps STEM Girls Connect provide training, mentorship, outreach, and access to opportunities for girls and young women building their futures in STEM. Your donation helps fund our training workshops, mentorship programs, and outreach to schools.'
+        ) +
+        p('Donate via Mobile Money or Orange Money. Your donation is processed securely through Fapshi. Pay by MTN Mobile Money or Orange Money.') +
+        `<p class="mb-4 text-lg">${link('https://donate.fapshi.com/13722678', 'Donate Now')}</p>` +
+        `<p class="text-brandSlate text-lg leading-relaxed mb-4">See our ${link('/impact', 'Reports & Records')} for details on how funds are used.</p>`
     ),
   },
 };
@@ -223,6 +230,7 @@ function injectMeta(html: string, meta: RouteMeta, canonicalUrl: string): string
     .replace(/<meta name="twitter:description" content=".*?"\s*\/>/, () => `<meta name="twitter:description" content="${description}" />`)
     .replace(/<meta name="twitter:image" content=".*?"\s*\/>/, () => `<meta name="twitter:image" content="${image}" />`)
     .replace(/<meta name="twitter:image:alt" content=".*?"\s*\/>/, () => `<meta name="twitter:image:alt" content="${imageAlt}" />`)
+    .replace(/<\/head>/, () => `${meta.head ?? ''}</head>`)
     .replace(/<div id="root"><\/div>/, () => `<div id="root">${meta.body}</div>`);
 }
 
@@ -270,11 +278,18 @@ export default async function middleware(request: Request): Promise<Response> {
     // Append live data to the static shell for routes backed by Supabase,
     // so crawlers/AI tools see real current content, not just page copy.
     if (meta && path === '/') {
-      const [stats, posts, flagship] = await Promise.all([
+      const [stats, posts, flagship, heroRows] = await Promise.all([
         fetchSupabase('site_stats?select=value,label&order=display_order&limit=4', supabaseUrl, anonKey),
         fetchSupabase('posts?published=eq.true&select=title,slug&order=published_at.desc&limit=1', supabaseUrl, anonKey),
         fetchSupabase(`programs?slug=eq.${HVI_STEM_SLUG}&published=eq.true&${SUPPORTED_TEMPLATES_FILTER}&select=id&limit=1`, supabaseUrl, anonKey),
+        fetchSupabase('site_images?placement_key=eq.home_hero&select=image_url&limit=1', supabaseUrl, anonKey),
       ]);
+      // Same photo and same srcset the homepage <img> will ask for, so the
+      // browser can start downloading it before the app's JavaScript runs.
+      const heroSrc = typeof heroRows?.[0]?.image_url === 'string' ? heroRows[0].image_url : '/SGC Hero Team.jpg';
+      const preload = isOptimizable(heroSrc)
+        ? `<link rel="preload" as="image" imagesrcset="${escapeHtml(srcSetFor(heroSrc))}" imagesizes="100vw" fetchpriority="high" />`
+        : '';
       let extra = flagship?.length
         ? `<p class="mb-4">${link(HVI_STEM_PATH, HVI_STEM_LINK_LABEL)}</p>`
         : '';
@@ -287,7 +302,7 @@ export default async function middleware(request: Request): Promise<Response> {
           String(latest.slug)
         )}">${escapeHtml(String(latest.title))}</a></p>`;
       }
-      if (extra) meta = { ...meta, body: meta.body + page(extra) };
+      meta = { ...meta, head: preload, body: extra ? meta.body + page(extra) : meta.body };
     } else if (meta && path === '/about') {
       const bureau = await fetchSupabase('bureau?select=name,position&order=display_order', supabaseUrl, anonKey);
       if (bureau && bureau.length > 0) {
