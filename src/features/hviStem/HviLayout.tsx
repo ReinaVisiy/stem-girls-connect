@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { responsiveImage } from '../../lib/images';
 
 export const hviBody = 'text-[1.0625rem] leading-relaxed text-brandSlate dark:text-slate-200 md:text-lg';
 export const hviTitle = 'font-bold tracking-tight text-slate-800 dark:text-slate-100';
@@ -16,7 +17,7 @@ export function HviHero({ title, subtitle, kicker, cover, back }: { title: strin
   return (
     <header className={`relative overflow-hidden bg-brandPink text-white ${cover ? 'py-20 md:py-28' : 'py-10 md:py-16'}`}>
       {cover && <>
-        <img src={cover} alt="" className="absolute inset-0 size-full object-cover" />
+        <img {...responsiveImage(cover, '100vw')} alt="" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-br from-[#82246d]/90 to-[#486e7c]/85" aria-hidden="true" />
       </>}
       <div className="relative mx-auto max-w-[1192px] px-5 md:px-9">

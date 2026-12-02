@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { responsiveImage } from '../lib/images';
 
 export interface MediaItem {
   type: 'image' | 'video' | 'youtube' | 'embed';
@@ -39,7 +40,7 @@ const PostCard: React.FC<{ post: Post }> = ({ post }) => (
     {post.image_url && (
       <div className="w-full overflow-hidden">
         <img
-          src={post.image_url}
+          {...responsiveImage(post.image_url, '(min-width: 1024px) 380px, (min-width: 768px) 45vw, 100vw')}
           alt={post.title}
           className="w-full group-hover:scale-105 transition-transform duration-700"
         />

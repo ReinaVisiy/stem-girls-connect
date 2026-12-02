@@ -13,6 +13,7 @@ import { HVI_STEM_PATH, HVI_STEM_SLUG } from '../../shared/hviStem';
 import { HOME_DESCRIPTION, HOME_INTRO, HOME_TITLE } from '../../shared/homeMeta';
 import { newestProgramsFirst, type ProgramSummary } from '../lib/programs';
 import { useSiteImage } from '../hooks/useSiteImage';
+import { responsiveImage } from '../lib/images';
 
 interface Stat {
   id: number;
@@ -49,8 +50,9 @@ const Home: React.FC = () => {
       <section id="hero" className="relative overflow-hidden min-h-[640px] sm:min-h-[600px] md:min-h-[720px] flex items-center">
         {/* Background photograph */}
         <img
-          src={heroPhoto.src}
+          {...responsiveImage(heroPhoto.src, '100vw')}
           alt={heroPhoto.alt}
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-[50%_18%]"
         />
         {/* Brand-colored overlay: deep purple wash + dark gradient for text contrast, in both light and dark mode */}
@@ -166,8 +168,10 @@ const Home: React.FC = () => {
               {(open) => (
                 <div className="rounded-[50px] overflow-hidden shadow-2xl border-4 border-brandPink/30 aspect-[16/9]">
                   <img 
-                    src={supportPhoto.src} 
+                    {...responsiveImage(supportPhoto.src, '(min-width: 1024px) 560px, 100vw')}
                     alt={supportPhoto.alt} 
+                    loading="lazy"
+                    decoding="async"
                     onClick={() => open(0)}
                     className="w-full h-full object-cover cursor-zoom-in"
                   />

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import ProgramStatusBadge from './ProgramStatusBadge';
+import { responsiveImage } from '../../lib/images';
 import { categoryLabel, formatTimeframe, safeWebUrl, type ProgramSummary } from '../../lib/programs';
 
 const GIRLHOOD_CARD = {
@@ -38,7 +39,7 @@ const ProgramCard: React.FC<{ program: ProgramSummary }> = ({ program }) => {
     >
       {cover ? (
         <img
-          src={cover}
+          {...responsiveImage(cover, '(min-width: 768px) 380px, 100vw')}
           alt={`Cover image for ${program.title}`}
           loading="lazy"
           className="w-full h-48 object-cover"

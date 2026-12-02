@@ -1,4 +1,17 @@
 {
+  "images": {
+    "sizes": [480, 640, 828, 1080, 1200, 1920],
+    "qualities": [80],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 31536000,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "yhdndlbbbgfnojwyoobr.supabase.co",
+        "pathname": "/storage/v1/object/public/**"
+      }
+    ]
+  },
   "redirects": [
     {
       "source": "/activities",
