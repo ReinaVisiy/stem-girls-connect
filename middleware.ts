@@ -231,7 +231,7 @@ function injectMeta(html: string, meta: RouteMeta, canonicalUrl: string): string
     .replace(/<meta name="twitter:image" content=".*?"\s*\/>/, () => `<meta name="twitter:image" content="${image}" />`)
     .replace(/<meta name="twitter:image:alt" content=".*?"\s*\/>/, () => `<meta name="twitter:image:alt" content="${imageAlt}" />`)
     .replace(/<\/head>/, () => `${meta.head ?? ''}</head>`)
-    .replace(/<div id="root"><\/div>/, () => `<div id="root">${meta.body}</div>`);
+    .replace(/<div id="root"><\/div>/, () => `<div id="root"><div style="visibility:hidden" data-prerender>${meta.body}</div></div>`);
 }
 
 interface SupabaseRow {
