@@ -38,34 +38,49 @@ const JoinUs: React.FC = () => {
     {
       title: "Peer Mentors",
       desc: "For students and individuals in the early stages of their STEM journey who wish to learn, grow, exchange knowledge and support their peers.",
-      icon: <Users color="#82246d" size={48} />
+      icon: <Users color="#82246d" size={22} />
     },
     {
       title: "Professional Mentors",
       desc: "For professionals, researchers and experienced individuals who wish to share their knowledge, guide others and support the next generation of STEM leaders.",
-      icon: <GraduationCap color="#82246d" size={48} />
+      icon: <GraduationCap color="#82246d" size={22} />
     }
   ];
 
   const volunteerWays = [
-    { title: "Program and event coordination", icon: <Building2 color="#82246d" size={32} /> },
-    { title: "Training, facilitation and mentorship", icon: <GraduationCap color="#82246d" size={32} /> },
-    { title: "Communications and content creation", icon: <Megaphone color="#82246d" size={32} /> },
-    { title: "Research and community outreach", icon: <Search color="#82246d" size={32} /> },
-    { title: "Technical and administrative support", icon: <Wrench color="#82246d" size={32} /> }
+    { title: "Program and event coordination", icon: <Building2 color="#82246d" size={22} /> },
+    { title: "Training, facilitation and mentorship", icon: <GraduationCap color="#82246d" size={22} /> },
+    { title: "Communications and content creation", icon: <Megaphone color="#82246d" size={22} /> },
+    { title: "Research and community outreach", icon: <Search color="#82246d" size={22} /> },
+    { title: "Technical and administrative support", icon: <Wrench color="#82246d" size={22} /> }
   ];
 
   const collaborationAreas = [
-    { title: "Program development and implementation", icon: <BookOpen color="#82246d" size={32} /> },
-    { title: "Program and event sponsorship", icon: <Award color="#82246d" size={32} /> },
-    { title: "Mentorship and professional development", icon: <Heart color="#82246d" size={32} /> },
-    { title: "Educational and community outreach", icon: <Megaphone color="#82246d" size={32} /> },
-    { title: "Research and knowledge sharing", icon: <Search color="#82246d" size={32} /> }
+    { title: "Program development and implementation", icon: <BookOpen color="#82246d" size={22} /> },
+    { title: "Program and event sponsorship", icon: <Award color="#82246d" size={22} /> },
+    { title: "Mentorship and professional development", icon: <Heart color="#82246d" size={22} /> },
+    { title: "Educational and community outreach", icon: <Megaphone color="#82246d" size={22} /> },
+    { title: "Research and knowledge sharing", icon: <Search color="#82246d" size={22} /> }
   ];
 
   const buttonClass = "inline-flex items-center justify-center space-x-3 bg-brandPink text-white px-8 py-4 rounded-2xl font-extrabold hover:scale-105 transition-all shadow-lg shadow-brandPink/20 uppercase tracking-widest text-sm";
-  const outlineButtonClass = "inline-flex items-center justify-center space-x-3 bg-white dark:bg-slate-800 text-brandPink border-2 border-brandPink/20 px-8 py-4 rounded-2xl font-extrabold hover:scale-105 hover:border-brandPink transition-all uppercase tracking-widest text-sm";
-  const cardClass = "bg-[#486e7c]/5 dark:bg-white/5 p-8 rounded-[40px] border border-gray-100 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl transition-all";
+  const outlineButtonClass = "inline-flex items-center justify-center space-x-3 bg-white dark:bg-slate-800 text-brandPink border-2 border-brandPink/20 px-6 py-3 rounded-2xl font-extrabold hover:border-brandPink transition-all uppercase tracking-widest text-xs";
+  const bodyClass = "text-brandSlate font-semibold leading-relaxed";
+
+  const SectionHeading = ({ children }: { children: React.ReactNode }) => (
+    <div className="mb-6">
+      <h2 className="text-2xl md:text-3xl font-extrabold text-brandGreen uppercase tracking-tighter">{children}</h2>
+      <div className="h-1 w-16 bg-brandPink mt-3 rounded-full"></div>
+    </div>
+  );
+
+  const MiniCard = ({ icon, title, desc, tint }: { icon: React.ReactNode; title: string; desc?: string; tint: 'white' | 'soft' }) => (
+    <div className={`${tint === 'white' ? 'bg-white dark:bg-slate-800' : 'bg-[#486e7c]/5 dark:bg-white/5'} rounded-2xl border border-gray-100 dark:border-slate-700 p-4 flex flex-col gap-2`}>
+      <div className="w-fit">{icon}</div>
+      <h3 className="text-sm font-extrabold text-brandGreen leading-snug">{title}</h3>
+      {desc && <p className="text-brandSlate text-xs font-semibold leading-relaxed">{desc}</p>}
+    </div>
+  );
 
   return (
     <div className="pb-24">
@@ -79,23 +94,26 @@ const JoinUs: React.FC = () => {
         subtitle="Be part of a community committed to advancing the participation, growth and leadership of girls and young women in STEM." 
       />
 
-      <section id="choose-your-path" className="container mx-auto px-6 py-16">
-        <ScrollReveal className="text-center max-w-3xl mx-auto">
-          <p className="text-brandSlate text-lg font-bold leading-relaxed">
+      <section id="choose-your-path" className="container mx-auto px-6 pt-12 pb-10">
+        <ScrollReveal className="max-w-3xl mx-auto">
+          <p className={`${bodyClass} text-lg`}>
             Whether you wish to become a member, contribute your skills as a volunteer or collaborate with us as a partner, there are different ways to be part of our mission.
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="#membership" className={buttonClass}><UserPlus size={18} /><span>Become a Member</span></a>
-            <a href="#volunteer" className={buttonClass}><HandHeart size={18} /><span>Volunteer With Us</span></a>
-            <a href="#partnerships" className={buttonClass}><Handshake size={18} /><span>Partner With Us</span></a>
-          </div>
+          <p className="mt-4 text-sm font-bold text-brandSlate">
+            Jump to:{' '}
+            <a href="#membership" className="text-brandPink underline underline-offset-2">Membership</a>
+            {' · '}
+            <a href="#volunteer" className="text-brandPink underline underline-offset-2">Volunteer</a>
+            {' · '}
+            <a href="#partnerships" className="text-brandPink underline underline-offset-2">Partnerships</a>
+          </p>
         </ScrollReveal>
       </section>
 
       <section id="join-photo" className="container mx-auto px-6">
         <PhotoGallery images={[{ src: heroPhoto.src, alt: heroPhoto.alt }]}>
           {(open) => (
-            <ScrollReveal className="max-w-4xl mx-auto mb-16 rounded-[50px] overflow-hidden shadow-2xl border-4 border-brandPink/10 aspect-[3/2]">
+            <ScrollReveal className="max-w-4xl mx-auto mb-12 rounded-[50px] overflow-hidden shadow-2xl border-4 border-brandPink/10 aspect-[3/2]">
               <img
                 src={heroPhoto.src}
                 alt={heroPhoto.alt}
@@ -107,159 +125,117 @@ const JoinUs: React.FC = () => {
         </PhotoGallery>
       </section>
 
-      <section id="membership" className="container mx-auto px-6 pb-16 scroll-mt-24">
-        <ScrollReveal className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-brandGreen uppercase tracking-tighter">Become a Member</h2>
-          <div className="h-1.5 w-24 bg-brandPink mx-auto mt-4 rounded-full"></div>
-          <p className="text-brandSlate text-lg font-bold leading-relaxed max-w-3xl mx-auto mt-8">
-            Join a growing community of STEM students, professionals and enthusiasts dedicated to supporting, inspiring and empowering girls and young women in STEM.
-          </p>
-          <p className="text-brandSlate text-lg font-bold leading-relaxed max-w-3xl mx-auto mt-4">
-            Through membership, you can connect with like-minded people, share experiences, access opportunities for personal and professional development, and help advance our mission.
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="text-center mb-8">
-          <h3 className="text-xl font-extrabold text-brandGreen uppercase tracking-tight">Membership Categories</h3>
-        </ScrollReveal>
-        <div className="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {categories.map((c, i) => (
-            <ScrollReveal key={c.title} delay={i * 100} className={`${cardClass} flex flex-col`}>
-              <div className="mb-6 p-5 bg-white dark:bg-slate-800 rounded-3xl shadow-sm w-fit">{c.icon}</div>
-              <h4 className="text-2xl font-extrabold text-brandGreen mb-4 uppercase tracking-tight">{c.title}</h4>
-              <p className="text-brandSlate text-lg text-justify leading-relaxed font-bold">{c.desc}</p>
-            </ScrollReveal>
-          ))}
-        </div>
-
-        <ScrollReveal className="max-w-4xl mx-auto mt-12 bg-white dark:bg-slate-800 rounded-[50px] shadow-2xl overflow-hidden border border-gray-100 dark:border-slate-700">
-          <div className="p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8">
-            <UserPlus color="#82246d" size={40} className="flex-shrink-0" />
-            <div className="flex-grow text-center md:text-left">
-              <h3 className="text-2xl font-extrabold text-brandGreen uppercase">Become an Official Member</h3>
-              <p className="text-brandSlate text-sm font-bold mt-1">Complete the official membership form to become a registered member of STEM Girls Connect.</p>
-            </div>
-            <a
-              href={organization.forms.membership}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex-shrink-0 ${buttonClass}`}
-            >
-              <span>Apply for Membership</span>
-              <ExternalLink size={18} />
-            </a>
-          </div>
-        </ScrollReveal>
-      </section>
-
-      <section id="benefits" className="bg-white dark:bg-slate-800 py-6">
+      <section id="membership" className="py-12 scroll-mt-24">
         <div className="container mx-auto px-6">
-          <ScrollReveal className="text-center mb-20">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-brandGreen uppercase tracking-tighter">What’s in it for you?</h2>
-            <p className="text-brandSlate font-bold mt-2 uppercase tracking-widest text-xs italic">Benefits of Joining STEM Girls Connect</p>
-          </ScrollReveal>
+          <ScrollReveal className="max-w-3xl mx-auto">
+            <SectionHeading>Become a Member</SectionHeading>
+            <p className={bodyClass}>
+              Join a growing community of STEM students, professionals and enthusiasts dedicated to supporting, inspiring and empowering girls and young women in STEM.
+            </p>
+            <p className={`${bodyClass} mt-4`}>
+              Through membership, you can connect with like-minded people, share experiences, access opportunities for personal and professional development, and help advance our mission.
+            </p>
 
-          <div className="grid md:grid-cols-2 lg:[grid-template-columns:repeat(auto-fit,minmax(260px,300px))] lg:justify-center gap-8 max-w-7xl mx-auto">
-            {perks.map((perk, i) => (
-              <ScrollReveal key={i} delay={i * 100} className="bg-[#486e7c]/5 dark:bg-white/5 p-10 rounded-[40px] border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all text-center flex flex-col items-center">
-                <div className="mb-6">{perk.icon}</div>
-                <h4 className="text-xl font-extrabold text-brandGreen mb-4 uppercase">{perk.title}</h4>
-                <p className="text-brandSlate text-sm font-bold leading-relaxed text-justify">{perk.desc}</p>
-              </ScrollReveal>
-            ))}
-          </div>
+            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Membership categories</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {categories.map((c) => (
+                <MiniCard key={c.title} icon={c.icon} title={c.title} desc={c.desc} tint="soft" />
+              ))}
+            </div>
+
+            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">What's in it for you?</h3>
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+              {perks.map((perk) => (
+                <li key={perk.title} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex-shrink-0">{React.cloneElement(perk.icon as React.ReactElement<{ size?: number }>, { size: 20 })}</span>
+                  <p className="text-sm text-brandSlate font-semibold leading-relaxed">
+                    <span className="font-extrabold text-brandGreen">{perk.title}.</span> {perk.desc}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+              <p className="text-sm text-brandSlate font-semibold flex-grow">
+                Complete the official membership form to become a registered member of STEM Girls Connect.
+              </p>
+              <a href={organization.forms.membership} target="_blank" rel="noopener noreferrer" className={`flex-shrink-0 ${buttonClass}`}>
+                <span>Apply for Membership</span>
+                <ExternalLink size={18} />
+              </a>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      <section id="volunteer" className="container mx-auto px-6 py-16 scroll-mt-24">
-        <ScrollReveal className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-brandGreen uppercase tracking-tighter">Volunteer With Us</h2>
-          <div className="h-1.5 w-24 bg-brandPink mx-auto mt-4 rounded-full"></div>
-          <p className="text-brandSlate text-lg font-bold leading-relaxed max-w-3xl mx-auto mt-8">
-            Contribute your time, skills and expertise to initiatives that empower girls and young women in STEM. We welcome people from diverse backgrounds who are passionate about our mission.
-          </p>
-        </ScrollReveal>
+      <section id="volunteer" className="py-12 scroll-mt-24 bg-[#486e7c]/5 dark:bg-white/5">
+        <div className="container mx-auto px-6">
+          <ScrollReveal className="max-w-3xl mx-auto">
+            <SectionHeading>Volunteer With Us</SectionHeading>
+            <p className={bodyClass}>
+              Make a meaningful contribution to advancing opportunities for girls and young women in STEM by sharing your time, skills and expertise.
+            </p>
+            <p className={`${bodyClass} mt-4`}>
+              Whether your interests lie in mentorship, program delivery, research, technology, communications or community outreach, we welcome individuals who share our vision.
+            </p>
 
-        <ScrollReveal className="text-center mb-8">
-          <h3 className="text-xl font-extrabold text-brandGreen uppercase tracking-tight">Ways to Volunteer</h3>
-        </ScrollReveal>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {volunteerWays.map((w, i) => (
-            <ScrollReveal key={w.title} delay={i * 80} className={`${cardClass} flex items-center gap-5`}>
-              <div className="p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-sm flex-shrink-0">{w.icon}</div>
-              <p className="text-brandSlate font-bold leading-snug">{w.title}</p>
-            </ScrollReveal>
-          ))}
-        </div>
+            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Ways to volunteer</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {volunteerWays.map((w) => (
+                <MiniCard key={w.title} icon={w.icon} title={w.title} tint="white" />
+              ))}
+            </div>
 
-        <ScrollReveal className="max-w-4xl mx-auto mt-12 bg-white dark:bg-slate-800 rounded-[50px] shadow-2xl overflow-hidden border border-gray-100 dark:border-slate-700">
-          <div className="p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8">
-            <Mail color="#82246d" size={40} className="flex-shrink-0" />
-            <div className="flex-grow text-center md:text-left">
-              <h3 className="text-2xl font-extrabold text-brandGreen uppercase">How to Volunteer</h3>
-              <p className="text-brandSlate text-sm font-bold mt-1">
-                Send your CV and a short description of how you plan to volunteer to{' '}
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+              <p className="text-sm text-brandSlate font-semibold flex-grow">
+                To express your interest, send your CV and a brief description of how you would like to contribute to{' '}
                 <a href="mailto:volunteer@stemgirlsconnect.org" className="text-brandPink underline underline-offset-2">volunteer@stemgirlsconnect.org</a>.
               </p>
+              <a href="mailto:volunteer@stemgirlsconnect.org?subject=Volunteer%20Application" className={`flex-shrink-0 ${buttonClass}`}>
+                <span>Volunteer With Us</span>
+              </a>
             </div>
-            <a
-              href="mailto:volunteer@stemgirlsconnect.org?subject=Volunteer%20Application"
-              className={`flex-shrink-0 ${buttonClass}`}
-            >
-              <span>Volunteer With Us</span>
-            </a>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+        </div>
       </section>
 
-      <section id="partnerships" className="container mx-auto px-6 py-16 scroll-mt-24">
-        <ScrollReveal className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-brandGreen uppercase tracking-tighter">Partner With Us</h2>
-          <div className="h-1.5 w-24 bg-brandPink mx-auto mt-4 rounded-full"></div>
-          <p className="text-brandSlate text-lg font-bold leading-relaxed max-w-3xl mx-auto mt-8">
-            Meaningful collaboration is essential to creating lasting opportunities for girls and young women in STEM. STEM Girls Connect welcomes partnerships with educational institutions, research organizations, companies, nonprofits and development partners who share our commitment to gender equality in STEM.
-          </p>
-        </ScrollReveal>
+      <section id="partnerships" className="py-12 scroll-mt-24">
+        <div className="container mx-auto px-6">
+          <ScrollReveal className="max-w-3xl mx-auto">
+            <SectionHeading>Partner With Us</SectionHeading>
+            <p className={bodyClass}>
+              We believe that meaningful and sustainable change is achieved through collaboration.
+            </p>
+            <p className={`${bodyClass} mt-4`}>
+              STEM Girls Connect welcomes partnerships with educational institutions, research organizations, companies, nonprofits and development partners committed to advancing gender equity, education and opportunities for girls and young women in STEM.
+            </p>
 
-        <ScrollReveal className="text-center mb-8">
-          <h3 className="text-xl font-extrabold text-brandGreen uppercase tracking-tight">Areas of Collaboration</h3>
-        </ScrollReveal>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {collaborationAreas.map((w, i) => (
-            <ScrollReveal key={w.title} delay={i * 80} className={`${cardClass} flex items-center gap-5`}>
-              <div className="p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-sm flex-shrink-0">{w.icon}</div>
-              <p className="text-brandSlate font-bold leading-snug">{w.title}</p>
-            </ScrollReveal>
-          ))}
-        </div>
+            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Areas of collaboration</h3>
+            <div className="grid grid-cols-2 gap-3">
+              {collaborationAreas.map((w) => (
+                <MiniCard key={w.title} icon={w.icon} title={w.title} tint="soft" />
+              ))}
+            </div>
 
-        <ScrollReveal className="max-w-4xl mx-auto mt-12 text-center">
-          <h3 className="text-xl font-extrabold text-brandGreen uppercase tracking-tight mb-3">Discover Our Work</h3>
-          <p className="text-brandSlate font-bold mb-6">Explore our programs and reports to learn more about our work and the communities we serve.</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/programs" className={outlineButtonClass}><span>Explore Our Programs</span></Link>
-            <Link to="/impact" className={outlineButtonClass}><span>View Our Reports</span></Link>
-          </div>
-        </ScrollReveal>
+            <p className={`${bodyClass} mt-8 text-sm`}>
+              Explore our programs and reports to learn more about our work and the impact of our initiatives.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <Link to="/programs" className={outlineButtonClass}><span>Explore Our Programs</span></Link>
+              <Link to="/impact" className={outlineButtonClass}><span>View Our Reports</span></Link>
+            </div>
 
-        <ScrollReveal className="max-w-4xl mx-auto mt-12 bg-white dark:bg-slate-800 rounded-[50px] shadow-2xl overflow-hidden border border-gray-100 dark:border-slate-700">
-          <div className="p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8">
-            <Handshake color="#82246d" size={40} className="flex-shrink-0" />
-            <div className="flex-grow text-center md:text-left">
-              <h3 className="text-2xl font-extrabold text-brandGreen uppercase">Get in Touch</h3>
-              <p className="text-brandSlate text-sm font-bold mt-1">
-                To explore collaboration, contact us at{' '}
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+              <p className="text-sm text-brandSlate font-semibold flex-grow">
+                For partnership enquiries, contact us at{' '}
                 <a href="mailto:partnerships@stemgirlsconnect.org" className="text-brandPink underline underline-offset-2">partnerships@stemgirlsconnect.org</a>.
               </p>
+              <a href="mailto:partnerships@stemgirlsconnect.org?subject=Partnership%20Enquiry" className={`flex-shrink-0 ${buttonClass}`}>
+                <span>Partner With Us</span>
+              </a>
             </div>
-            <a
-              href="mailto:partnerships@stemgirlsconnect.org?subject=Partnership%20Enquiry"
-              className={`flex-shrink-0 ${buttonClass}`}
-            >
-              <span>Partner With Us</span>
-            </a>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+        </div>
       </section>
 
       <section id="join-community" className="bg-brandPink py-16 text-white mb-24 relative overflow-hidden">
@@ -280,7 +256,6 @@ const JoinUs: React.FC = () => {
         </div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
       </section>
-
     </div>
   );
 };
