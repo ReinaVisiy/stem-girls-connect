@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Zap, Award, Share2, UserPlus, MessageSquare, GraduationCap, HandHeart, Handshake, ExternalLink, Mail, Users, BookOpen, Megaphone, Search, Wrench, Building2 } from 'lucide-react';
+import { Heart, Zap, Award, Share2, UserPlus, MessageSquare, GraduationCap, HandHeart, Handshake, ExternalLink, CheckCircle2, Mail, Users, BookOpen, Megaphone, Search, Wrench, Building2 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import PageHeader from '../components/PageHeader';
 import Seo from '../components/Seo';
@@ -100,7 +100,6 @@ const JoinUs: React.FC = () => {
             Whether you wish to become a member, contribute your skills as a volunteer or collaborate with us as a partner, there are different ways to be part of our mission.
           </p>
           <p className="mt-4 text-base font-bold text-brandSlate">
-            Jump to:{' '}
             <a href="#membership" className="text-brandPink underline underline-offset-2">Membership</a>
             {' · '}
             <a href="#volunteer" className="text-brandPink underline underline-offset-2">Volunteer</a>
@@ -153,7 +152,7 @@ const JoinUs: React.FC = () => {
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
               {perks.map((perk) => (
                 <li key={perk.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex-shrink-0">{React.cloneElement(perk.icon as React.ReactElement<{ size?: number }>, { size: 24 })}</span>
+                  <CheckCircle2 color="#82246d" size={20} className="mt-1 flex-shrink-0" aria-hidden="true" />
                   <p className="text-base text-brandSlate font-bold leading-relaxed">
                     <span className="font-extrabold text-brandGreen">{perk.title}.</span> {perk.desc}
                   </p>
