@@ -65,8 +65,10 @@ const Contact: React.FC = () => {
             <div className="bg-brandPink/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8">
               <Mail color="#82246d" size={32} />
             </div>
-            <h3 className="text-2xl font-extrabold text-brandGreen mb-4 uppercase tracking-tight">Email Us</h3>
+            <h3 className="text-2xl font-extrabold text-brandGreen mb-4 uppercase tracking-tight">Contact Us</h3>
             <p className="text-brandSlate font-extrabold">{organization.contact.email}</p>
+            <p className="text-brandSlate font-bold mt-4">Phone: <a href={organization.contact.phoneHref} className="text-brandPink underline underline-offset-2">{organization.contact.phone}</a></p>
+            <a href={organization.contact.whatsappHref} className="text-brandPink font-bold underline underline-offset-2 mt-2">WhatsApp</a>
           </ScrollReveal>
 
           <ScrollReveal id="contact-socials" delay={200} className="bg-white dark:bg-slate-800 p-12 rounded-[40px] shadow-xl border border-gray-100 dark:border-slate-700 flex flex-col items-center text-center hover:shadow-2xl transition-all">
