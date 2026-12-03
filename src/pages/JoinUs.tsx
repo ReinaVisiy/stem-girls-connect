@@ -233,7 +233,7 @@ const JoinUs: React.FC = () => {
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
               <p className="text-base text-brandSlate font-bold flex-grow">
                 For partnership enquiries, contact us at{' '}
-                <a href="mailto:partnerships@stemgirlsconnect.org" className="text-brandPink underline underline-offset-2">partnerships@stemgirlsconnect.org</a>.
+                <a href="mailto:partnerships@stemgirlsconnect.org" className="text-brandPink underline underline-offset-2">partnerships@stemgirlsconnect.org</a>, call us at <a href={organization.contact.phoneHref} className="text-brandPink underline underline-offset-2">{organization.contact.phone}</a> or message us on <a href={organization.contact.whatsappHref} className="text-brandPink underline underline-offset-2">WhatsApp</a>.
               </p>
               <a href="mailto:partnerships@stemgirlsconnect.org?subject=Partnership%20Enquiry" className={`flex-shrink-0 ${buttonClass}`}>
                 <span>Partner With Us</span>
