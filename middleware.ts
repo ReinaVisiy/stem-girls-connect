@@ -165,9 +165,16 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
           '<strong>Peer Mentors</strong> &mdash; For students and individuals in the early stages of their STEM journey who wish to learn, grow, exchange knowledge and support their peers.',
           '<strong>Professional Mentors</strong> &mdash; For professionals, researchers and experienced individuals who wish to share their knowledge, guide others and support the next generation of STEM leaders.',
         ]) +
+        h2("What's in it for you?") +
+        ul([
+          '<strong>Mentorship</strong> &mdash; Direct connection with STEM professionals and peers for academic and career growth.',
+          '<strong>Skills</strong> &mdash; Practical STEM and leadership training to help you compete for scholarships, grants, and career opportunities.',
+          '<strong>Opportunities</strong> &mdash; Access to scholarship, grant, and funding opportunities in STEM fields.',
+          '<strong>Networking</strong> &mdash; Connections with peers and professionals across engineering, medical sciences, ICT, agriculture, mathematics, and more.',
+        ]) +
         `<p class="mb-4 text-lg">${link('https://forms.gle/vw5ruqbunzcHWRXD8', 'Apply for Membership')}</p>` +
         h2('Volunteer With Us') +
-        p('Contribute your time, skills and expertise to initiatives that empower girls and young women in STEM. We welcome people from diverse backgrounds who are passionate about our mission.') +
+        p('Make a meaningful contribution to advancing opportunities for girls and young women in STEM by sharing your time, skills and expertise. Whether your interests lie in mentorship, program delivery, research, technology, communications or community outreach, we welcome individuals who share our vision.') +
         ul([
           'Program and event coordination',
           'Training, facilitation and mentorship',
@@ -175,9 +182,9 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
           'Research and community outreach',
           'Technical and administrative support',
         ]) +
-        `<p class="mb-4 text-lg">Send your CV and a short description of how you plan to volunteer to <a class="text-brandPink font-extrabold" href="mailto:volunteer@stemgirlsconnect.org">volunteer@stemgirlsconnect.org</a>.</p>` +
+        `<p class="mb-4 text-lg">To express your interest, send your CV and a brief description of how you would like to contribute to <a class="text-brandPink font-extrabold" href="mailto:volunteer@stemgirlsconnect.org">volunteer@stemgirlsconnect.org</a>.</p>` +
         h2('Partner With Us') +
-        p('Meaningful collaboration is essential to creating lasting opportunities for girls and young women in STEM. STEM Girls Connect welcomes partnerships with educational institutions, research organizations, companies, nonprofits and development partners who share our commitment to gender equality in STEM.') +
+        p('We believe that meaningful and sustainable change is achieved through collaboration. STEM Girls Connect welcomes partnerships with educational institutions, research organizations, companies, nonprofits and development partners committed to advancing gender equity, education and opportunities for girls and young women in STEM.') +
         ul([
           'Program development and implementation',
           'Program and event sponsorship',
@@ -185,8 +192,9 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
           'Educational and community outreach',
           'Research and knowledge sharing',
         ]) +
+        p('Explore our programs and reports to learn more about our work and the impact of our initiatives.') +
         `<p class="mb-4 text-lg">${link('/programs', 'Explore Our Programs')} &nbsp;&middot;&nbsp; ${link('/impact', 'View Our Reports')}</p>` +
-        `<p class="mb-4 text-lg">To explore collaboration, contact us at <a class="text-brandPink font-extrabold" href="mailto:partnerships@stemgirlsconnect.org">partnerships@stemgirlsconnect.org</a>.</p>`
+        `<p class="mb-4 text-lg">For partnership enquiries, contact us at <a class="text-brandPink font-extrabold" href="mailto:partnerships@stemgirlsconnect.org">partnerships@stemgirlsconnect.org</a>.</p>`
     ),
   },
   '/contact': {
@@ -213,14 +221,31 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
         p('Donate via Mobile Money or Orange Money. Your donation is processed securely through Fapshi. Pay by MTN Mobile Money or Orange Money.') +
         `<p class="mb-4 text-lg">${link('https://donate.fapshi.com/13722678', 'Donate Now')}</p>` +
         `<p class="text-brandSlate text-lg leading-relaxed mb-4">See our ${link('/impact', 'Reports & Records')} for details on how funds are used.</p>` +
-        h2('What Your Donation Supports') +
+        h2('Why your support matters') +
+        p('STEM Girls Connect is a nonprofit association in Cameroon helping girls and young women explore STEM, build practical skills, access opportunities, and grow through mentorship and community. Your donation helps us reach more girls and young women with training, mentorship and opportunities that can shape their futures.') +
+        h2('Where your support goes') +
         ul([
-          '<strong>Education and Training</strong> &mdash; Learning opportunities, workshops and skills development.',
-          '<strong>Mentorship</strong> &mdash; Guidance and professional development for girls and young women in STEM.',
-          '<strong>Community Outreach</strong> &mdash; Activities that promote STEM awareness and participation.',
-          '<strong>STEM Initiatives</strong> &mdash; Projects and programs addressing barriers to participation in STEM.',
+          '<strong>Education and training</strong> &mdash; Workshops, learning opportunities and skills development for girls and young women.',
+          '<strong>Mentorship programs</strong> &mdash; Guidance and professional development from mentors in STEM.',
+          '<strong>Community outreach</strong> &mdash; Visits to schools and activities that promote STEM awareness and participation.',
+          '<strong>STEM initiatives</strong> &mdash; Projects and programs that address barriers to participation in STEM.',
         ]) +
-        h2('Interested in Sponsoring Our Work?') +
+        h2('How giving works') +
+        ul([
+          'Tap Donate Now to go to our secure Fapshi donation page.',
+          'Choose your amount. You decide how much to give.',
+          'Pay with MTN Mobile Money or Orange Money.',
+        ]) +
+        h2('Other ways to support') +
+        `<p class="mb-4 text-lg">${link('/join#volunteer', 'Volunteer')} &nbsp;&middot;&nbsp; ${link('/join#partnerships', 'Partner or sponsor')} &nbsp;&middot;&nbsp; ${link('/blog', 'Follow our updates')}</p>` +
+        h2('Questions') +
+        ul([
+          '<strong>Is my donation secure?</strong> Payments are handled by Fapshi, a payment provider. You pay on their page with your own Mobile Money account.',
+          '<strong>How much can I give?</strong> Any amount you choose. Every contribution helps.',
+          '<strong>Can I give another way, or support a specific program?</strong> Yes. Write to us at info@stemgirlsconnect.org and we will be glad to talk it through.',
+          '<strong>How can I see how funds are used?</strong> Our Reports &amp; Records page shares details about our work and activities.',
+        ]) +
+        h2('Interested in sponsoring our work?') +
         p('If your organization is interested in supporting a specific program, sponsoring an initiative or establishing a long-term partnership with STEM Girls Connect, we would be pleased to hear from you.') +
         `<p class="mb-4 text-lg">${link('/join#partnerships', 'Explore Partnership Opportunities')}</p>`
     ),

@@ -4,15 +4,34 @@ import { QRCodeSVG } from 'qrcode.react';
 import ScrollReveal from '../components/ScrollReveal';
 import Seo from '../components/Seo';
 import { useSiteImage } from '../hooks/useSiteImage';
-import { GraduationCap, Heart, Megaphone, Lightbulb } from 'lucide-react';
+import { GraduationCap, Heart, Megaphone, Lightbulb, HandHeart, Handshake, Share2 } from 'lucide-react';
 
 const FAPSHI_DONATE_URL = 'https://donate.fapshi.com/13722678';
 
 const SUPPORTS = [
-  { title: 'Education and Training', desc: 'Learning opportunities, workshops and skills development.', icon: GraduationCap },
-  { title: 'Mentorship', desc: 'Guidance and professional development for girls and young women in STEM.', icon: Heart },
-  { title: 'Community Outreach', desc: 'Activities that promote STEM awareness and participation.', icon: Megaphone },
-  { title: 'STEM Initiatives', desc: 'Projects and programs addressing barriers to participation in STEM.', icon: Lightbulb },
+  { title: 'Education and training', desc: 'Workshops, learning opportunities and skills development for girls and young women.', icon: GraduationCap },
+  { title: 'Mentorship programs', desc: 'Guidance and professional development from mentors in STEM.', icon: Heart },
+  { title: 'Community outreach', desc: 'Visits to schools and activities that promote STEM awareness and participation.', icon: Megaphone },
+  { title: 'STEM initiatives', desc: 'Projects and programs that address barriers to participation in STEM.', icon: Lightbulb },
+];
+
+const STEPS = [
+  { title: 'Tap Donate Now', desc: 'You are taken to our secure Fapshi donation page.' },
+  { title: 'Choose your amount', desc: 'Give what you can. You decide the amount.' },
+  { title: 'Pay with Mobile Money', desc: 'Pay with MTN Mobile Money or Orange Money.' },
+];
+
+const OTHER_WAYS = [
+  { title: 'Volunteer', desc: 'Share your time and skills.', to: '/join#volunteer', icon: HandHeart },
+  { title: 'Partner or sponsor', desc: 'Support a program or initiative.', to: '/join#partnerships', icon: Handshake },
+  { title: 'Spread the word', desc: 'Follow our updates and share our work.', to: '/blog', icon: Share2 },
+];
+
+const FAQ = [
+  { q: 'Is my donation secure?', a: 'Payments are handled by Fapshi, a payment provider. You pay on their page with your own Mobile Money account.' },
+  { q: 'How much can I give?', a: 'Any amount you choose. Every contribution helps.' },
+  { q: 'Can I give another way, or support a specific program?', a: 'Yes. Write to us at info@stemgirlsconnect.org and we will be glad to talk it through.' },
+  { q: 'How can I see how funds are used?', a: 'Our Reports & Records page shares details about our work and activities.' },
 ];
 
 const Donate: React.FC = () => {
@@ -57,7 +76,35 @@ const Donate: React.FC = () => {
         </div>
       </section>
 
-      <section id="donate" className="container mx-auto px-6 pt-24 pb-24">
+      <section id="why" className="container mx-auto px-6 pt-16 pb-10">
+        <ScrollReveal className="max-w-3xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-brandGreen uppercase tracking-tighter">Why your support matters</h2>
+          <div className="h-1 w-16 bg-brandPink mt-3 mb-6 rounded-full"></div>
+          <p className="text-brandSlate font-semibold leading-relaxed">
+            STEM Girls Connect is a nonprofit association in Cameroon helping girls and young women explore STEM, build practical skills, access opportunities, and grow through mentorship and community.
+          </p>
+          <p className="text-brandSlate font-semibold leading-relaxed mt-4">
+            Your donation helps us reach more girls and young women with training, mentorship and opportunities that can shape their futures.
+          </p>
+        </ScrollReveal>
+      </section>
+
+      <section id="donation-supports" className="container mx-auto px-6 pb-10">
+        <ScrollReveal className="max-w-3xl mx-auto">
+          <h3 className="mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Where your support goes</h3>
+          <div className="grid grid-cols-2 gap-3">
+            {SUPPORTS.map(({ title, desc, icon: Icon }) => (
+              <div key={title} className="bg-[#486e7c]/5 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-slate-700 p-4 flex flex-col gap-2">
+                <Icon color="#82246d" size={22} />
+                <h4 className="text-sm font-extrabold text-brandGreen leading-snug">{title}</h4>
+                <p className="text-brandSlate text-xs font-semibold leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
+      </section>
+
+      <section id="donate" className="container mx-auto px-6 pt-6 pb-14">
         <ScrollReveal className="max-w-xl mx-auto bg-white dark:bg-slate-800 p-12 rounded-[50px] shadow-2xl border-2 border-brandPink/10 flex flex-col items-center text-center hover:border-brandPink transition-all duration-300">
           <h3 className="text-2xl font-extrabold text-brandGreen mb-6 uppercase tracking-tight">Donate via Mobile Money or Orange Money</h3>
           <p className="text-brandSlate text-sm font-bold mb-10 leading-relaxed">
@@ -80,26 +127,56 @@ const Donate: React.FC = () => {
         </ScrollReveal>
       </section>
 
-      <section id="donation-supports" className="container mx-auto px-6 pb-16">
-        <ScrollReveal className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-brandGreen uppercase tracking-tighter">What Your Donation Supports</h2>
-          <div className="h-1.5 w-24 bg-brandPink mx-auto mt-4 rounded-full"></div>
+      <section id="how-it-works" className="container mx-auto px-6 pb-12">
+        <ScrollReveal className="max-w-3xl mx-auto">
+          <h3 className="mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">How giving works</h3>
+          <ol className="grid sm:grid-cols-3 gap-3">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="bg-[#486e7c]/5 dark:bg-white/5 rounded-2xl border border-gray-100 dark:border-slate-700 p-4">
+                <span className="text-brandPink font-extrabold text-sm">Step {i + 1}</span>
+                <h4 className="text-sm font-extrabold text-brandGreen mt-1">{step.title}</h4>
+                <p className="text-brandSlate text-xs font-semibold leading-relaxed mt-1">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
         </ScrollReveal>
-        <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {SUPPORTS.map(({ title, desc, icon: Icon }, i) => (
-            <ScrollReveal key={title} delay={i * 80} className="bg-[#486e7c]/5 dark:bg-white/5 p-8 rounded-[40px] border border-gray-100 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl transition-all">
-              <div className="mb-5 p-4 bg-white dark:bg-slate-800 rounded-2xl shadow-sm w-fit"><Icon color="#82246d" size={32} /></div>
-              <h3 className="text-xl font-extrabold text-brandGreen mb-3 uppercase tracking-tight">{title}</h3>
-              <p className="text-brandSlate font-bold leading-relaxed">{desc}</p>
-            </ScrollReveal>
-          ))}
+      </section>
+
+      <section id="other-ways" className="bg-[#486e7c]/5 dark:bg-white/5 py-12">
+        <div className="container mx-auto px-6">
+          <ScrollReveal className="max-w-3xl mx-auto">
+            <h3 className="mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Other ways to support</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {OTHER_WAYS.map(({ title, desc, to, icon: Icon }) => (
+                <Link key={title} to={to} className="bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 p-4 flex flex-col gap-2 hover:border-brandPink transition-all">
+                  <Icon color="#82246d" size={22} />
+                  <h4 className="text-sm font-extrabold text-brandGreen leading-snug">{title}</h4>
+                  <p className="text-brandSlate text-xs font-semibold leading-relaxed">{desc}</p>
+                </Link>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
+      <section id="faq" className="container mx-auto px-6 py-12">
+        <ScrollReveal className="max-w-3xl mx-auto">
+          <h3 className="mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Questions</h3>
+          <dl className="space-y-4">
+            {FAQ.map(({ q, a }) => (
+              <div key={q}>
+                <dt className="text-sm font-extrabold text-brandGreen">{q}</dt>
+                <dd className="text-sm text-brandSlate font-semibold leading-relaxed mt-1">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </ScrollReveal>
+      </section>
+
       <section id="sponsor" className="container mx-auto px-6">
-        <ScrollReveal className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl font-extrabold text-brandGreen uppercase tracking-tight mb-4">Interested in Sponsoring Our Work?</h2>
-          <p className="text-brandSlate font-bold leading-relaxed mb-8">
+        <ScrollReveal className="max-w-3xl mx-auto">
+          <h3 className="text-xl font-extrabold text-brandGreen uppercase tracking-tight mb-3">Interested in sponsoring our work?</h3>
+          <p className="text-brandSlate font-semibold leading-relaxed mb-6">
             If your organization is interested in supporting a specific program, sponsoring an initiative or establishing a long-term partnership with STEM Girls Connect, we would be pleased to hear from you.
           </p>
           <Link
