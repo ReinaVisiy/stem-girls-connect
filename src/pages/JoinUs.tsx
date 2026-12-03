@@ -65,12 +65,12 @@ const JoinUs: React.FC = () => {
 
   const buttonClass = "inline-flex items-center justify-center space-x-3 bg-brandPink text-white px-8 py-4 rounded-2xl font-extrabold hover:scale-105 transition-all shadow-lg shadow-brandPink/20 uppercase tracking-widest text-sm";
   const outlineButtonClass = "inline-flex items-center justify-center space-x-3 bg-white dark:bg-slate-800 text-brandPink border-2 border-brandPink/20 px-6 py-3 rounded-2xl font-extrabold hover:border-brandPink transition-all uppercase tracking-widest text-xs";
-  const bodyClass = "text-brandSlate font-semibold leading-relaxed";
+  const bodyClass = "text-brandSlate text-lg font-bold leading-relaxed";
 
   const SectionHeading = ({ children }: { children: React.ReactNode }) => (
     <div className="mb-6">
-      <h2 className="text-2xl md:text-3xl font-extrabold text-brandGreen uppercase tracking-tighter">{children}</h2>
-      <div className="h-1 w-16 bg-brandPink mt-3 rounded-full"></div>
+      <h2 className="text-3xl md:text-4xl font-extrabold text-brandGreen uppercase tracking-tighter">{children}</h2>
+      <div className="h-1.5 w-24 bg-brandPink mt-4 rounded-full"></div>
     </div>
   );
 
@@ -96,10 +96,10 @@ const JoinUs: React.FC = () => {
 
       <section id="choose-your-path" className="container mx-auto px-6 pt-12 pb-10">
         <ScrollReveal className="max-w-3xl mx-auto">
-          <p className={`${bodyClass} text-lg`}>
+          <p className={bodyClass}>
             Whether you wish to become a member, contribute your skills as a volunteer or collaborate with us as a partner, there are different ways to be part of our mission.
           </p>
-          <p className="mt-4 text-sm font-bold text-brandSlate">
+          <p className="mt-4 text-base font-bold text-brandSlate">
             Jump to:{' '}
             <a href="#membership" className="text-brandPink underline underline-offset-2">Membership</a>
             {' · '}
@@ -136,19 +136,25 @@ const JoinUs: React.FC = () => {
               Through membership, you can connect with like-minded people, share experiences, access opportunities for personal and professional development, and help advance our mission.
             </p>
 
-            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Membership categories</h3>
-            <div className="grid grid-cols-2 gap-3">
+            <h3 className="mt-10 mb-4 text-xl font-extrabold text-brandGreen uppercase tracking-tight">Membership categories</h3>
+            <div className="space-y-5">
               {categories.map((c) => (
-                <MiniCard key={c.title} icon={c.icon} title={c.title} desc={c.desc} tint="soft" />
+                <div key={c.title} className="bg-[#486e7c]/5 dark:bg-white/5 rounded-[32px] border border-gray-100 dark:border-slate-700 p-6 flex items-start gap-5">
+                  <div className="p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-sm flex-shrink-0">{c.icon}</div>
+                  <div>
+                    <h4 className="text-xl font-extrabold text-brandGreen uppercase tracking-tight mb-2">{c.title}</h4>
+                    <p className="text-brandSlate text-base font-bold leading-relaxed">{c.desc}</p>
+                  </div>
+                </div>
               ))}
             </div>
 
-            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">What's in it for you?</h3>
+            <h3 className="mt-10 mb-4 text-xl font-extrabold text-brandGreen uppercase tracking-tight">What's in it for you?</h3>
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
               {perks.map((perk) => (
                 <li key={perk.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex-shrink-0">{React.cloneElement(perk.icon as React.ReactElement<{ size?: number }>, { size: 20 })}</span>
-                  <p className="text-sm text-brandSlate font-semibold leading-relaxed">
+                  <span className="mt-0.5 flex-shrink-0">{React.cloneElement(perk.icon as React.ReactElement<{ size?: number }>, { size: 24 })}</span>
+                  <p className="text-base text-brandSlate font-bold leading-relaxed">
                     <span className="font-extrabold text-brandGreen">{perk.title}.</span> {perk.desc}
                   </p>
                 </li>
@@ -156,7 +162,7 @@ const JoinUs: React.FC = () => {
             </ul>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-              <p className="text-sm text-brandSlate font-semibold flex-grow">
+              <p className="text-base text-brandSlate font-bold flex-grow">
                 Complete the official membership form to become a registered member of STEM Girls Connect.
               </p>
               <a href={organization.forms.membership} target="_blank" rel="noopener noreferrer" className={`flex-shrink-0 ${buttonClass}`}>
@@ -179,7 +185,7 @@ const JoinUs: React.FC = () => {
               Whether your interests lie in mentorship, program delivery, research, technology, communications or community outreach, we welcome individuals who share our vision.
             </p>
 
-            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Ways to volunteer</h3>
+            <h3 className="mt-10 mb-4 text-xl font-extrabold text-brandGreen uppercase tracking-tight">Ways to volunteer</h3>
             <div className="grid grid-cols-2 gap-3">
               {volunteerWays.map((w) => (
                 <MiniCard key={w.title} icon={w.icon} title={w.title} tint="white" />
@@ -187,7 +193,7 @@ const JoinUs: React.FC = () => {
             </div>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-              <p className="text-sm text-brandSlate font-semibold flex-grow">
+              <p className="text-base text-brandSlate font-bold flex-grow">
                 To express your interest, send your CV and a brief description of how you would like to contribute to{' '}
                 <a href="mailto:volunteer@stemgirlsconnect.org" className="text-brandPink underline underline-offset-2">volunteer@stemgirlsconnect.org</a>.
               </p>
@@ -210,14 +216,14 @@ const JoinUs: React.FC = () => {
               STEM Girls Connect welcomes partnerships with educational institutions, research organizations, companies, nonprofits and development partners committed to advancing gender equity, education and opportunities for girls and young women in STEM.
             </p>
 
-            <h3 className="mt-8 mb-3 text-sm font-extrabold text-brandGreen uppercase tracking-widest">Areas of collaboration</h3>
+            <h3 className="mt-10 mb-4 text-xl font-extrabold text-brandGreen uppercase tracking-tight">Areas of collaboration</h3>
             <div className="grid grid-cols-2 gap-3">
               {collaborationAreas.map((w) => (
                 <MiniCard key={w.title} icon={w.icon} title={w.title} tint="soft" />
               ))}
             </div>
 
-            <p className={`${bodyClass} mt-8 text-sm`}>
+            <p className={`${bodyClass} mt-8`}>
               Explore our programs and reports to learn more about our work and the impact of our initiatives.
             </p>
             <div className="mt-3 flex flex-wrap gap-3">
@@ -226,7 +232,7 @@ const JoinUs: React.FC = () => {
             </div>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-              <p className="text-sm text-brandSlate font-semibold flex-grow">
+              <p className="text-base text-brandSlate font-bold flex-grow">
                 For partnership enquiries, contact us at{' '}
                 <a href="mailto:partnerships@stemgirlsconnect.org" className="text-brandPink underline underline-offset-2">partnerships@stemgirlsconnect.org</a>.
               </p>

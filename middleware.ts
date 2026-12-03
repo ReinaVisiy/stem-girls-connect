@@ -240,7 +240,6 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
         `<p class="mb-4 text-lg">${link('/join#volunteer', 'Volunteer')} &nbsp;&middot;&nbsp; ${link('/join#partnerships', 'Partner or sponsor')} &nbsp;&middot;&nbsp; ${link('/blog', 'Follow our updates')}</p>` +
         h2('Questions') +
         ul([
-          '<strong>Is my donation secure?</strong> Payments are handled by Fapshi, a payment provider. You pay on their page with your own Mobile Money account.',
           '<strong>How much can I give?</strong> Any amount you choose. Every contribution helps.',
           '<strong>Can I give another way, or support a specific program?</strong> Yes. Write to us at info@stemgirlsconnect.org and we will be glad to talk it through.',
           '<strong>How can I see how funds are used?</strong> Our Reports &amp; Records page shares details about our work and activities.',
