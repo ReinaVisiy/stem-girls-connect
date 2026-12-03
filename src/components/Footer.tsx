@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Linkedin, Instagram, Youtube, Mail, MapPin } from 'lucide-react';
+import { Facebook, Linkedin, Instagram, Youtube, Mail, MapPin, Phone } from 'lucide-react';
 import { organization } from '../config/organization';
 import TikTokIcon from './icons/TikTokIcon';
 import NewsletterForm from './NewsletterForm';
@@ -67,6 +67,10 @@ const Footer: React.FC = () => {
               <li className="flex items-center space-x-3">
                 <Mail color="#82246d" size={18} className="flex-shrink-0" />
                 <span>{organization.contact.email}</span>
+              </li>
+              <li className="flex items-start space-x-3">
+                <Phone color="#82246d" size={18} className="flex-shrink-0 mt-1" />
+                <span><a href={organization.contact.phoneHref} className="hover:underline">{organization.contact.phone}</a> · <a href={organization.contact.whatsappHref} className="hover:underline">WhatsApp</a></span>
               </li>
               <li className="flex items-start space-x-3">
                 <MapPin color="#82246d" size={18} className="flex-shrink-0 mt-1" />
