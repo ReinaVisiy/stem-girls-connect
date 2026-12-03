@@ -4,8 +4,16 @@ import { QRCodeSVG } from 'qrcode.react';
 import ScrollReveal from '../components/ScrollReveal';
 import Seo from '../components/Seo';
 import { useSiteImage } from '../hooks/useSiteImage';
+import { GraduationCap, Heart, Megaphone, Lightbulb } from 'lucide-react';
 
 const FAPSHI_DONATE_URL = 'https://donate.fapshi.com/13722678';
+
+const SUPPORTS = [
+  { title: 'Education and Training', desc: 'Learning opportunities, workshops and skills development.', icon: GraduationCap },
+  { title: 'Mentorship', desc: 'Guidance and professional development for girls and young women in STEM.', icon: Heart },
+  { title: 'Community Outreach', desc: 'Activities that promote STEM awareness and participation.', icon: Megaphone },
+  { title: 'STEM Initiatives', desc: 'Projects and programs addressing barriers to participation in STEM.', icon: Lightbulb },
+];
 
 const Donate: React.FC = () => {
   const heroPhoto = useSiteImage(
@@ -69,6 +77,37 @@ const Donate: React.FC = () => {
             <QRCodeSVG value={FAPSHI_DONATE_URL} size={180} fgColor="#82246d" title="QR code linking to the STEM Girls Connect donation page" />
           </div>
           <p className="text-brandSlate text-xs font-bold mt-4 uppercase tracking-widest">Or scan to donate from your phone.</p>
+        </ScrollReveal>
+      </section>
+
+      <section id="donation-supports" className="container mx-auto px-6 pb-16">
+        <ScrollReveal className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-brandGreen uppercase tracking-tighter">What Your Donation Supports</h2>
+          <div className="h-1.5 w-24 bg-brandPink mx-auto mt-4 rounded-full"></div>
+        </ScrollReveal>
+        <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {SUPPORTS.map(({ title, desc, icon: Icon }, i) => (
+            <ScrollReveal key={title} delay={i * 80} className="bg-[#486e7c]/5 dark:bg-white/5 p-8 rounded-[40px] border border-gray-100 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl transition-all">
+              <div className="mb-5 p-4 bg-white dark:bg-slate-800 rounded-2xl shadow-sm w-fit"><Icon color="#82246d" size={32} /></div>
+              <h3 className="text-xl font-extrabold text-brandGreen mb-3 uppercase tracking-tight">{title}</h3>
+              <p className="text-brandSlate font-bold leading-relaxed">{desc}</p>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      <section id="sponsor" className="container mx-auto px-6">
+        <ScrollReveal className="max-w-3xl mx-auto text-center">
+          <h2 className="text-2xl font-extrabold text-brandGreen uppercase tracking-tight mb-4">Interested in Sponsoring Our Work?</h2>
+          <p className="text-brandSlate font-bold leading-relaxed mb-8">
+            If your organization is interested in supporting a specific program, sponsoring an initiative or establishing a long-term partnership with STEM Girls Connect, we would be pleased to hear from you.
+          </p>
+          <Link
+            to="/join#partnerships"
+            className="inline-flex items-center justify-center bg-brandPink text-white px-8 py-4 rounded-2xl font-extrabold hover:scale-105 transition-all shadow-lg shadow-brandPink/20 uppercase tracking-widest text-sm"
+          >
+            Explore Partnership Opportunities
+          </Link>
         </ScrollReveal>
       </section>
     </div>
