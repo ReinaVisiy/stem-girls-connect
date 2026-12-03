@@ -45,6 +45,9 @@ const GIRLHOOD_PAGE_COPY = {
 } as const;
 
 const CONTACT_EMAIL = 'info@stemgirlsconnect.org';
+const CONTACT_PHONE = '+237 681 05 70 47';
+const CONTACT_PHONE_HREF = 'tel:+237681057047';
+const CONTACT_WHATSAPP = 'https://wa.me/237681057047';
 const CONTACT_LOCATION = 'Foumban, West Region, Cameroon';
 
 /** decodeURIComponent that returns null instead of throwing on malformed %-escapes (-> 404, not a 500). */
@@ -194,7 +197,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
         ]) +
         p('Explore our programs and reports to learn more about our work and the impact of our initiatives.') +
         `<p class="mb-4 text-lg">${link('/programs', 'Explore Our Programs')} &nbsp;&middot;&nbsp; ${link('/impact', 'View Our Reports')}</p>` +
-        `<p class="mb-4 text-lg">For partnership enquiries, contact us at <a class="text-brandPink font-extrabold" href="mailto:partnerships@stemgirlsconnect.org">partnerships@stemgirlsconnect.org</a>.</p>`
+        `<p class="mb-4 text-lg">For partnership enquiries, contact us at <a class="text-brandPink font-extrabold" href="mailto:partnerships@stemgirlsconnect.org">partnerships@stemgirlsconnect.org</a>, call us at <a href="${CONTACT_PHONE_HREF}">${CONTACT_PHONE}</a> or message us on <a href="${CONTACT_WHATSAPP}">WhatsApp</a>.</p>`
     ),
   },
   '/contact': {
@@ -206,7 +209,8 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
         p(`Headquarters: ${CONTACT_LOCATION}`) +
         `<p class="mb-4 text-brandSlate text-lg"><a class="text-brandPink font-extrabold" href="mailto:${CONTACT_EMAIL}">${escapeHtml(
           CONTACT_EMAIL
-        )}</a></p>`
+        )}</a></p>` +
+        `<p class="mb-4 text-lg">Phone: <a href="${CONTACT_PHONE_HREF}">${CONTACT_PHONE}</a> · <a href="${CONTACT_WHATSAPP}">WhatsApp</a></p>`
     ),
   },
   '/donate': {

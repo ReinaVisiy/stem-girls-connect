@@ -15,6 +15,9 @@ export const organization = {
 
   contact: {
     email: 'info@stemgirlsconnect.org',
+    phone: '+237 681 05 70 47',
+    phoneHref: 'tel:+237681057047',
+    whatsappHref: 'https://wa.me/237681057047',
     location: 'Foumban, West Region, Cameroon',
   },
 
