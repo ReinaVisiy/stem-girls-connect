@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { formatPageTitle } from '../../shared/pageTitle';
 import { organization } from '../config/organization';
 
 interface SeoProps {
@@ -15,7 +16,7 @@ interface SeoProps {
  */
 const Seo = ({ title, description, path }: SeoProps) => {
   useEffect(() => {
-    document.title = title;
+    document.title = formatPageTitle(title);
 
     let descriptionTag = document.querySelector('meta[name="description"]');
     if (!descriptionTag) {

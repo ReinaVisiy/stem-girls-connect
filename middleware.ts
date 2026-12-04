@@ -2,6 +2,7 @@ import { GIRLHOOD_SUBPATHS, isGirlhoodSubPath } from './shared/girlhoodRoutes.js
 import { cohortSlugFromPath, HVI_STEM_LINK_LABEL, HVI_STEM_PATH, HVI_STEM_SLUG, isHviStemPost, normalizeHviContent } from './shared/hviStem.js';
 import { isOptimizable, srcSetFor } from './shared/imageSrcSet.js';
 import { HOME_DESCRIPTION, HOME_INTRO, HOME_TITLE } from './shared/homeMeta.js';
+import { formatPageTitle } from './shared/pageTitle.js';
 import { GIRLHOOD_DESCRIPTION } from './shared/girlhoodMeta.js';
 import { programmeOverview } from './src/features/hviStem/content.js';
 import { copy as girlhoodCopy } from './src/features/girlhood/config/copy.js';
@@ -272,7 +273,7 @@ function excerpt(body: string, maxLen = 155): string {
 }
 
 function injectMeta(html: string, meta: RouteMeta, canonicalUrl: string): string {
-  const title = escapeHtml(meta.title);
+  const title = escapeHtml(formatPageTitle(meta.title));
   const description = escapeHtml(meta.description);
   const image = meta.image ?? DEFAULT_IMAGE;
   const imageAlt = escapeHtml(meta.imageAlt ?? DEFAULT_IMAGE_ALT);
