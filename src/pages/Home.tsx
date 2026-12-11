@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ArrowRight } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
+import HolidayHero from '../components/holiday/HolidayHero';
 import Seo from '../components/Seo';
 import Partners from '../components/Partners';
 import PostCard, { Post } from '../components/PostCard';
@@ -58,6 +59,8 @@ const Home: React.FC = () => {
         {/* Brand-colored overlay: deep purple wash + dark gradient for text contrast, in both light and dark mode */}
         <div className="absolute inset-0 bg-gradient-to-b from-brandPink/85 via-brandPink/75 to-slate-900/85" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+
+        <HolidayHero />
 
         <div className="relative z-10 container mx-auto px-6 py-24">
           <ScrollReveal>

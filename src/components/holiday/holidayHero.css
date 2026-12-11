@@ -1,0 +1,276 @@
+.holiday-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  color: white;
+  pointer-events: none;
+  --holiday-star: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+}
+
+.holiday-hero__ornaments {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: clamp(1.25rem, 4vw, 4rem);
+  inline-size: clamp(8.3rem, 17vw, 15.5rem);
+  block-size: clamp(7rem, 13vw, 12.5rem);
+}
+
+.holiday-hero__ornament {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--ornament-position);
+  display: grid;
+  justify-items: center;
+  inline-size: var(--ornament-size);
+}
+
+.holiday-hero__ornament::before {
+  content: '';
+  inline-size: 1px;
+  block-size: var(--ornament-drop);
+  background: linear-gradient(transparent, rgb(255 255 255 / 88%));
+}
+
+.holiday-hero__ornament--left {
+  --ornament-position: 0%;
+  --ornament-size: clamp(1.85rem, 3.8vw, 3.55rem);
+  --ornament-drop: clamp(2.3rem, 5.5vw, 5.2rem);
+}
+
+.holiday-hero__ornament--center {
+  --ornament-position: 37%;
+  --ornament-size: clamp(2.6rem, 5.65vw, 5.1rem);
+  --ornament-drop: clamp(3.1rem, 8.1vw, 6.5rem);
+}
+
+.holiday-hero__ornament--right {
+  --ornament-position: 78%;
+  --ornament-size: clamp(1.55rem, 3.2vw, 3rem);
+  --ornament-drop: clamp(1.3rem, 4vw, 3.7rem);
+}
+
+.holiday-hero__bauble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 24%), transparent 70%), color-mix(in srgb, var(--color-brandPink) 45%, transparent);
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 14%), 0 3px 18px rgb(15 23 42 / 23%);
+}
+
+.holiday-hero__bauble::before {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: 40%;
+  inline-size: 20%;
+  block-size: 4px;
+  content: '';
+  border-radius: 2px 2px 0 0;
+  background: rgb(255 255 255 / 88%);
+}
+
+.holiday-hero__bauble::after {
+  inline-size: 65%;
+  aspect-ratio: 1;
+  content: '';
+  background: rgb(255 255 255 / 92%);
+  clip-path: var(--holiday-star);
+}
+
+.holiday-hero__ornament--left .holiday-hero__bauble::after {
+  inline-size: 51%;
+  rotate: 45deg;
+}
+
+.holiday-hero__sparkles {
+  position: absolute;
+  inset-inline-end: clamp(1.5rem, 5.4vw, 5.5rem);
+  inset-block-end: clamp(1.6rem, 7vw, 6rem);
+  inline-size: clamp(3.5rem, 10vw, 9rem);
+  block-size: clamp(2.4rem, 7vw, 6rem);
+}
+
+.holiday-hero__sparkles span,
+.holiday-hero__greeting-star::before {
+  background: currentColor;
+  clip-path: var(--holiday-star);
+}
+
+.holiday-hero__sparkles span {
+  position: absolute;
+  inline-size: var(--sparkle-size);
+  aspect-ratio: 1;
+}
+
+.holiday-hero__sparkles span:nth-child(1) {
+  inset: 5% 22% auto auto;
+  --sparkle-size: clamp(.9rem, 2.9vw, 2.5rem);
+  opacity: .8;
+}
+
+.holiday-hero__sparkles span:nth-child(2) {
+  inset: 57% 3% auto auto;
+  --sparkle-size: clamp(.55rem, 1.4vw, 1.1rem);
+  opacity: .75;
+}
+
+.holiday-hero__sparkles span:nth-child(3) {
+  inset: 57% auto auto 9%;
+  --sparkle-size: clamp(.5rem, 1vw, .85rem);
+  opacity: .55;
+}
+
+.holiday-hero__greeting {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: clamp(1.4rem, 3.5vw, 3.5rem);
+  display: flex;
+}
+
+.holiday-hero__greeting p {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.1vw, .88rem);
+  width: max-content;
+  margin: 0;
+  padding: .42rem clamp(.65rem, 1.6vw, 1.15rem) .48rem .55rem;
+  border: 1px solid rgb(255 255 255 / 52%);
+  border-radius: .45rem 1.7rem 1.7rem .45rem;
+  background: linear-gradient(108deg, rgb(15 23 42 / 88%), color-mix(in srgb, var(--color-brandPink) 75%, #0f172a));
+  box-shadow: 0 3px 16px rgb(15 23 42 / 28%);
+  font-family: Georgia, serif;
+  font-size: clamp(1.25rem, 2.6vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.holiday-hero__greeting-star {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(1.6rem, 3vw, 2.55rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 50%;
+}
+
+.holiday-hero__greeting-star::before {
+  inline-size: 62%;
+  aspect-ratio: 1;
+  content: '';
+}
+
+.holiday-hero__firework {
+  position: absolute;
+}
+
+.holiday-hero__firework--upper {
+  inset-inline-end: clamp(2.75rem, 10vw, 11rem);
+  inset-block-start: clamp(2.9rem, 11vw, 10.5rem);
+  --firework-radius: clamp(2.2rem, 7vw, 5.6rem);
+  --burst-delay: 0s;
+}
+
+.holiday-hero__firework--lower {
+  inset-inline-end: clamp(4.1rem, 17vw, 17rem);
+  inset-block-end: clamp(3.15rem, 14vw, 11rem);
+  --firework-radius: clamp(2.85rem, 11vw, 8.15rem);
+  --burst-delay: .22s;
+}
+
+.holiday-hero__firework span {
+  position: absolute;
+  --ray-distance: var(--firework-radius);
+}
+
+.holiday-hero__firework span:nth-child(even) {
+  --ray-distance: calc(var(--firework-radius) * .73);
+}
+
+.holiday-hero__firework span::before,
+.holiday-hero__firework span::after {
+  position: absolute;
+  content: '';
+  border-radius: 100%;
+  pointer-events: none;
+}
+
+.holiday-hero__firework span::before {
+  inset-block-start: -1px;
+  inline-size: clamp(.7rem, 2.25vw, 1.9rem);
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, white);
+  box-shadow: 0 0 8px rgb(255 255 255 / 38%);
+  opacity: .78;
+  transform: translateX(calc(var(--ray-distance) * .62));
+}
+
+.holiday-hero__firework span::after {
+  inset-block-start: -1.5px;
+  inline-size: 3px;
+  block-size: 3px;
+  background: white;
+  opacity: .45;
+  transform: translateX(var(--ray-distance));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-hero__firework span::before {
+    animation: holiday-hero-burst 1.8s var(--burst-delay) cubic-bezier(.15, .62, .34, 1) both;
+  }
+
+  @keyframes holiday-hero-burst {
+    0% {
+      opacity: 0;
+      transform: translateX(calc(var(--ray-distance) * .1)) scaleX(.25);
+    }
+
+    22% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: .68;
+      transform: translateX(calc(var(--ray-distance) * .62));
+    }
+  }
+}
+
+@media (max-width: 639px) {
+  .holiday-hero__ornaments {
+    inset-inline-end: .9rem;
+    inline-size: 5.25rem;
+    block-size: 5.5rem;
+  }
+
+  .holiday-hero__ornament--left {
+    display: none;
+  }
+
+  .holiday-hero__ornament--center {
+    --ornament-position: 7%;
+    --ornament-size: 2.25rem;
+    --ornament-drop: 2.3rem;
+  }
+
+  .holiday-hero__ornament--right {
+    --ornament-position: 68%;
+    --ornament-size: 1.45rem;
+    --ornament-drop: 1rem;
+  }
+
+  .holiday-hero__firework--upper {
+    inset-inline-end: 2.9rem;
+    inset-block-start: 2.8rem;
+    --firework-radius: 1.55rem;
+  }
+
+  .holiday-hero__firework--lower {
+    inset-inline-end: 4.15rem;
+    inset-block-end: 3rem;
+    --firework-radius: 2.3rem;
+  }
+}
