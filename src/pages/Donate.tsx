@@ -121,6 +121,13 @@ const Donate: React.FC = () => {
             Donate Now
           </a>
 
+          <p className="mb-8 w-full text-sm font-bold leading-relaxed text-brandSlate">
+            For international donations, reach out to us at{' '}
+            <a href="mailto:info@stemgirlsconnect.org" className="text-brandGreen underline underline-offset-2 [overflow-wrap:anywhere]">
+              info@stemgirlsconnect.org
+            </a>.
+          </p>
+
           <div className="p-4 bg-gray-50 dark:bg-slate-700 rounded-2xl border border-gray-100 dark:border-slate-700">
             <QRCodeSVG value={FAPSHI_DONATE_URL} size={180} fgColor="#82246d" title="QR code linking to the STEM Girls Connect donation page" />
           </div>

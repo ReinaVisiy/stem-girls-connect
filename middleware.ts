@@ -225,6 +225,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
         ) +
         p('Donate via Mobile Money or Orange Money. Your donation is processed securely through Fapshi. Pay by MTN Mobile Money or Orange Money.') +
         `<p class="mb-4 text-lg">${link('https://donate.fapshi.com/13722678', 'Donate Now')}</p>` +
+        `<p class="mb-4 text-lg">For international donations, reach out to us at ${link('mailto:info@stemgirlsconnect.org', 'info@stemgirlsconnect.org')}.</p>` +
         `<p class="text-brandSlate text-lg leading-relaxed mb-4">See our ${link('/impact', 'Reports & Records')} for details on how funds are used.</p>` +
         h2('Why your support matters') +
         p('STEM Girls Connect is a nonprofit association in Cameroon helping girls and young women explore STEM, build practical skills, access opportunities, and grow through mentorship and community. Your donation helps us reach more girls and young women with training, mentorship and opportunities that can shape their futures.') +
