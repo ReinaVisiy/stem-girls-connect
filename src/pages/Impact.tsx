@@ -19,7 +19,7 @@ interface Stat {
 
 function formatReportDate(iso: string | null) {
   if (!iso) return null;
-  return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 const Impact: React.FC = () => {
@@ -103,8 +103,9 @@ const Impact: React.FC = () => {
                   <h3 className="text-lg font-extrabold text-brandGreen mb-2 uppercase tracking-tight">{report.title}</h3>
                   {(report.start_date || report.end_date) && (
                     <p className="text-brandPink text-xs font-extrabold uppercase tracking-widest mb-3">
-                      {formatReportDate(report.start_date)}
-                      {report.end_date && ` – ${formatReportDate(report.end_date)}`}
+                      {formatReportDate(report.start_date ?? report.end_date)}
+                      {report.start_date && report.end_date && report.start_date !== report.end_date &&
+                        ` – ${formatReportDate(report.end_date)}`}
                     </p>
                   )}
                   {report.description && (
