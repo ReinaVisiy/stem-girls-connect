@@ -27,6 +27,7 @@ export interface ReportUrls {
 /** Report fields that are safe to return from public API routes. */
 export interface PublicReport extends ReportUrls {
   id: number;
+  program_url?: string;
   title: string;
   description: string | null;
   start_date: string | null;
