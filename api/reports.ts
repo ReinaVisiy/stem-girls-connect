@@ -1,13 +1,19 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getSupabaseClient } from './_lib/supabase.js';
 import { toPublicReport, type PublicReport } from '../src/lib/reportUrls.js';
+import { HVI_STEM_TEMPLATE, isSupportedTemplate } from '../src/lib/programTemplates.js';
 
-import { SUPPORTED_PAGE_TEMPLATES } from '../src/lib/programTemplates.js';
+interface LinkedCohort {
+  slug: string;
+  published: boolean;
+  report_url: string | null;
+}
 
 interface LinkedProgram {
   slug: string;
   published: boolean;
   page_template: string;
+  program_cohorts: LinkedCohort[];
 }
 
 interface ReportProgramLink {
@@ -15,14 +21,21 @@ interface ReportProgramLink {
   programs: LinkedProgram | LinkedProgram[] | null;
 }
 
-function getProgramUrl(links: ReportProgramLink[]): string | undefined {
+function getProgramUrl(links: ReportProgramLink[], reportUrl: string): string | undefined {
   const program = [...links]
     .sort((a, b) => a.display_order - b.display_order)
     .map(({ programs }) => Array.isArray(programs) ? programs[0] : programs)
     .find((candidate) => candidate?.published &&
-      SUPPORTED_PAGE_TEMPLATES.some((template) => template === candidate.page_template));
+      isSupportedTemplate(candidate.page_template));
 
-  return program ? `/programs/${encodeURIComponent(program.slug)}` : undefined;
+  if (!program) return undefined;
+
+  const programUrl = `/programs/${encodeURIComponent(program.slug)}`;
+  const cohort = program.page_template === HVI_STEM_TEMPLATE
+    ? program.program_cohorts.find((candidate) => candidate.published && candidate.report_url === reportUrl)
+    : undefined;
+
+  return cohort ? `${programUrl}/cohorts/${encodeURIComponent(cohort.slug)}` : programUrl;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -34,7 +47,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
       .from('reports')
-      .select('id, title, description, start_date, end_date, display_order, file_path, download_name, file_url, program_reports(display_order, programs(slug, published, page_template))')
+      .select('id, title, description, start_date, end_date, display_order, file_path, download_name, file_url, program_reports(display_order, programs(slug, published, page_template, program_cohorts(slug, published, report_url:content->>report)))')
       .order('display_order')
       .order('id');
 
@@ -46,7 +59,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const report = toPublicReport(supabaseUrl, row);
         if (!report) return null;
 
-        const programUrl = getProgramUrl(row.program_reports ?? []);
+        const programUrl = getProgramUrl(row.program_reports ?? [], report.view_url);
         return programUrl ? { ...report, program_url: programUrl } : report;
       })
       .filter((r): r is PublicReport => r !== null)
