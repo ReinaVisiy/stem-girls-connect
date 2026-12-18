@@ -2,6 +2,29 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getSupabaseClient } from './_lib/supabase.js';
 import { toPublicReport, type PublicReport } from '../src/lib/reportUrls.js';
 
+import { SUPPORTED_PAGE_TEMPLATES } from '../src/lib/programTemplates.js';
+
+interface LinkedProgram {
+  slug: string;
+  published: boolean;
+  page_template: string;
+}
+
+interface ReportProgramLink {
+  display_order: number;
+  programs: LinkedProgram | LinkedProgram[] | null;
+}
+
+function getProgramUrl(links: ReportProgramLink[]): string | undefined {
+  const program = [...links]
+    .sort((a, b) => a.display_order - b.display_order)
+    .map(({ programs }) => Array.isArray(programs) ? programs[0] : programs)
+    .find((candidate) => candidate?.published &&
+      SUPPORTED_PAGE_TEMPLATES.some((template) => template === candidate.page_template));
+
+  return program ? `/programs/${encodeURIComponent(program.slug)}` : undefined;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -11,7 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
       .from('reports')
-      .select('id, title, description, start_date, end_date, display_order, file_path, download_name, file_url')
+      .select('id, title, description, start_date, end_date, display_order, file_path, download_name, file_url, program_reports(display_order, programs(slug, published, page_template))')
       .order('display_order')
       .order('id');
 
@@ -19,7 +42,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const supabaseUrl = process.env.SUPABASE_URL as string;
     const reports = (data ?? [])
-      .map((row) => toPublicReport(supabaseUrl, row))
+      .map((row): PublicReport | null => {
+        const report = toPublicReport(supabaseUrl, row);
+        if (!report) return null;
+
+        const programUrl = getProgramUrl(row.program_reports ?? []);
+        return programUrl ? { ...report, program_url: programUrl } : report;
+      })
       .filter((r): r is PublicReport => r !== null)
       // Use the last day of the activity, falling back to its start when needed.
       .sort((a, b) => {
