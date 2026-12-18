@@ -111,7 +111,12 @@ const Impact: React.FC = () => {
                   {report.description && (
                     <p className="text-brandSlate text-sm font-medium leading-relaxed mb-6 flex-grow">{report.description}</p>
                   )}
-                  <ReportActions viewUrl={report.view_url} downloadUrl={report.download_url} title={report.title} />
+                  <ReportActions
+                    viewUrl={report.view_url}
+                    downloadUrl={report.download_url}
+                    title={report.title}
+                    programUrl={report.program_url}
+                  />
                 </ScrollReveal>
               ))}
             </div>
