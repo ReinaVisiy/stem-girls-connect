@@ -8,6 +8,13 @@ import PhotoGallery from '../components/PhotoGallery';
 import { useSiteImage } from '../hooks/useSiteImage';
 import { organization } from '../config/organization';
 
+function trackPartnershipEmailClick() {
+  const gtag = (window as Window & {
+    gtag?: (command: 'event', name: 'conversion', parameters: { send_to: string }) => void;
+  }).gtag;
+  gtag?.('event', 'conversion', { send_to: 'AW-18608742090/jYTSCPa7y8QdEMq9q6lF' });
+}
+
 const JoinUs: React.FC = () => {
   const heroPhoto = useSiteImage('joinus_hero', '/Group SGC pic.jpg', 'STEM Girls Connect celebrating International Day of Girls and Women in Science');
 
@@ -233,9 +240,19 @@ const JoinUs: React.FC = () => {
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
               <p className="text-base text-brandSlate font-bold flex-grow">
                 For partnership enquiries, contact us at{' '}
-                <a href="mailto:partnerships@stemgirlsconnect.org" className="text-brandPink underline underline-offset-2">partnerships@stemgirlsconnect.org</a>, call us at <a href={organization.contact.phoneHref} className="text-brandPink underline underline-offset-2">{organization.contact.phone}</a> or message us on <a href={organization.contact.whatsappHref} className="text-brandPink underline underline-offset-2">WhatsApp</a>.
+                <a
+                  href="mailto:partnerships@stemgirlsconnect.org"
+                  onClick={trackPartnershipEmailClick}
+                  className="text-brandPink underline underline-offset-2"
+                >
+                  partnerships@stemgirlsconnect.org
+                </a>, call us at <a href={organization.contact.phoneHref} className="text-brandPink underline underline-offset-2">{organization.contact.phone}</a> or message us on <a href={organization.contact.whatsappHref} className="text-brandPink underline underline-offset-2">WhatsApp</a>.
               </p>
-              <a href="mailto:partnerships@stemgirlsconnect.org?subject=Partnership%20Enquiry" className={`flex-shrink-0 ${buttonClass}`}>
+              <a
+                href="mailto:partnerships@stemgirlsconnect.org?subject=Partnership%20Enquiry"
+                onClick={trackPartnershipEmailClick}
+                className={`flex-shrink-0 ${buttonClass}`}
+              >
                 <span>Partner With Us</span>
               </a>
             </div>
